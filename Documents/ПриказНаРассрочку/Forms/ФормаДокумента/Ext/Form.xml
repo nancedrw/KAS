@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="ФормаГруппаПерейти" id="79">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Перейти</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа перейти</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ФормаГруппаПерейтиРасширеннаяПодсказка" id="80"/>
+				<ChildItems>
+					<Button name="ФормаПерейтиКДопСоглашениям" id="81">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПерейтиКДопСоглашениям</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Доп. соглашения</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ФормаПерейтиКДопСоглашениямРасширеннаяПодсказка" id="82"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<CheckBoxField name="ВосстановлениеДанных" id="89">
+			<DataPath>Объект.ВосстановлениеДанных</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ВосстановлениеДанныхКонтекстноеМеню" id="90"/>
+			<ExtendedTooltip name="ВосстановлениеДанныхРасширеннаяПодсказка" id="91"/>
+			<Events>
+				<Event name="OnChange">ВосстановлениеДанныхПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<UsualGroup name="Группа1" id="24">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="28"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="29"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="30"/>
+				</InputField>
+				<InputField name="НомерПриказа" id="5">
+					<DataPath>Объект.НомерПриказа</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерПриказаКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="НомерПриказаРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<InputField name="ДатаОт" id="7">
+					<DataPath>Объект.ДатаОт</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>от</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаОтКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ДатаОтРасширеннаяПодсказка" id="32"/>
+					<Events>
+						<Event name="OnChange">ДатаОтПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа3" id="51">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="52"/>
+			<ChildItems>
+				<InputField name="Организация" id="9">
+					<DataPath>Объект.Организация</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="33"/>
+				</InputField>
+				<InputField name="Договор" id="25">
+					<DataPath>Объект.Договор</DataPath>
+					<ContextMenu name="ДоговорКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ДоговорРасширеннаяПодсказка" id="36"/>
+					<Events>
+						<Event name="OnChange">ДоговорПриИзменении</Event>
+						<Event name="StartChoice">ДоговорНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="27">
+			<Visible>false</Visible>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="34"/>
+			<ChildItems>
+				<InputField name="Студент" id="11">
+					<DataPath>Объект.Студент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="35"/>
+					<Events>
+						<Event name="OnChange">СтудентПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="НомерПериода" id="13">
+					<DataPath>Объект.НомерПериода</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерПериодаКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="НомерПериодаРасширеннаяПодсказка" id="37"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Рассрочка" id="15">
+			<Representation>List</Representation>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Рассрочка</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="РассрочкаКонтекстноеМеню" id="16"/>
+			<AutoCommandBar name="РассрочкаКоманднаяПанель" id="17">
+				<ChildItems>
+					<Button name="РассрочкаУдалить" id="71">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Рассрочка.StandardCommand.Delete</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Удалить</v8:content>
+							</v8:item>
+						</Title>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="РассрочкаУдалитьРасширеннаяПодсказка" id="72"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="РассрочкаРасширеннаяПодсказка" id="38"/>
+			<SearchStringAddition name="РассрочкаСтрокаПоиска" id="39">
+				<AdditionSource>
+					<Item>Рассрочка</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РассрочкаСтрокаПоискаКонтекстноеМеню" id="40"/>
+				<ExtendedTooltip name="РассрочкаСтрокаПоискаРасширеннаяПодсказка" id="41"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="РассрочкаСостояниеПросмотра" id="42">
+				<AdditionSource>
+					<Item>Рассрочка</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РассрочкаСостояниеПросмотраКонтекстноеМеню" id="43"/>
+				<ExtendedTooltip name="РассрочкаСостояниеПросмотраРасширеннаяПодсказка" id="44"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="РассрочкаУправлениеПоиском" id="45">
+				<AdditionSource>
+					<Item>Рассрочка</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="РассрочкаУправлениеПоискомКонтекстноеМеню" id="46"/>
+				<ExtendedTooltip name="РассрочкаУправлениеПоискомРасширеннаяПодсказка" id="47"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">РассрочкаПередНачаломДобавления</Event>
+				<Event name="OnStartEdit">РассрочкаПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="РассрочкаНомерСтроки" id="18">
+					<DataPath>Объект.Рассрочка.LineNumber</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаНомерСтрокиКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="РассрочкаНомерСтрокиРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<InputField name="РассрочкаНомерПериода" id="53">
+					<DataPath>Объект.Рассрочка.НомерПериода</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<TextEdit>false</TextEdit>
+					<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+					<ContextMenu name="РассрочкаНомерПериодаКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="РассрочкаНомерПериодаРасширеннаяПодсказка" id="55"/>
+					<Events>
+						<Event name="OnChange">РассрочкаНомерПериодаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="РассрочкаСумма" id="59">
+					<DataPath>Объект.Рассрочка.Сумма</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаСуммаКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="РассрочкаСуммаРасширеннаяПодсказка" id="61"/>
+				</InputField>
+				<InputField name="РассрочкаВалюта" id="62">
+					<DataPath>Объект.Рассрочка.Валюта</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаВалютаКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="РассрочкаВалютаРасширеннаяПодсказка" id="64"/>
+				</InputField>
+				<InputField name="РассрочкаДатаОплаты" id="56">
+					<DataPath>Объект.Рассрочка.ДатаОплаты</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаДатаОплатыКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="РассрочкаДатаОплатыРасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<InputField name="РассрочкаДатаРассрочки" id="20">
+					<DataPath>Объект.Рассрочка.ДатаРассрочки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаДатаРассрочкиКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="РассрочкаДатаРассрочкиРасширеннаяПодсказка" id="49"/>
+					<Events>
+						<Event name="OnChange">РассрочкаДатаРассрочкиПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="РассрочкаСуммаРассрочки" id="65">
+					<DataPath>Объект.Рассрочка.СуммаРассрочки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаСуммаРассрочкиКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="РассрочкаСуммаРассрочкиРасширеннаяПодсказка" id="67"/>
+				</InputField>
+				<InputField name="РассрочкаПлательщик" id="68">
+					<DataPath>Объект.Рассрочка.Плательщик</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаПлательщикКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="РассрочкаПлательщикРасширеннаяПодсказка" id="70"/>
+				</InputField>
+				<InputField name="РассрочкаКурс" id="83">
+					<DataPath>Объект.Рассрочка.Курс</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+						<xr:Value name="Role.ПолныеПрава">true</xr:Value>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаКурсКонтекстноеМеню" id="84"/>
+					<ExtendedTooltip name="РассрочкаКурсРасширеннаяПодсказка" id="85"/>
+				</InputField>
+				<InputField name="РассрочкаСеместр" id="86">
+					<DataPath>Объект.Рассрочка.Семестр</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+						<xr:Value name="Role.ПолныеПрава">true</xr:Value>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РассрочкаСеместрКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="РассрочкаСеместрРасширеннаяПодсказка" id="88"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="73">
+			<DataPath>Объект.Ответственный</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="74"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="75"/>
+		</InputField>
+		<InputField name="Комментарий" id="76">
+			<DataPath>Объект.Комментарий</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="77"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="78"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПриказНаРассрочку</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ГрафикПлатежей" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>График платежей</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="НомерПериода" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер периода</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОплаты" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата оплаты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Валюта" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Валюта</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Валюты</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Плательщик" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Плательщик</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Плательщики</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КритическаяДата" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Критическая дата</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПерейтиКДопСоглашениям" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перейти к дополнительным соглашениям</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перейти к доп соглашениям</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПерейтиКДопСоглашениям</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

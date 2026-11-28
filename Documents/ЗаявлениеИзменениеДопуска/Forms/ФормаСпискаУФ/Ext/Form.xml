@@ -1,0 +1,538 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<CommandSet>
+		<ExcludedCommand>Delete</ExcludedCommand>
+		<ExcludedCommand>Post</ExcludedCommand>
+		<ExcludedCommand>UndoPosting</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Отборы" id="38">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отборы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отборы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОтборыРасширеннаяПодсказка" id="39"/>
+			<ChildItems>
+				<InputField name="СтрокаПоиска" id="40">
+					<DataPath>СтрокаПоиска</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поиск по ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Укажите фомилию физлица для поиска</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="СтрокаПоискаКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="42"/>
+				</InputField>
+				<Button name="НайтиПоФИО" id="43">
+					<Type>UsualButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.Command.НайтиПоФИО</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.Find</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="НайтиПоФИОРасширеннаяПодсказка" id="44"/>
+				</Button>
+				<Button name="ОтменитьПоиск" id="45">
+					<Type>UsualButton</Type>
+					<Representation>Picture</Representation>
+					<Width>3</Width>
+					<CommandName>Form.Command.ОтменитьПоиск</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.CancelSearch</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="ОтменитьПоискРасширеннаяПодсказка" id="46"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Список" id="47">
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="48"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="49">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="50"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="51">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="52"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="54">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="55"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="57">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="58"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="Дата" id="63">
+					<DataPath>Список.Дата</DataPath>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="65"/>
+				</LabelField>
+				<LabelField name="Номер" id="75">
+					<DataPath>Список.Номер</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="77"/>
+				</LabelField>
+				<LabelField name="Состояние" id="93">
+					<DataPath>Список.Состояние</DataPath>
+					<ContextMenu name="СостояниеКонтекстноеМеню" id="94"/>
+					<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="95"/>
+				</LabelField>
+				<LabelField name="Организация" id="78">
+					<DataPath>Список.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="80"/>
+				</LabelField>
+				<LabelField name="Факультет" id="108">
+					<DataPath>Список.Факультет</DataPath>
+					<ContextMenu name="ФакультетКонтекстноеМеню" id="109"/>
+					<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="110"/>
+				</LabelField>
+				<CheckBoxField name="Статус" id="105">
+					<DataPath>Список.Статус</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="106"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="107"/>
+				</CheckBoxField>
+				<LabelField name="Причина" id="87">
+					<DataPath>Список.Причина</DataPath>
+					<ContextMenu name="ПричинаКонтекстноеМеню" id="88"/>
+					<ExtendedTooltip name="ПричинаРасширеннаяПодсказка" id="89"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="81">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="83"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="66">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="68"/>
+				</LabelField>
+				<InputField name="ДокументОснование" id="111">
+					<DataPath>Список.ДокументОснование</DataPath>
+					<ContextMenu name="ДокументОснованиеКонтекстноеМеню" id="112"/>
+					<ExtendedTooltip name="ДокументОснованиеРасширеннаяПодсказка" id="113"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ДокументЗаявлениеИзменениеДопуска.Ссылка КАК Ссылка,
+	ДокументЗаявлениеИзменениеДопуска.ПометкаУдаления КАК ПометкаУдаления,
+	ДокументЗаявлениеИзменениеДопуска.Номер КАК Номер,
+	ДокументЗаявлениеИзменениеДопуска.Дата КАК Дата,
+	ДокументЗаявлениеИзменениеДопуска.Проведен КАК Проведен,
+	ДокументЗаявлениеИзменениеДопуска.АкадемическаяГруппа КАК АкадемическаяГруппа,
+	ВЫРАЗИТЬ(ДокументЗаявлениеИзменениеДопуска.Комментарий КАК СТРОКА(1000)) КАК Комментарий,
+	ДокументЗаявлениеИзменениеДопуска.Курс КАК Курс,
+	ДокументЗаявлениеИзменениеДопуска.Направление КАК Направление,
+	ДокументЗаявлениеИзменениеДопуска.Организация КАК Организация,
+	ДокументЗаявлениеИзменениеДопуска.Ответственный КАК Ответственный,
+	ДокументЗаявлениеИзменениеДопуска.Причина КАК Причина,
+	ДокументЗаявлениеИзменениеДопуска.Состояние КАК Состояние,
+	ДокументЗаявлениеИзменениеДопуска.Сотрудники КАК Сотрудники,
+	ДокументЗаявлениеИзменениеДопуска.СрокДействия КАК СрокДействия,
+	ДокументЗаявлениеИзменениеДопуска.Статус КАК Статус,
+	ДокументЗаявлениеИзменениеДопуска.Факультет КАК Факультет,
+	ДокументзаявлениеИзменениеДопуска.ДокументОснование КАК ДокументОснование
+ИЗ
+	Документ.ЗаявлениеИзменениеДопуска КАК ДокументЗаявлениеИзменениеДопуска
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ДоступПоОрганизациямИФакультетам КАК ДоступПоОрганизациямИФакультетам
+		ПО (ВЫБОР
+				КОГДА ДоступПоОрганизациямИФакультетам.Организация = ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
+					ТОГДА ИСТИНА
+				ИНАЧЕ ДокументЗаявлениеИзменениеДопуска.Организация = ДоступПоОрганизациямИФакультетам.Организация
+			КОНЕЦ)
+			И (ВЫБОР
+				КОГДА ДоступПоОрганизациямИФакультетам.МестоОбучения = ЗНАЧЕНИЕ(Справочник.МестоОбучения.ПустаяСсылка)
+					ТОГДА ИСТИНА
+				ИНАЧЕ ДокументЗаявлениеИзменениеДопуска.Факультет = ДоступПоОрганизациямИФакультетам.МестоОбучения
+			КОНЕЦ)
+			И (ДоступПоОрганизациямИФакультетам.Пользователь = &amp;Пользователь)</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номер</dcssch:dataPath>
+					<dcssch:field>Номер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Проведен</dcssch:dataPath>
+					<dcssch:field>Проведен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АкадемическаяГруппа</dcssch:dataPath>
+					<dcssch:field>АкадемическаяГруппа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комментарий</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Курс</dcssch:dataPath>
+					<dcssch:field>Курс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Направление</dcssch:dataPath>
+					<dcssch:field>Направление</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организация</dcssch:dataPath>
+					<dcssch:field>Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ответственный</dcssch:dataPath>
+					<dcssch:field>Ответственный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Причина</dcssch:dataPath>
+					<dcssch:field>Причина</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Состояние</dcssch:dataPath>
+					<dcssch:field>Состояние</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Сотрудники</dcssch:dataPath>
+					<dcssch:field>Сотрудники</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СрокДействия</dcssch:dataPath>
+					<dcssch:field>СрокДействия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Статус</dcssch:dataPath>
+					<dcssch:field>Статус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Факультет</dcssch:dataPath>
+					<dcssch:field>Факультет</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДокументОснование</dcssch:dataPath>
+					<dcssch:field>ДокументОснование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФизЛица</dcssch:dataPath>
+					<dcssch:field>ФизЛица</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
+					<dcssch:field>МоментВремени</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>Пользователь</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пользователь</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<MainTable>Document.ЗаявлениеИзменениеДопуска</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="СтрокаПоиска" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Строка поиска</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="НайтиПоФИО" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти по ФИО</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НайтиПоФИО</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОтменитьПоиск" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить поиск</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить поиск</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтменитьПоиск</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>DataProcessor.ПРОСТО_СКУД_ИнтеграцияParsec30.Command.ПолучитьКодыКартИзСКУД</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+					<xr:Value name="Role.Directum">false</xr:Value>
+					<xr:Value name="Role.Автошкола">false</xr:Value>
+					<xr:Value name="Role.Аспирантура">false</xr:Value>
+					<xr:Value name="Role.БлокировкаЗаявленийНаУчастиеВКонкурсе">false</xr:Value>
+					<xr:Value name="Role.БронированиеКанцелярскихНомеров">false</xr:Value>
+					<xr:Value name="Role.БРС">false</xr:Value>
+					<xr:Value name="Role.Бухгалтерия">false</xr:Value>
+					<xr:Value name="Role.ВводДанных">false</xr:Value>
+					<xr:Value name="Role.ВедениеВзаиморасчетов">false</xr:Value>
+					<xr:Value name="Role.ВоенноУчетныйСтол">false</xr:Value>
+					<xr:Value name="Role.Волонтер">false</xr:Value>
+					<xr:Value name="Role.ВыгрузкаДанныхВУФХД">false</xr:Value>
+					<xr:Value name="Role.ВыгрузкаДепартамент">false</xr:Value>
+					<xr:Value name="Role.ГрантыКонкурсыСтипендииКонсультант">false</xr:Value>
+					<xr:Value name="Role.ГрантыКонкурсыСтипендииОргкомитет">false</xr:Value>
+					<xr:Value name="Role.ГрафикСессий">false</xr:Value>
+					<xr:Value name="Role.Деканат">false</xr:Value>
+					<xr:Value name="Role.ДеканатПоФормеИКвалификации">false</xr:Value>
+					<xr:Value name="Role.Демо">false</xr:Value>
+					<xr:Value name="Role.ДемоСОграничениемПоОрганизации">false</xr:Value>
+					<xr:Value name="Role.Дирекция">false</xr:Value>
+					<xr:Value name="Role.ДобавлениеИзменениеДополнительныхОтчетовИОбработок">false</xr:Value>
+					<xr:Value name="Role.ДобавлениеОбразовПрограммДПО">false</xr:Value>
+					<xr:Value name="Role.ДоговорныйОтделОМФЦ">false</xr:Value>
+					<xr:Value name="Role.ДоступВАД">false</xr:Value>
+					<xr:Value name="Role.ДоступКОтзывам">false</xr:Value>
+					<xr:Value name="Role.ДоступКОтзывамПоМестуОбучения">false</xr:Value>
+					<xr:Value name="Role.ДПО">false</xr:Value>
+					<xr:Value name="Role.ДПОБезПроверок">false</xr:Value>
+					<xr:Value name="Role.ДПОВГ">false</xr:Value>
+					<xr:Value name="Role.ДПОРаботаВРоссии">false</xr:Value>
+					<xr:Value name="Role.ЕИСУКС">false</xr:Value>
+					<xr:Value name="Role.ЗавКафедрой">false</xr:Value>
+					<xr:Value name="Role.ЗагрузкаСправочниковБГУ">false</xr:Value>
+					<xr:Value name="Role.ЗаявлениеАДМ">false</xr:Value>
+					<xr:Value name="Role.ИностранныйДеканат">false</xr:Value>
+					<xr:Value name="Role.ИспользованиеДополнительныхОтчетовИОбработок">false</xr:Value>
+					<xr:Value name="Role.ИспользоватьЗагрузкуВзаиморасчетовФилиалов">false</xr:Value>
+					<xr:Value name="Role.Карьера">false</xr:Value>
+					<xr:Value name="Role.КоллЦентрРвР">false</xr:Value>
+					<xr:Value name="Role.КонтрольДПО">false</xr:Value>
+					<xr:Value name="Role.МаркSQL">false</xr:Value>
+					<xr:Value name="Role.Мониторинг">false</xr:Value>
+					<xr:Value name="Role.МФЦ">false</xr:Value>
+					<xr:Value name="Role.ОбеспеченностьАудитории">false</xr:Value>
+					<xr:Value name="Role.ОбеспеченностьЛитература">false</xr:Value>
+					<xr:Value name="Role.ОбеспеченностьОборудованиеИПО">false</xr:Value>
+					<xr:Value name="Role.ОбеспеченностьРПД">false</xr:Value>
+					<xr:Value name="Role.ОбращенияСПортала">false</xr:Value>
+					<xr:Value name="Role.Общежитие">false</xr:Value>
+					<xr:Value name="Role.Окно">false</xr:Value>
+					<xr:Value name="Role.ОператорКЦДО">false</xr:Value>
+					<xr:Value name="Role.ОрганизаторыКампус">false</xr:Value>
+					<xr:Value name="Role.ОтветственныйЗаПрограммыОбученияМодеус">false</xr:Value>
+					<xr:Value name="Role.ОтветственныйСекретарь">false</xr:Value>
+					<xr:Value name="Role.ОтделКадров">false</xr:Value>
+					<xr:Value name="Role.ОФЭА">false</xr:Value>
+					<xr:Value name="Role.ПерваяЛинияПоддержки">false</xr:Value>
+					<xr:Value name="Role.ПланированиеНагрузки">false</xr:Value>
+					<xr:Value name="Role.ПолныеПрава">false</xr:Value>
+					<xr:Value name="Role.ПолныйПросмотрОтзывов">false</xr:Value>
+					<xr:Value name="Role.ПользовательДО">false</xr:Value>
+					<xr:Value name="Role.Преподаватель">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссия">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияАдм">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияВолонтёр">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияВолонтёрБезОтчетов">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияДРП">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияОтчеты">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияПоАспирантуре">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияПолные">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияПоМестуОбучения">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияПоСПО">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияСК">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияСпециальные">false</xr:Value>
+					<xr:Value name="Role.ПриемнаяКомиссияФилиал">false</xr:Value>
+					<xr:Value name="Role.ПРИС">false</xr:Value>
+					<xr:Value name="Role.ПроверочныйОтчет">false</xr:Value>
+					<xr:Value name="Role.ПроректоратДО">false</xr:Value>
+					<xr:Value name="Role.ПРОСТО_СКУД_ДобавлениеИзменениеФункционалСКУД">false</xr:Value>
+					<xr:Value name="Role.ПубликацияНаСайт">false</xr:Value>
+					<xr:Value name="Role.ПФУ">false</xr:Value>
+					<xr:Value name="Role.Ректор">false</xr:Value>
+					<xr:Value name="Role.Ректорат">false</xr:Value>
+					<xr:Value name="Role.РекторатПолный">false</xr:Value>
+					<xr:Value name="Role.СДО">false</xr:Value>
+					<xr:Value name="Role.СДОДПО">false</xr:Value>
+					<xr:Value name="Role.СДООтчеты">false</xr:Value>
+					<xr:Value name="Role.СДОПолные">false</xr:Value>
+					<xr:Value name="Role.Секретарь">false</xr:Value>
+					<xr:Value name="Role.СкидкаНаценкаРассрочка">false</xr:Value>
+					<xr:Value name="Role.СКУД">false</xr:Value>
+					<xr:Value name="Role.СогласованиеОПДляСайта">false</xr:Value>
+					<xr:Value name="Role.СогласованиеПриказовВКАС">false</xr:Value>
+					<xr:Value name="Role.СозданиеКурсовСДОпоЗаказЗаданиям">false</xr:Value>
+					<xr:Value name="Role.Спорт">false</xr:Value>
+					<xr:Value name="Role.Стипендия">false</xr:Value>
+					<xr:Value name="fbb9fc44-6dd3-4bb9-8036-0ee3b026452c">false</xr:Value>
+					<xr:Value name="1f6e4f18-bf82-4e06-9dff-0639b4f34003">false</xr:Value>
+					<xr:Value name="Role.ТекущаяУспеваемость">false</xr:Value>
+					<xr:Value name="Role.УКГЗ">false</xr:Value>
+					<xr:Value name="Role.УМОФилиала">false</xr:Value>
+					<xr:Value name="Role.УМУ">false</xr:Value>
+					<xr:Value name="Role.УчебноеПланирование">false</xr:Value>
+					<xr:Value name="Role.УчебноеПланированиеАдм">false</xr:Value>
+					<xr:Value name="Role.УчебноеПланированиеАдмАспирантура">false</xr:Value>
+					<xr:Value name="Role.УчебноеПланированиеДемо">false</xr:Value>
+					<xr:Value name="Role.УчебноеПланированиеДисциплиныПоВыбору">false</xr:Value>
+					<xr:Value name="Role.УчебноеПланированиеДПО">false</xr:Value>
+					<xr:Value name="Role.Финансисты">false</xr:Value>
+					<xr:Value name="Role.ФИС">false</xr:Value>
+					<xr:Value name="Role.ЦОС">false</xr:Value>
+					<xr:Value name="Role.Экономисты">false</xr:Value>
+					<xr:Value name="Role.Экстернат">false</xr:Value>
+					<xr:Value name="Role.ЭкстернатВыпуск">false</xr:Value>
+					<xr:Value name="Role.ЭкстернатПолный">false</xr:Value>
+					<xr:Value name="Role.Юристы">false</xr:Value>
+					<xr:Value name="Role.МФЦАдминистратор">false</xr:Value>
+					<xr:Value name="Role.ОтправкаФайлаВИАС">false</xr:Value>
+					<xr:Value name="Role.ДПООнлайнУниверситет">false</xr:Value>
+					<xr:Value name="Role.АдминистраторОнлайнШколы">false</xr:Value>
+					<xr:Value name="Role.ВедениеВзаиморасчетовОтветственные">false</xr:Value>
+					<xr:Value name="Role.ВедениеВзаиморасчетовПолноеЧтение">false</xr:Value>
+					<xr:Value name="Role.РСО_временная">false</xr:Value>
+					<xr:Value name="Role.КлубВыпускников">false</xr:Value>
+					<xr:Value name="Role.СогласованиеПредставленийСтипендий">false</xr:Value>
+					<xr:Value name="Role.СтипендииМосква">false</xr:Value>
+					<xr:Value name="Role.АкадемическаяМобильность">false</xr:Value>
+					<xr:Value name="Role.ПодписаниеЭлектронныхДокументовДПО">false</xr:Value>
+					<xr:Value name="Role.ПроверкаДокументовСПомощьюИИ">false</xr:Value>
+					<xr:Value name="Role.ГруппаНСИ">false</xr:Value>
+					<xr:Value name="Role.ДобавлениеИИзменениеАккредитацииЛицензии">false</xr:Value>
+					<xr:Value name="Role.ПереводПрограммНаАнглийскийЯзык">false</xr:Value>
+					<xr:Value name="Role.УЦПД">false</xr:Value>
+					<xr:Value name="Role.ВременныеПраваДляСтипендийМФЦ">false</xr:Value>
+					<xr:Value name="Role.ПроведениеДокументаБронированиеКанцелярскихНомеров">false</xr:Value>
+					<xr:Value name="Role.ИнтеграцияАСУО">false</xr:Value>
+					<xr:Value name="Role.АП_СинхронизацияПользователейОУСДО">false</xr:Value>
+					<xr:Value name="Role.АП_Уведомления">false</xr:Value>
+					<xr:Value name="Role.ВебСервисАСУО">false</xr:Value>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

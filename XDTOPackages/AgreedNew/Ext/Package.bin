@@ -1,0 +1,21 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.cbias.ru/Agreed.xsd" elementFormQualified="true" attributeFormQualified="false">
+	<objectType name="ApplicationStatus">
+		<property name="IDStatus" type="xs:unsignedByte" lowerBound="0"/>
+		<property name="IDStatusAction" type="xs:unsignedByte" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.cbias.ru/Agreed.xsd" name="IDDocChoice" type="d3p1:IDDocChoice" lowerBound="1" upperBound="-1"/>
+		<property name="Comment" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="Agreed" type="xs:boolean" lowerBound="0"/>
+		<property name="AgreedDate" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="IDDocChoice">
+		<property name="UID" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="36"/>
+		</property>
+		<property name="UIDEpgu" type="xs:unsignedInt" lowerBound="1"/>
+	</objectType>
+	<objectType name="PackageData" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.cbias.ru/Agreed.xsd" name="ApplicationStatus" type="d3p1:ApplicationStatus" lowerBound="0" upperBound="-1"/>
+	</objectType>
+</package>

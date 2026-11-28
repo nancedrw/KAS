@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<CommandBarLocation>None</CommandBarLocation>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<ChildItems>
+		<Button name="СформироватьОтчет" id="9">
+			<Type>UsualButton</Type>
+			<DefaultButton>true</DefaultButton>
+			<CommandName>Form.Command.СформироватьОтчет</CommandName>
+			<ExtendedTooltip name="СформироватьОтчетРасширеннаяПодсказка" id="14"/>
+		</Button>
+		<InputField name="УчебныйГод" id="10">
+			<DataPath>Отчет.УчебныйГод</DataPath>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<CheckBoxField name="ЧетныйСеместр" id="12">
+			<DataPath>Отчет.ЧетныйСеместр</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЧетныйСеместрКонтекстноеМеню" id="13"/>
+			<ExtendedTooltip name="ЧетныйСеместрРасширеннаяПодсказка" id="16"/>
+		</CheckBoxField>
+		<InputField name="Организация" id="1">
+			<DataPath>Отчет.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="17"/>
+		</InputField>
+		<InputField name="Преподаватель" id="3">
+			<DataPath>Отчет.Преподаватель</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПреподавательКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ПреподавательРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<CheckBoxField name="ФактическаяНагрузка" id="5">
+			<DataPath>Отчет.ФактическаяНагрузка</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ФактическаяНагрузкаКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ФактическаяНагрузкаРасширеннаяПодсказка" id="19"/>
+		</CheckBoxField>
+		<SpreadSheetDocumentField name="Результат" id="7">
+			<DataPath>Результат</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>None</TitleLocation>
+			<VerticalScrollBar>true</VerticalScrollBar>
+			<HorizontalScrollBar>true</HorizontalScrollBar>
+			<ContextMenu name="РезультатКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="РезультатРасширеннаяПодсказка" id="20"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.ОтчетПоНагрузкеПреподавателей</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>Отчет.Организация</Field>
+				<Field>Отчет.Преподаватель</Field>
+				<Field>Отчет.УчебныйГод</Field>
+				<Field>Отчет.ФактическаяНагрузка</Field>
+				<Field>Отчет.ЧетныйСеместр</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Результат" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьОтчет" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СформироватьОтчет</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+	</Commands>
+</Form>

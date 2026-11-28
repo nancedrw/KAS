@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаличиеМобпредписания</dataPath>
+			<field>НаличиеМобпредписания</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Звание</dataPath>
+			<field>Звание</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Физлицо1</dataPath>
+			<field>Физлицо1</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Физлицо</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Годность</dataPath>
+			<field>Годность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Документ</dataPath>
+			<field>Документ</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОтношениеКВоинскойОбязанности</dataPath>
+			<field>ОтношениеКВоинскойОбязанности</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОтношениеКВоинскомуУчету</dataPath>
+			<field>ОтношениеКВоинскомуУчету</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВУС</dataPath>
+			<field>ВУС</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Состав</dataPath>
+			<field>Состав</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Военкомат</dataPath>
+			<field>Военкомат</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗабронированОрганизацией</dataPath>
+			<field>ЗабронированОрганизацией</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КатегорияЗапаса</dataPath>
+			<field>КатегорияЗапаса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерКомандыПартии</dataPath>
+			<field>НомерКомандыПартии</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДокумента</dataPath>
+			<field>НомерДокумента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияДокумента</dataPath>
+			<field>СерияДокумента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаДокумента</dataPath>
+			<field>ДатаДокумента</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ВоинскийУчетСрезПоследних.Физлицо КАК Физлицо1,
+	ВоинскийУчетСрезПоследних.ОтношениеКВоинскойОбязанности,
+	ВоинскийУчетСрезПоследних.ОтношениеКВоинскомуУчету,
+	ВоинскийУчетСрезПоследних.Звание,
+	ВоинскийУчетСрезПоследних.ВУС,
+	ВоинскийУчетСрезПоследних.Годность,
+	ВоинскийУчетСрезПоследних.Военкомат,
+	ВоинскийУчетСрезПоследних.НаличиеМобпредписания,
+	ВоинскийУчетСрезПоследних.ЗабронированОрганизацией,
+	ВоинскийУчетСрезПоследних.КатегорияЗапаса,
+	ВоинскийУчетСрезПоследних.Состав,
+	ВоинскийУчетСрезПоследних.НомерКомандыПартии,
+	ВоинскийУчетСрезПоследних.Документ,
+	ВоинскийУчетСрезПоследних.НомерДокумента,
+	ВоинскийУчетСрезПоследних.СерияДокумента,
+	ВоинскийУчетСрезПоследних.ДатаДокумента
+ИЗ
+	РегистрСведений.ВоинскийУчет.СрезПоследних КАК ВоинскийУчетСрезПоследних
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО ВоинскийУчетСрезПоследних.Физлицо = is_СтудентыСрезПоследних.Студент.ФизЛицо
+ГДЕ
+	is_СтудентыСрезПоследних.Организация = &amp;Организация
+
+УПОРЯДОЧИТЬ ПО
+	Физлицо1</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>fc165d23-d2fb-4c3e-9734-1216abb66075</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

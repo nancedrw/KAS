@@ -1,0 +1,406 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ЗаявкаДПО" id="7">
+			<DataPath>Объект.ЗаявкаДПО</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ЗаявкаДПОКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ЗаявкаДПОРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="OnChange">ЗаявкаДПОПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ЗаявкаДПООрганизация" id="71">
+			<DataPath>Объект.ЗаявкаДПО.Организация</DataPath>
+			<ContextMenu name="ЗаявкаДПООрганизацияКонтекстноеМеню" id="72"/>
+			<ExtendedTooltip name="ЗаявкаДПООрганизацияРасширеннаяПодсказка" id="73"/>
+		</InputField>
+		<InputField name="ЗаявкаДПОМестоОбучения" id="74">
+			<DataPath>Объект.ЗаявкаДПО.МестоОбучения</DataPath>
+			<ContextMenu name="ЗаявкаДПОМестоОбученияКонтекстноеМеню" id="75"/>
+			<ExtendedTooltip name="ЗаявкаДПОМестоОбученияРасширеннаяПодсказка" id="76"/>
+		</InputField>
+		<InputField name="ЗаявкаДПОСтудент" id="77">
+			<DataPath>Объект.ЗаявкаДПО.Студент</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Слушатель</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ЗаявкаДПОСтудентКонтекстноеМеню" id="78"/>
+			<ExtendedTooltip name="ЗаявкаДПОСтудентРасширеннаяПодсказка" id="79"/>
+		</InputField>
+		<InputField name="ЗаявкаДПОКаталогДПООбразовательнаяПрограмма" id="80">
+			<DataPath>Объект.ЗаявкаДПО.КаталогДПО.ОбразовательнаяПрограмма</DataPath>
+			<ContextMenu name="ЗаявкаДПОКаталогДПООбразовательнаяПрограммаКонтекстноеМеню" id="81"/>
+			<ExtendedTooltip name="ЗаявкаДПОКаталогДПООбразовательнаяПрограммаРасширеннаяПодсказка" id="82"/>
+		</InputField>
+		<InputField name="ЗаявкаДПОКалендарныйГод" id="83">
+			<DataPath>Объект.ЗаявкаДПО.КалендарныйГод</DataPath>
+			<ContextMenu name="ЗаявкаДПОКалендарныйГодКонтекстноеМеню" id="84"/>
+			<ExtendedTooltip name="ЗаявкаДПОКалендарныйГодРасширеннаяПодсказка" id="85"/>
+		</InputField>
+		<UsualGroup name="Группа1" id="69">
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="70"/>
+			<ChildItems>
+				<InputField name="Месяц" id="13">
+					<DataPath>Объект.Месяц</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>За месяц</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="МесяцКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="МесяцРасширеннаяПодсказка" id="15"/>
+					<Events>
+						<Event name="OnChange">МесяцПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="НомерТабеля" id="10">
+					<DataPath>Объект.НомерТабеля</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Табель №</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">1</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">2</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">3</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">4</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">5</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">6</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">7</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">8</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">9</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:decimal">10</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="НомерТабеляКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="НомерТабеляРасширеннаяПодсказка" id="12"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="23"/>
+			<ChildItems>
+				<Page name="ГруппаПосещаемость" id="24">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Посещаемость</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаПосещаемостьРасширеннаяПодсказка" id="25"/>
+					<ChildItems>
+						<Table name="Посещаемость" id="26">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Посещаемость</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПосещаемостьКонтекстноеМеню" id="27"/>
+							<AutoCommandBar name="ПосещаемостьКоманднаяПанель" id="28"/>
+							<ExtendedTooltip name="ПосещаемостьРасширеннаяПодсказка" id="29"/>
+							<SearchStringAddition name="ПосещаемостьСтрокаПоиска" id="30">
+								<AdditionSource>
+									<Item>Посещаемость</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПосещаемостьСтрокаПоискаКонтекстноеМеню" id="31"/>
+								<ExtendedTooltip name="ПосещаемостьСтрокаПоискаРасширеннаяПодсказка" id="32"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПосещаемостьСостояниеПросмотра" id="33">
+								<AdditionSource>
+									<Item>Посещаемость</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПосещаемостьСостояниеПросмотраКонтекстноеМеню" id="34"/>
+								<ExtendedTooltip name="ПосещаемостьСостояниеПросмотраРасширеннаяПодсказка" id="35"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПосещаемостьУправлениеПоиском" id="36">
+								<AdditionSource>
+									<Item>Посещаемость</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПосещаемостьУправлениеПоискомКонтекстноеМеню" id="37"/>
+								<ExtendedTooltip name="ПосещаемостьУправлениеПоискомРасширеннаяПодсказка" id="38"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПосещаемостьНомерСтроки" id="39">
+									<DataPath>Объект.Посещаемость.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПосещаемостьНомерСтрокиКонтекстноеМеню" id="40"/>
+									<ExtendedTooltip name="ПосещаемостьНомерСтрокиРасширеннаяПодсказка" id="41"/>
+								</LabelField>
+								<InputField name="ПосещаемостьДата" id="42">
+									<DataPath>Объект.Посещаемость.Дата</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПосещаемостьДатаКонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="ПосещаемостьДатаРасширеннаяПодсказка" id="44"/>
+								</InputField>
+								<InputField name="ПосещаемостьОтметкаПосещаемости" id="45">
+									<DataPath>Объект.Посещаемость.ОтметкаПосещаемости</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПосещаемостьОтметкаПосещаемостиКонтекстноеМеню" id="46"/>
+									<ExtendedTooltip name="ПосещаемостьОтметкаПосещаемостиРасширеннаяПодсказка" id="47"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаУспеваемость" id="48">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Успеваемость</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаУспеваемостьРасширеннаяПодсказка" id="49"/>
+					<ChildItems>
+						<Table name="Успеваемость" id="50">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Успеваемость</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="УспеваемостьКонтекстноеМеню" id="51"/>
+							<AutoCommandBar name="УспеваемостьКоманднаяПанель" id="52"/>
+							<ExtendedTooltip name="УспеваемостьРасширеннаяПодсказка" id="53"/>
+							<SearchStringAddition name="УспеваемостьСтрокаПоиска" id="54">
+								<AdditionSource>
+									<Item>Успеваемость</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="УспеваемостьСтрокаПоискаКонтекстноеМеню" id="55"/>
+								<ExtendedTooltip name="УспеваемостьСтрокаПоискаРасширеннаяПодсказка" id="56"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="УспеваемостьСостояниеПросмотра" id="57">
+								<AdditionSource>
+									<Item>Успеваемость</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="УспеваемостьСостояниеПросмотраКонтекстноеМеню" id="58"/>
+								<ExtendedTooltip name="УспеваемостьСостояниеПросмотраРасширеннаяПодсказка" id="59"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="УспеваемостьУправлениеПоиском" id="60">
+								<AdditionSource>
+									<Item>Успеваемость</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="УспеваемостьУправлениеПоискомКонтекстноеМеню" id="61"/>
+								<ExtendedTooltip name="УспеваемостьУправлениеПоискомРасширеннаяПодсказка" id="62"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="УспеваемостьОценкаУспеваемости" id="66">
+									<DataPath>Объект.Успеваемость.ОценкаУспеваемости</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ChoiceParameters>
+										<app:item name="Отбор.ПометкаУдаления">
+											<app:value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xs:boolean">false</Value>
+											</app:value>
+										</app:item>
+									</ChoiceParameters>
+									<ContextMenu name="УспеваемостьОценкаУспеваемостиКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="УспеваемостьОценкаУспеваемостиРасширеннаяПодсказка" id="68"/>
+								</InputField>
+								<InputField name="УспеваемостьКомментарий" id="90">
+									<DataPath>Объект.Успеваемость.Комментарий</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Комментарий к успеваемости</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УспеваемостьКомментарийКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="УспеваемостьКомментарийРасширеннаяПодсказка" id="92"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="Группа2" id="88">
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="89"/>
+			<ChildItems>
+				<InputField name="Ответственный" id="16">
+					<DataPath>Объект.Ответственный</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="18"/>
+				</InputField>
+				<InputField name="Подписант" id="19">
+					<DataPath>Объект.Подписант</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПодписантКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ПодписантРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<Button name="Просмотр" id="86">
+					<Type>UsualButton</Type>
+					<Visible>false</Visible>
+					<CommandName>Form.Command.Просмотр</CommandName>
+					<ExtendedTooltip name="ПросмотрРасширеннаяПодсказка" id="87"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПосещаемостьИУспеваемостьСлушателейДляЦЗН</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="СоздаетсяНаОсновании" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создается на основании</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Просмотр" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Просмотр</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Просмотр</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SearchControl</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Просмотр</Action>
+			<Representation>Picture</Representation>
+		</Command>
+	</Commands>
+</Form>

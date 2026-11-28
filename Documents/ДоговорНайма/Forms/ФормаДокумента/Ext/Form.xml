@@ -1,0 +1,492 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<ScalingMode>Compact</ScalingMode>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="NewWriteProcessing">ОбработкаЗаписиНового</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="31">
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="32"/>
+			<ChildItems>
+				<UsualGroup name="Группа2" id="33">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="34"/>
+					<ChildItems>
+						<UsualGroup name="Группа9" id="89">
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="90"/>
+							<ChildItems>
+								<InputField name="Номер" id="1">
+									<DataPath>Объект.Number</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+									<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+								</InputField>
+								<InputField name="Дата" id="4">
+									<DataPath>Объект.Date</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+									<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа8" id="87">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="88"/>
+					<ChildItems>
+						<InputField name="Организация" id="7">
+							<DataPath>Объект.Организация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа7" id="82">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="83"/>
+			<ChildItems>
+				<InputField name="МестоОбучения" id="95">
+					<DataPath>Объект.МестоОбучения</DataPath>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Подразделение</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ChoiceParameters>
+						<app:item name="Отбор.ВидМестаОбучения">
+							<app:value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="v8:FixedArray">
+									<v8:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидМестаОбучения.EnumValue.Факультет</Value>
+									</v8:Value>
+									<v8:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидМестаОбучения.EnumValue.ЦМК</Value>
+									</v8:Value>
+									<v8:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидМестаОбучения.EnumValue.РУЦ</Value>
+									</v8:Value>
+									<v8:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидМестаОбучения.EnumValue.ФилиалРУЦ</Value>
+									</v8:Value>
+									<v8:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидМестаОбучения.EnumValue.Институт</Value>
+									</v8:Value>
+									<v8:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ВидМестаОбучения.EnumValue.Аспирантура</Value>
+									</v8:Value>
+								</Value>
+							</app:value>
+						</app:item>
+					</ChoiceParameters>
+					<ContextMenu name="МестоОбученияКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="97"/>
+				</InputField>
+				<UsualGroup name="Группа10" id="93">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа10РасширеннаяПодсказка" id="94"/>
+					<ChildItems>
+						<InputField name="Обучающийся" id="10">
+							<DataPath>Объект.ФизЛицо</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Обучающийся</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="ОбучающийсяКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ОбучающийсяРасширеннаяПодсказка" id="12"/>
+							<Events>
+								<Event name="OnChange">СтудентПриИзменении</Event>
+								<Event name="StartChoice">ОбучающийсяНачалоВыбора</Event>
+								<Event name="ChoiceProcessing">ОбучающийсяОбработкаВыбора</Event>
+							</Events>
+						</InputField>
+						<Button name="ЯвляетсяПлательщиком" id="91">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ЯвляетсяПлательщиком</CommandName>
+							<ExtendedTooltip name="ЯвляетсяПлательщикомРасширеннаяПодсказка" id="92"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Плательщик" id="84">
+					<DataPath>Объект.Плательщик</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контрагент</v8:content>
+						</v8:item>
+					</Title>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ПлательщикКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ПлательщикРасширеннаяПодсказка" id="86"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Помещение" id="25">
+			<DataPath>Объект.Помещение</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+			<ContextMenu name="ПомещениеКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ПомещениеРасширеннаяПодсказка" id="27"/>
+			<Events>
+				<Event name="OnChange">ПомещениеПриИзменении</Event>
+				<Event name="ChoiceProcessing">ПомещениеОбработкаВыбора</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="Группа4" id="37">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="38"/>
+			<ChildItems>
+				<UsualGroup name="Группа5" id="39">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="40"/>
+					<ChildItems>
+						<InputField name="ДатаНачала" id="13">
+							<DataPath>Объект.ДатаНачала</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="15"/>
+							<Events>
+								<Event name="OnChange">ДатаНачалаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ДатаОкончания" id="16">
+							<DataPath>Объект.ДатаОкончания</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="18"/>
+							<Events>
+								<Event name="OnChange">ДатаОкончанияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Сумма" id="28">
+							<DataPath>Объект.Сумма</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СуммаКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="СуммаРасширеннаяПодсказка" id="30"/>
+							<Events>
+								<Event name="OnChange">СуммаПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа11" id="101">
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа11РасширеннаяПодсказка" id="102"/>
+					<ChildItems>
+						<InputField name="Основание" id="41">
+							<DataPath>Объект.Основание</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ОснованиеКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ОснованиеРасширеннаяПодсказка" id="43"/>
+						</InputField>
+						<CheckBoxField name="ЕстьВБГУ" id="98">
+							<DataPath>Объект.ЕстьВБГУ</DataPath>
+							<Visible>false</Visible>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Договор был создан в БГУ и отсутствовал в КАС (флажок устанавливается, чтобы договор не задублировался в БГУ)</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<TitleHeight>2</TitleHeight>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЕстьВБГУКонтекстноеМеню" id="99"/>
+							<ExtendedTooltip name="ЕстьВБГУРасширеннаяПодсказка" id="100"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа6" id="44">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные соглашения к договору</v8:content>
+				</v8:item>
+			</Title>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="45"/>
+			<ChildItems>
+				<Table name="ДополнительныеСоглашения" id="46">
+					<AutoMaxHeight>false</AutoMaxHeight>
+					<MaxHeight>4</MaxHeight>
+					<UseAlternationRowColor>true</UseAlternationRowColor>
+					<EnableStartDrag>true</EnableStartDrag>
+					<DataPath>ДополнительныеСоглашения</DataPath>
+					<RowPictureDataPath>ДополнительныеСоглашения.DefaultPicture</RowPictureDataPath>
+					<AutoRefresh>false</AutoRefresh>
+					<AutoRefreshPeriod>60</AutoRefreshPeriod>
+					<Period>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</Period>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<RestoreCurrentRow>false</RestoreCurrentRow>
+					<TopLevelParent xsi:nil="true"/>
+					<ShowRoot>true</ShowRoot>
+					<AllowRootChoice>false</AllowRootChoice>
+					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+					<ContextMenu name="ДополнительныеСоглашенияКонтекстноеМеню" id="47"/>
+					<AutoCommandBar name="ДополнительныеСоглашенияКоманднаяПанель" id="48">
+						<Autofill>false</Autofill>
+						<ChildItems>
+							<Button name="ДополнительныеСоглашенияСоздать" id="80">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.ДополнительныеСоглашения.StandardCommand.Create</CommandName>
+								<ExtendedTooltip name="ДополнительныеСоглашенияСоздатьРасширеннаяПодсказка" id="81"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ДополнительныеСоглашенияРасширеннаяПодсказка" id="49"/>
+					<SearchStringAddition name="ДополнительныеСоглашенияСтрокаПоиска" id="50">
+						<AdditionSource>
+							<Item>ДополнительныеСоглашения</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДополнительныеСоглашенияСтрокаПоискаКонтекстноеМеню" id="51"/>
+						<ExtendedTooltip name="ДополнительныеСоглашенияСтрокаПоискаРасширеннаяПодсказка" id="52"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ДополнительныеСоглашенияСостояниеПросмотра" id="53">
+						<AdditionSource>
+							<Item>ДополнительныеСоглашения</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДополнительныеСоглашенияСостояниеПросмотраКонтекстноеМеню" id="54"/>
+						<ExtendedTooltip name="ДополнительныеСоглашенияСостояниеПросмотраРасширеннаяПодсказка" id="55"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ДополнительныеСоглашенияУправлениеПоиском" id="56">
+						<AdditionSource>
+							<Item>ДополнительныеСоглашения</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ДополнительныеСоглашенияУправлениеПоискомКонтекстноеМеню" id="57"/>
+						<ExtendedTooltip name="ДополнительныеСоглашенияУправлениеПоискомРасширеннаяПодсказка" id="58"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="BeforeAddRow">ДополнительныеСоглашенияПередНачаломДобавления</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="ДополнительныеСоглашенияНомер" id="68">
+							<DataPath>ДополнительныеСоглашения.Номер</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ДополнительныеСоглашенияНомерКонтекстноеМеню" id="69"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияНомерРасширеннаяПодсказка" id="70"/>
+						</LabelField>
+						<LabelField name="ДополнительныеСоглашенияДата" id="59">
+							<DataPath>ДополнительныеСоглашения.Дата</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ДополнительныеСоглашенияДатаКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияДатаРасширеннаяПодсказка" id="61"/>
+						</LabelField>
+						<LabelField name="ДополнительныеСоглашенияСсылка" id="71">
+							<DataPath>ДополнительныеСоглашения.Ссылка</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительно соглашение</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДополнительныеСоглашенияСсылкаКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияСсылкаРасширеннаяПодсказка" id="73"/>
+						</LabelField>
+						<LabelField name="ДополнительныеСоглашенияДатаВступленияИзменений" id="62">
+							<DataPath>ДополнительныеСоглашения.ДатаВступленияИзменений</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата вступления
+в силу</v8:content>
+								</v8:item>
+							</Title>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ДополнительныеСоглашенияДатаВступленияИзмененийКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияДатаВступленияИзмененийРасширеннаяПодсказка" id="64"/>
+						</LabelField>
+						<LabelField name="ДополнительныеСоглашенияДоговорНайма" id="65">
+							<DataPath>ДополнительныеСоглашения.ДоговорНайма</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ДополнительныеСоглашенияДоговорНаймаКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияДоговорНаймаРасширеннаяПодсказка" id="67"/>
+						</LabelField>
+						<LabelField name="ДополнительныеСоглашенияТипДопСоглашения" id="74">
+							<DataPath>ДополнительныеСоглашения.ТипДопСоглашения</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Тип доп. соглашения</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДополнительныеСоглашенияТипДопСоглашенияКонтекстноеМеню" id="75"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияТипДопСоглашенияРасширеннаяПодсказка" id="76"/>
+						</LabelField>
+						<LabelField name="ДополнительныеСоглашенияСтандартнаяКартинка" id="77">
+							<DataPath>ДополнительныеСоглашения.DefaultPicture</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ДополнительныеСоглашенияСтандартнаяКартинкаКонтекстноеМеню" id="78"/>
+							<ExtendedTooltip name="ДополнительныеСоглашенияСтандартнаяКартинкаРасширеннаяПодсказка" id="79"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа3" id="35">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="36"/>
+			<ChildItems>
+				<InputField name="Ответственный" id="19">
+					<DataPath>Объект.Ответственный</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<InputField name="Комментарий" id="22">
+					<DataPath>Объект.Комментарий</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="24"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ДоговорНайма</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ДополнительныеСоглашения" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные соглашения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ДополнительноеСоглашениеКДоговоруНайма.Номер КАК Номер,
+	ДополнительноеСоглашениеКДоговоруНайма.Дата КАК Дата,
+	ДополнительноеСоглашениеКДоговоруНайма.Ссылка КАК Ссылка,
+	ДополнительноеСоглашениеКДоговоруНайма.ТипДопСоглашения КАК ТипДопСоглашения,
+	ДополнительноеСоглашениеКДоговоруНайма.ДатаВступленияИзменений КАК ДатаВступленияИзменений,
+	ДополнительноеСоглашениеКДоговоруНайма.ДоговорНайма КАК ДоговорНайма
+ИЗ
+	Документ.ДополнительноеСоглашениеКДоговоруНайма КАК ДополнительноеСоглашениеКДоговоруНайма
+</QueryText>
+				<MainTable>Document.ДополнительноеСоглашениеКДоговоруНайма</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЯвляетсяПлательщиком" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Является плательщиком</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Является плательщиком</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЯвляетсяПлательщиком</Action>
+		</Command>
+		<Command name="Подобрать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Подобрать</Action>
+		</Command>
+	</Commands>
+</Form>

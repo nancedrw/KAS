@@ -1,0 +1,511 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ссылка</dataPath>
+			<field>Ссылка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Абревиатура</dataPath>
+			<field>Абревиатура</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодНабора</dataPath>
+			<field>ГодНабора</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина</dataPath>
+			<field>Дисциплина</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗачетныеЕдиницыВСеместре</dataPath>
+			<field>ЗачетныеЕдиницыВСеместре</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кафедра</dataPath>
+			<field>Кафедра</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КодНаправления</dataPath>
+			<field>КодНаправления</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курсовая</dataPath>
+			<field>Курсовая</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МестоОбученияКод</dataPath>
+			<field>МестоОбученияКод</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаименованиеООП</dataPath>
+			<field>НаименованиеООП</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номер</dataPath>
+			<field>Номер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Самостоятельная</dataPath>
+			<field>Самостоятельная</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Семестр</dataPath>
+			<field>Семестр</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Состояние</dataPath>
+			<field>Состояние</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипДисциплины</dataPath>
+			<field>ТипДисциплины</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипООП</dataPath>
+			<field>ТипООП</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаКонтроля</dataPath>
+			<field>ФормаКонтроля</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Часов</dataPath>
+			<field>Часов</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЧасовВНеделюКонсультаций</dataPath>
+			<field>ЧасовВНеделюКонсультаций</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЧасовВНеделюлекций</dataPath>
+			<field>ЧасовВНеделюлекций</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЧасовВНеделюСеминары</dataPath>
+			<field>ЧасовВНеделюСеминары</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Профиль</dataPath>
+			<field>Профиль</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Недель</dataPath>
+			<field>Недель</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	УчебныйПланПлан.Ссылка,
+	УчебныйПланПлан.Ссылка.Состояние,
+	УчебныйПланПлан.Ссылка.Номер КАК Номер,
+	УчебныйПланПлан.Ссылка.МестоОбучения.Код,
+	УчебныйПланПлан.Ссылка.ГодПоступления КАК ГодНабора,
+	УчебныйПланПлан.Ссылка.Квалификация КАК ТипООП,
+	УчебныйПланПлан.Ссылка.ФормаОбучения,
+	УчебныйПланПлан.Ссылка.Специальность.Код КАК КодНаправления,
+	УчебныйПланПлан.Ссылка.Специальность КАК НаименованиеООП,
+	ВидыОбученияПоПлану.Семестр.Порядок + 1 КАК Семестр,
+	УчебныйПланПланПрофили.Компонент КАК Профиль,
+	ВЫБОР
+		КОГДА РабочийУчебныйПланВидыОбученияЛекции.Ссылка.БазовыйУчебныйПлан.МодульноеОбучение = ЛОЖЬ
+				И РабочийУчебныйПланВидыОбученияЛекции.Ссылка.ФормаОбучения.ФормаОбучения &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ФормыОбучения.Заочная)
+			ТОГДА РабочийУчебныйПланВидыОбученияЛекции.Недель
+		ИНАЧЕ 0
+	КОНЕЦ КАК Недель,
+	УчебныйПланПлан.Дисциплина КАК Дисциплина,
+	РабочийУчебныйПланПлан.ТипДисциплины,
+	УчебныйПланВидыКонтроля.ЗачетныеЕдиницы КАК ЗачетныеЕдиницыВСеместре,
+	ВидыОбученияПоПлану.Часов + ЕСТЬNULL(РабочийУчебныйПланВидыОбученияСамостоятельная.Часов, 0) КАК Часов,
+	ВЫБОР
+		КОГДА РабочийУчебныйПланВидыОбученияЛекции.Ссылка.ФормаОбучения.ФормаОбучения &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ФормыОбучения.Заочная)
+				ИЛИ РабочийУчебныйПланВидыОбученияЛекции.Ссылка.БазовыйУчебныйПлан.МодульноеОбучение = ИСТИНА
+			ТОГДА РабочийУчебныйПланВидыОбученияЛекции.ЧасовВНеделю
+		ИНАЧЕ РабочийУчебныйПланВидыОбученияЛекции.Часов
+	КОНЕЦ КАК ЧасовВНеделюлекций,
+	ВЫБОР
+		КОГДА РабочийУчебныйПланВидыОбученияКонсультации.Ссылка.ФормаОбучения.ФормаОбучения &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ФормыОбучения.Заочная)
+				ИЛИ РабочийУчебныйПланВидыОбученияКонсультации.Ссылка.БазовыйУчебныйПлан.МодульноеОбучение = ИСТИНА
+			ТОГДА РабочийУчебныйПланВидыОбученияКонсультации.ЧасовВНеделю
+		ИНАЧЕ РабочийУчебныйПланВидыОбученияКонсультации.Часов
+	КОНЕЦ КАК ЧасовВНеделюКонсультаций,
+	ВЫБОР
+		КОГДА РабочийУчебныйПланВидыОбученияСеминары.Ссылка.ФормаОбучения.ФормаОбучения &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ФормыОбучения.Заочная)
+				ИЛИ РабочийУчебныйПланВидыОбученияСеминары.Ссылка.БазовыйУчебныйПлан.МодульноеОбучение = ИСТИНА
+			ТОГДА РабочийУчебныйПланВидыОбученияСеминары.ЧасовВНеделю
+		ИНАЧЕ РабочийУчебныйПланВидыОбученияСеминары.Часов
+	КОНЕЦ КАК ЧасовВНеделюСеминары,
+	РабочийУчебныйПланВидыОбученияСамостоятельная.Часов КАК Самостоятельная,
+	УчебныйПланВидыКонтроля.ВидКонтроля КАК ФормаКонтроля,
+	ВЫБОР
+		КОГДА НЕ УчебныйПланВидыКурсовая.ВидКонтроля = ЗНАЧЕНИЕ(Справочник.ВидыАттестации.ПустаяСсылка)
+			ТОГДА "КП/КР"
+		ИНАЧЕ ""
+	КОНЕЦ КАК Курсовая,
+	РабочийУчебныйПланПлан.Кафедра,
+	РабочийУчебныйПланПлан.Кафедра.Код КАК Абревиатура
+ИЗ
+	Документ.УчебныйПлан.План КАК УчебныйПланПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			УчебныйПланПлан.ЦиклДисциплин КАК ЦиклДисциплин,
+			УчебныйПланПлан.Компонент КАК Компонент,
+			УчебныйПланПлан.Дисциплина КАК Дисциплина,
+			УчебныйПланВидыОбучения.Ссылка КАК Ссылка,
+			УчебныйПланВидыОбучения.Семестр КАК Семестр,
+			СУММА(УчебныйПланВидыОбучения.Часов) КАК Часов
+		ИЗ
+			Документ.УчебныйПлан.План КАК УчебныйПланПлан
+				ЛЕВОЕ СОЕДИНЕНИЕ Документ.УчебныйПлан.ВидыОбучения КАК УчебныйПланВидыОбучения
+				ПО УчебныйПланПлан.Ссылка = УчебныйПланВидыОбучения.Ссылка
+					И УчебныйПланПлан.Компонент = УчебныйПланВидыОбучения.Компонент
+					И УчебныйПланПлан.ЦиклДисциплин = УчебныйПланВидыОбучения.ЦиклДисциплин
+					И УчебныйПланПлан.Дисциплина = УчебныйПланВидыОбучения.Дисциплина
+		ГДЕ
+			УчебныйПланВидыОбучения.Ссылка.Организация = &amp;Организация
+			И УчебныйПланПлан.Ссылка.ГодПоступления В(&amp;ГодПоступления)
+		
+		СГРУППИРОВАТЬ ПО
+			УчебныйПланПлан.ЦиклДисциплин,
+			УчебныйПланПлан.Компонент,
+			УчебныйПланПлан.Дисциплина,
+			УчебныйПланВидыОбучения.Ссылка,
+			УчебныйПланВидыОбучения.Семестр) КАК ВидыОбученияПоПлану
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан.ВидыОбучения КАК РабочийУчебныйПланВидыОбученияЛекции
+			ПО (РабочийУчебныйПланВидыОбученияЛекции.ВидОбучения.Лекция = ИСТИНА)
+				И ВидыОбученияПоПлану.ЦиклДисциплин = РабочийУчебныйПланВидыОбученияЛекции.ЦиклДисциплин
+				И ВидыОбученияПоПлану.Дисциплина = РабочийУчебныйПланВидыОбученияЛекции.ДисциплинаБазового
+				И ВидыОбученияПоПлану.Компонент = РабочийУчебныйПланВидыОбученияЛекции.Компонент
+				И ВидыОбученияПоПлану.Семестр = РабочийУчебныйПланВидыОбученияЛекции.Семестр
+				И ВидыОбученияПоПлану.Ссылка = РабочийУчебныйПланВидыОбученияЛекции.Ссылка.БазовыйУчебныйПлан
+				И (РабочийУчебныйПланВидыОбученияЛекции.Ссылка.ПометкаУдаления = ЛОЖЬ)
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан.ВидыОбучения КАК РабочийУчебныйПланВидыОбученияКонсультации
+			ПО ВидыОбученияПоПлану.ЦиклДисциплин = РабочийУчебныйПланВидыОбученияКонсультации.ЦиклДисциплин
+				И ВидыОбученияПоПлану.Компонент = РабочийУчебныйПланВидыОбученияКонсультации.Компонент
+				И ВидыОбученияПоПлану.Дисциплина = РабочийУчебныйПланВидыОбученияКонсультации.ДисциплинаБазового
+				И ВидыОбученияПоПлану.Семестр = РабочийУчебныйПланВидыОбученияКонсультации.Семестр
+				И (РабочийУчебныйПланВидыОбученияКонсультации.ВидОбучения.Консультация = ИСТИНА)
+				И ВидыОбученияПоПлану.Ссылка = РабочийУчебныйПланВидыОбученияКонсультации.Ссылка.БазовыйУчебныйПлан
+				И (РабочийУчебныйПланВидыОбученияКонсультации.Ссылка.ПометкаУдаления = ЛОЖЬ)
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан.ВидыОбучения КАК РабочийУчебныйПланВидыОбученияСамостоятельная
+			ПО (РабочийУчебныйПланВидыОбученияСамостоятельная.ВидОбучения.НеаудиторныеЗанятия = ИСТИНА)
+				И ВидыОбученияПоПлану.ЦиклДисциплин = РабочийУчебныйПланВидыОбученияСамостоятельная.ЦиклДисциплин
+				И ВидыОбученияПоПлану.Компонент = РабочийУчебныйПланВидыОбученияСамостоятельная.Компонент
+				И ВидыОбученияПоПлану.Дисциплина = РабочийУчебныйПланВидыОбученияСамостоятельная.Дисциплина
+				И ВидыОбученияПоПлану.Семестр = РабочийУчебныйПланВидыОбученияСамостоятельная.Семестр
+				И ВидыОбученияПоПлану.Ссылка = РабочийУчебныйПланВидыОбученияСамостоятельная.Ссылка.БазовыйУчебныйПлан
+				И (РабочийУчебныйПланВидыОбученияСамостоятельная.Ссылка.ПометкаУдаления = ЛОЖЬ)
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан.ВидыОбучения КАК РабочийУчебныйПланВидыОбученияСеминары
+			ПО ВидыОбученияПоПлану.ЦиклДисциплин = РабочийУчебныйПланВидыОбученияСеминары.ЦиклДисциплин
+				И ВидыОбученияПоПлану.Компонент = РабочийУчебныйПланВидыОбученияСеминары.Компонент
+				И ВидыОбученияПоПлану.Дисциплина = РабочийУчебныйПланВидыОбученияСеминары.ДисциплинаБазового
+				И ВидыОбученияПоПлану.Семестр = РабочийУчебныйПланВидыОбученияСеминары.Семестр
+				И ВидыОбученияПоПлану.Ссылка = РабочийУчебныйПланВидыОбученияСеминары.Ссылка.БазовыйУчебныйПлан
+				И (РабочийУчебныйПланВидыОбученияСеминары.ВидОбучения.Семинар = ИСТИНА)
+				И (РабочийУчебныйПланВидыОбученияСеминары.Ссылка.ПометкаУдаления = ЛОЖЬ)
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.УчебныйПлан.ВидыКонтроля КАК УчебныйПланВидыКонтроля
+			ПО ВидыОбученияПоПлану.ЦиклДисциплин = УчебныйПланВидыКонтроля.ЦиклДисциплин
+				И ВидыОбученияПоПлану.Компонент = УчебныйПланВидыКонтроля.Компонент
+				И ВидыОбученияПоПлану.Дисциплина = УчебныйПланВидыКонтроля.Дисциплина
+				И ВидыОбученияПоПлану.Ссылка = УчебныйПланВидыКонтроля.Ссылка
+				И ВидыОбученияПоПлану.Семестр = УчебныйПланВидыКонтроля.Семестр
+				И (НЕ УчебныйПланВидыКонтроля.ВидКонтроля В (ЗНАЧЕНИЕ(Справочник.ВидыАттестации.КурсоваяРабота), ЗНАЧЕНИЕ(Справочник.ВидыАттестации.КурсовойПроект)))
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.УчебныйПлан.ВидыКонтроля КАК УчебныйПланВидыКурсовая
+			ПО ВидыОбученияПоПлану.Ссылка = УчебныйПланВидыКурсовая.Ссылка
+				И ВидыОбученияПоПлану.Компонент = УчебныйПланВидыКурсовая.Компонент
+				И ВидыОбученияПоПлану.Дисциплина = УчебныйПланВидыКурсовая.Дисциплина
+				И ВидыОбученияПоПлану.Семестр = УчебныйПланВидыКурсовая.Семестр
+				И ВидыОбученияПоПлану.ЦиклДисциплин = УчебныйПланВидыКурсовая.ЦиклДисциплин
+				И (УчебныйПланВидыКурсовая.ВидКонтроля В (ЗНАЧЕНИЕ(Справочник.ВидыАттестации.КурсоваяРабота), ЗНАЧЕНИЕ(Справочник.ВидыАттестации.КурсовойПроект)))
+		ПО УчебныйПланПлан.Ссылка = ВидыОбученияПоПлану.Ссылка
+			И УчебныйПланПлан.ЦиклДисциплин = ВидыОбученияПоПлану.ЦиклДисциплин
+			И УчебныйПланПлан.Компонент = ВидыОбученияПоПлану.Компонент
+			И УчебныйПланПлан.Дисциплина = ВидыОбученияПоПлану.Дисциплина
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан.План КАК РабочийУчебныйПланПлан
+		ПО УчебныйПланПлан.ЦиклДисциплин = РабочийУчебныйПланПлан.ЦиклДисциплин
+			И УчебныйПланПлан.Компонент = РабочийУчебныйПланПлан.Компонент
+			И УчебныйПланПлан.Дисциплина = РабочийУчебныйПланПлан.ДисциплинаБазового
+			И УчебныйПланПлан.Ссылка = РабочийУчебныйПланПлан.Ссылка.БазовыйУчебныйПлан
+			И (РабочийУчебныйПланПлан.Ссылка.ПометкаУдаления = ЛОЖЬ)
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.УчебныйПлан.План КАК УчебныйПланПланПрофили
+		ПО УчебныйПланПлан.Ссылка = УчебныйПланПланПрофили.Ссылка
+			И (УчебныйПланПланПрофили.Компонент ССЫЛКА Справочник.КлассификаторСпециализаций)
+			И (ВЫБОР
+				КОГДА УчебныйПланПлан.Компонент ССЫЛКА Справочник.КлассификаторСпециализаций
+					ТОГДА УчебныйПланПлан.Компонент = УчебныйПланПланПрофили.Компонент
+				КОГДА УчебныйПланПлан.Компонент.Профиль ССЫЛКА Справочник.КлассификаторСпециализаций
+					ТОГДА УчебныйПланПлан.Компонент.Профиль = УчебныйПланПланПрофили.Компонент
+				ИНАЧЕ ИСТИНА
+			КОНЕЦ)
+ГДЕ
+	УчебныйПланПлан.Ссылка.ПометкаУдаления = ЛОЖЬ
+	И УчебныйПланПлан.Ссылка.Организация = &amp;Организация
+	И УчебныйПланПлан.Ссылка.ГодПоступления В(&amp;ГодПоступления)
+	И НЕ УчебныйПланПлан.Дисциплина = ЗНАЧЕНИЕ(Справочник.ДисциплиныОбучения.ПустаяСсылка)
+	И УчебныйПланПлан.Ссылка.Состояние = ЗНАЧЕНИЕ(Перечисление.СостоянияОбъектов.Утвержден)
+
+УПОРЯДОЧИТЬ ПО
+	Номер,
+	Семестр,
+	Дисциплина,
+	Профиль</query>
+	</dataSet>
+	<parameter>
+		<name>ГодПоступления</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Год поступления</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+		<inputParameters>
+			<dcscor:item>
+				<dcscor:parameter>ВыборГруппИЭлементов</dcscor:parameter>
+				<dcscor:value xmlns:d5p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d5p1:FoldersAndItemsUse">Items</dcscor:value>
+			</dcscor:item>
+		</inputParameters>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГодНабора</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Дисциплина</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗачетныеЕдиницыВСеместре</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КодНаправления</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Профиль</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Курсовая</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Недель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Самостоятельная</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Семестр</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Ссылка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МестоОбученияКод</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номер</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Состояние</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТипДисциплины</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТипООП</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаКонтроля</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Часов</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЧасовВНеделюКонсультаций</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЧасовВНеделюСеминары</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЧасовВНеделюлекций</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Кафедра</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Абревиатура</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГодПоступления</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>2acd3bc3-1f30-4af8-bd94-fb2d51237193</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>2d9290b7-bb20-45d4-9f29-c250e030582e</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Ссылка</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Состояние</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Номер</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>НаименованиеООП</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Профиль</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Семестр</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Дисциплина</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:field>Ссылка</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:field>Состояние</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Номер</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>МестоОбученияКод</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ГодНабора</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ТипООП</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ФормаОбучения</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КодНаправления</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>НаименованиеООП</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Профиль</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Семестр</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Недель</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Дисциплина</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ТипДисциплины</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ЗачетныеЕдиницыВСеместре</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Часов</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ЧасовВНеделюлекций</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ЧасовВНеделюСеминары</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ЧасовВНеделюКонсультаций</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Самостоятельная</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ФормаКонтроля</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Курсовая</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Кафедра</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Абревиатура</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

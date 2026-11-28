@@ -1,0 +1,1535 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Данные по соц. карте</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ОбновитьДанные" id="262">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ОбновитьДанные</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.Refresh</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ОбновитьДанныеРасширеннаяПодсказка" id="263"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="Декорация" id="288">
+			<HorizontalStretch>true</HorizontalStretch>
+			<ContextMenu name="ДекорацияКонтекстноеМеню" id="289"/>
+			<ExtendedTooltip name="ДекорацияРасширеннаяПодсказка" id="290"/>
+		</LabelDecoration>
+		<UsualGroup name="Группа1" id="331">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа1</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="332"/>
+			<ChildItems>
+				<InputField name="Студент" id="1">
+					<DataPath>Запись.Студент</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="3"/>
+					<Events>
+						<Event name="OnChange">СтудентПриИзменении</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="Архив" id="333">
+					<DataPath>Запись.Архив</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="АрхивКонтекстноеМеню" id="334"/>
+					<ExtendedTooltip name="АрхивРасширеннаяПодсказка" id="335"/>
+				</CheckBoxField>
+				<CheckBoxField name="ИзмененТребуетсяВыгрузка" id="336">
+					<DataPath>Запись.ИзмененТребуетсяВыгрузка</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИзмененТребуетсяВыгрузкаКонтекстноеМеню" id="337"/>
+					<ExtendedTooltip name="ИзмененТребуетсяВыгрузкаРасширеннаяПодсказка" id="338"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраниц" id="166">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страниц</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страниц</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницРасширеннаяПодсказка" id="167"/>
+			<ChildItems>
+				<Page name="ГруппаСтраницаОсновная" id="168">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основная</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страница основная</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницаОсновнаяРасширеннаяПодсказка" id="169"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаФИО" id="186">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ФИО</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ФИО</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаФИОРасширеннаяПодсказка" id="187"/>
+							<ChildItems>
+								<InputField name="Фамилия" id="4">
+									<DataPath>Запись.Фамилия</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ФамилияКонтекстноеМеню" id="5"/>
+									<ExtendedTooltip name="ФамилияРасширеннаяПодсказка" id="6"/>
+								</InputField>
+								<InputField name="Имя" id="7">
+									<DataPath>Запись.Имя</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ИмяКонтекстноеМеню" id="8"/>
+									<ExtendedTooltip name="ИмяРасширеннаяПодсказка" id="9"/>
+								</InputField>
+								<InputField name="Отчество" id="10">
+									<DataPath>Запись.Отчество</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ОтчествоКонтекстноеМеню" id="11"/>
+									<ExtendedTooltip name="ОтчествоРасширеннаяПодсказка" id="12"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаДатаРождениПол" id="188">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа дата рождени пол</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа дата рождени пол</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДатаРождениПолРасширеннаяПодсказка" id="189"/>
+							<ChildItems>
+								<InputField name="ДатаРождения" id="13">
+									<DataPath>Запись.ДатаРождения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="ДатаРожденияРасширеннаяПодсказка" id="15"/>
+								</InputField>
+								<InputField name="Страна" id="19">
+									<DataPath>Запись.Гражданство</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="СтранаКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="СтранаРасширеннаяПодсказка" id="21"/>
+								</InputField>
+								<InputField name="Пол" id="16">
+									<DataPath>Запись.Пол</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ПолКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="ПолРасширеннаяПодсказка" id="18"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПаспортныеДанные" id="172">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные об документе удостоверяющем личность</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа паспортные данные</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаПаспортныеДанныеРасширеннаяПодсказка" id="173"/>
+							<ChildItems>
+								<InputField name="ДокументВид" id="22">
+									<DataPath>Запись.ДокументВид</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДокументВидКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="ДокументВидРасширеннаяПодсказка" id="24"/>
+								</InputField>
+								<UsualGroup name="ГруппаСерияНомер" id="190">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа серия номер</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа серия номер</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаСерияНомерРасширеннаяПодсказка" id="191"/>
+									<ChildItems>
+										<InputField name="ДокументСерия" id="25">
+											<DataPath>Запись.ДокументСерия</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ДокументСерияКонтекстноеМеню" id="26"/>
+											<ExtendedTooltip name="ДокументСерияРасширеннаяПодсказка" id="27"/>
+										</InputField>
+										<InputField name="ДокументНомер" id="28">
+											<DataPath>Запись.ДокументНомер</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ДокументНомерКонтекстноеМеню" id="29"/>
+											<ExtendedTooltip name="ДокументНомерРасширеннаяПодсказка" id="30"/>
+										</InputField>
+										<InputField name="ДокументДатаВыдачи" id="31">
+											<DataPath>Запись.ДокументДатаВыдачи</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ДокументДатаВыдачиКонтекстноеМеню" id="32"/>
+											<ExtendedTooltip name="ДокументДатаВыдачиРасширеннаяПодсказка" id="33"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ДокументКемВыдан" id="34">
+									<DataPath>Запись.ДокументКемВыдан</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДокументКемВыданКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="ДокументКемВыданРасширеннаяПодсказка" id="36"/>
+								</InputField>
+								<InputField name="ДокументКодПодразделения" id="37">
+									<DataPath>Запись.ДокументКодПодразделения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДокументКодПодразделенияКонтекстноеМеню" id="38"/>
+									<ExtendedTooltip name="ДокументКодПодразделенияРасширеннаяПодсказка" id="39"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="СНИЛС" id="133">
+							<DataPath>Запись.СНИЛС</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="СНИЛСКонтекстноеМеню" id="134"/>
+							<ExtendedTooltip name="СНИЛСРасширеннаяПодсказка" id="135"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаСтраницаАдрес" id="170">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Адрес, телефон</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страница основная</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ExtendedTooltip name="ГруппаСтраницаАдресРасширеннаяПодсказка" id="171"/>
+					<ChildItems>
+						<Pages name="ГруппаСтраницыАдреса" id="178">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа страницы адреса</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа страницы адреса</v8:content>
+								</v8:item>
+							</ToolTip>
+							<PagesRepresentation>TabsOnTop</PagesRepresentation>
+							<ExtendedTooltip name="ГруппаСтраницыАдресаРасширеннаяПодсказка" id="179"/>
+							<ChildItems>
+								<Page name="ГруппаАдресРегистрации" id="174">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Адрес места жительства</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа адрес регистрации</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="ГруппаАдресРегистрацииРасширеннаяПодсказка" id="175"/>
+									<ChildItems>
+										<InputField name="АдресРегистрацииСтрокой" id="40">
+											<DataPath>Запись.АдресРегистрацииСтрокой</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Адрес строкой</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресРегистрацииСтрокойКонтекстноеМеню" id="41"/>
+											<ExtendedTooltip name="АдресРегистрацииСтрокойРасширеннаяПодсказка" id="42"/>
+										</InputField>
+										<InputField name="АдресРегистрацииСтрана" id="43">
+											<DataPath>Запись.АдресРегистрацииСтрана</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Страна</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресРегистрацииСтранаКонтекстноеМеню" id="44"/>
+											<ExtendedTooltip name="АдресРегистрацииСтранаРасширеннаяПодсказка" id="45"/>
+										</InputField>
+										<UsualGroup name="ГруппаСубъектРайон" id="192">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа субъект район</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа субъект район</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСубъектРайонРасширеннаяПодсказка" id="193"/>
+											<ChildItems>
+												<InputField name="АдресРегистрацииСубъект" id="46">
+													<DataPath>Запись.АдресРегистрацииСубъект</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Субъект</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииСубъектКонтекстноеМеню" id="47"/>
+													<ExtendedTooltip name="АдресРегистрацииСубъектРасширеннаяПодсказка" id="48"/>
+												</InputField>
+												<InputField name="АдресРегистрацииРайон" id="49">
+													<DataPath>Запись.АдресРегистрацииРайон</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Район</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииРайонКонтекстноеМеню" id="50"/>
+													<ExtendedTooltip name="АдресРегистрацииРайонРасширеннаяПодсказка" id="51"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаГородНаселенныйПункт" id="194">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа город населенный пункт</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа город населенный пункт</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаГородНаселенныйПунктРасширеннаяПодсказка" id="195"/>
+											<ChildItems>
+												<InputField name="АдресРегистрацииГород" id="52">
+													<DataPath>Запись.АдресРегистрацииГород</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Город</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииГородКонтекстноеМеню" id="53"/>
+													<ExtendedTooltip name="АдресРегистрацииГородРасширеннаяПодсказка" id="54"/>
+												</InputField>
+												<InputField name="АдресРегистрацииНаселенныйПункт" id="55">
+													<DataPath>Запись.АдресРегистрацииНаселенныйПункт</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Населенный пункт</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииНаселенныйПунктКонтекстноеМеню" id="56"/>
+													<ExtendedTooltip name="АдресРегистрацииНаселенныйПунктРасширеннаяПодсказка" id="57"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="АдресРегистрацииУлица" id="58">
+											<DataPath>Запись.АдресРегистрацииУлица</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Улица</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресРегистрацииУлицаКонтекстноеМеню" id="59"/>
+											<ExtendedTooltip name="АдресРегистрацииУлицаРасширеннаяПодсказка" id="60"/>
+										</InputField>
+										<UsualGroup name="ГруппаДопТерритория" id="196">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа доп территория</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа доп территория</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаДопТерриторияРасширеннаяПодсказка" id="197"/>
+											<ChildItems>
+												<InputField name="АдресРегистрацииДополнительнаяТерритория" id="61">
+													<DataPath>Запись.АдресРегистрацииДополнительнаяТерритория</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Доп. территория</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииДополнительнаяТерриторияКонтекстноеМеню" id="62"/>
+													<ExtendedTooltip name="АдресРегистрацииДополнительнаяТерриторияРасширеннаяПодсказка" id="63"/>
+												</InputField>
+												<InputField name="АдресРегистрацииДополнительнаяТерриторияУлица" id="64">
+													<DataPath>Запись.АдресРегистрацииДополнительнаяТерриторияУлица</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Улица доп. территории</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииДополнительнаяТерриторияУлицаКонтекстноеМеню" id="65"/>
+													<ExtendedTooltip name="АдресРегистрацииДополнительнаяТерриторияУлицаРасширеннаяПодсказка" id="66"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="АдресРегистрацииИндекс" id="67">
+											<DataPath>Запись.АдресРегистрацииИндекс</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Индекс</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресРегистрацииИндексКонтекстноеМеню" id="68"/>
+											<ExtendedTooltip name="АдресРегистрацииИндексРасширеннаяПодсказка" id="69"/>
+										</InputField>
+										<UsualGroup name="ГруппаДомСтроение" id="198">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа дом строение</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа дом строение</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаДомСтроениеРасширеннаяПодсказка" id="199"/>
+											<ChildItems>
+												<InputField name="АдресРегистрацииДом" id="70">
+													<DataPath>Запись.АдресРегистрацииДом</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Дом</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииДомКонтекстноеМеню" id="71"/>
+													<ExtendedTooltip name="АдресРегистрацииДомРасширеннаяПодсказка" id="72"/>
+												</InputField>
+												<InputField name="АдресРегистрацииСтроение" id="73">
+													<DataPath>Запись.АдресРегистрацииСтроение</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Строение</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииСтроениеКонтекстноеМеню" id="74"/>
+													<ExtendedTooltip name="АдресРегистрацииСтроениеРасширеннаяПодсказка" id="75"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаКорпусКвартира" id="200">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа корпус квартира</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа корпус квартира</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаКорпусКвартираРасширеннаяПодсказка" id="201"/>
+											<ChildItems>
+												<InputField name="АдресРегистрацииКорпус" id="76">
+													<DataPath>Запись.АдресРегистрацииКорпус</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Корпус</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииКорпусКонтекстноеМеню" id="77"/>
+													<ExtendedTooltip name="АдресРегистрацииКорпусРасширеннаяПодсказка" id="78"/>
+												</InputField>
+												<InputField name="АдресРегистрацииКвартира" id="79">
+													<DataPath>Запись.АдресРегистрацииКвартира</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Квартира</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресРегистрацииКвартираКонтекстноеМеню" id="80"/>
+													<ExtendedTooltip name="АдресРегистрацииКвартираРасширеннаяПодсказка" id="81"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+								<Page name="ГруппаАдресФактический" id="176">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Фактический адрес</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа адрес фактический</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="ГруппаАдресФактическийРасширеннаяПодсказка" id="177"/>
+									<ChildItems>
+										<InputField name="АдресФактическийСтрокой" id="82">
+											<DataPath>Запись.АдресФактическийСтрокой</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Адрес строкой</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресФактическийСтрокойКонтекстноеМеню" id="83"/>
+											<ExtendedTooltip name="АдресФактическийСтрокойРасширеннаяПодсказка" id="84"/>
+										</InputField>
+										<InputField name="АдресФактическийСтрана" id="85">
+											<DataPath>Запись.АдресФактическийСтрана</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Страна</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресФактическийСтранаКонтекстноеМеню" id="86"/>
+											<ExtendedTooltip name="АдресФактическийСтранаРасширеннаяПодсказка" id="87"/>
+										</InputField>
+										<UsualGroup name="ГруппаСубъектРайонФакт" id="202">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа субъект район</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа субъект район</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСубъектРайонФактРасширеннаяПодсказка" id="203"/>
+											<ChildItems>
+												<InputField name="АдресФактическийСубъект" id="88">
+													<DataPath>Запись.АдресФактическийСубъект</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Субъект</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийСубъектКонтекстноеМеню" id="89"/>
+													<ExtendedTooltip name="АдресФактическийСубъектРасширеннаяПодсказка" id="90"/>
+												</InputField>
+												<InputField name="АдресФактическийРайон" id="91">
+													<DataPath>Запись.АдресФактическийРайон</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Район</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийРайонКонтекстноеМеню" id="92"/>
+													<ExtendedTooltip name="АдресФактическийРайонРасширеннаяПодсказка" id="93"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаГородНаселенныйПунктФакт" id="210">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа город населенный пункт</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа город населенный пункт</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаГородНаселенныйПунктФактРасширеннаяПодсказка" id="211"/>
+											<ChildItems>
+												<InputField name="АдресФактическийГород" id="94">
+													<DataPath>Запись.АдресФактическийГород</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Город</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийГородКонтекстноеМеню" id="95"/>
+													<ExtendedTooltip name="АдресФактическийГородРасширеннаяПодсказка" id="96"/>
+												</InputField>
+												<InputField name="АдресФактическийНаселенныйПункт" id="97">
+													<DataPath>Запись.АдресФактическийНаселенныйПункт</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Населенный пункт</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийНаселенныйПунктКонтекстноеМеню" id="98"/>
+													<ExtendedTooltip name="АдресФактическийНаселенныйПунктРасширеннаяПодсказка" id="99"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="АдресФактическийУлица" id="100">
+											<DataPath>Запись.АдресФактическийУлица</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Улица</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресФактическийУлицаКонтекстноеМеню" id="101"/>
+											<ExtendedTooltip name="АдресФактическийУлицаРасширеннаяПодсказка" id="102"/>
+										</InputField>
+										<UsualGroup name="ГруппаДопТерриторияФакт" id="218">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа доп территория</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа доп территория</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаДопТерриторияФактРасширеннаяПодсказка" id="219"/>
+											<ChildItems>
+												<InputField name="АдресФактическийДополнительнаяТерритория" id="103">
+													<DataPath>Запись.АдресФактическийДополнительнаяТерритория</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Доп. территория</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийДополнительнаяТерриторияКонтекстноеМеню" id="104"/>
+													<ExtendedTooltip name="АдресФактическийДополнительнаяТерриторияРасширеннаяПодсказка" id="105"/>
+												</InputField>
+												<InputField name="АдресФактическийДополнительнаяТерриторияУлица" id="106">
+													<DataPath>Запись.АдресФактическийДополнительнаяТерриторияУлица</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Улица доп. территории</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийДополнительнаяТерриторияУлицаКонтекстноеМеню" id="107"/>
+													<ExtendedTooltip name="АдресФактическийДополнительнаяТерриторияУлицаРасширеннаяПодсказка" id="108"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="АдресФактическийИндекс" id="109">
+											<DataPath>Запись.АдресФактическийИндекс</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Индекс</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="АдресФактическийИндексКонтекстноеМеню" id="110"/>
+											<ExtendedTooltip name="АдресФактическийИндексРасширеннаяПодсказка" id="111"/>
+										</InputField>
+										<UsualGroup name="ГруппаДомСтроениеФакт" id="226">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа дом строение</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа дом строение</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаДомСтроениеФактРасширеннаяПодсказка" id="227"/>
+											<ChildItems>
+												<InputField name="АдресФактическийДом" id="112">
+													<DataPath>Запись.АдресФактическийДом</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Дом</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийДомКонтекстноеМеню" id="113"/>
+													<ExtendedTooltip name="АдресФактическийДомРасширеннаяПодсказка" id="114"/>
+												</InputField>
+												<InputField name="АдресФактическийСтроение" id="115">
+													<DataPath>Запись.АдресФактическийСтроение</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Строение</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийСтроениеКонтекстноеМеню" id="116"/>
+													<ExtendedTooltip name="АдресФактическийСтроениеРасширеннаяПодсказка" id="117"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаКорпусКвартираФакт" id="234">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа корпус квартира</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа корпус квартира</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаКорпусКвартираФактРасширеннаяПодсказка" id="235"/>
+											<ChildItems>
+												<InputField name="АдресФактическийКорпус" id="118">
+													<DataPath>Запись.АдресФактическийКорпус</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Корпус</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийКорпусКонтекстноеМеню" id="119"/>
+													<ExtendedTooltip name="АдресФактическийКорпусРасширеннаяПодсказка" id="120"/>
+												</InputField>
+												<InputField name="АдресФактическийКвартира" id="121">
+													<DataPath>Запись.АдресФактическийКвартира</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Квартира</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="АдресФактическийКвартираКонтекстноеМеню" id="122"/>
+													<ExtendedTooltip name="АдресФактическийКвартираРасширеннаяПодсказка" id="123"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+								<Page name="ГруппаТелефоны" id="180">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Иная контактная информация</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа телефоны</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="ГруппаТелефоныРасширеннаяПодсказка" id="181"/>
+									<ChildItems>
+										<InputField name="ДомашнийТелефон" id="124">
+											<DataPath>Запись.ДомашнийТелефон</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ДомашнийТелефонКонтекстноеМеню" id="125"/>
+											<ExtendedTooltip name="ДомашнийТелефонРасширеннаяПодсказка" id="126"/>
+										</InputField>
+										<InputField name="МобильныйТелефон" id="127">
+											<DataPath>Запись.МобильныйТелефон</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="МобильныйТелефонКонтекстноеМеню" id="128"/>
+											<ExtendedTooltip name="МобильныйТелефонРасширеннаяПодсказка" id="129"/>
+										</InputField>
+										<InputField name="ЭлектронныйАдрес" id="130">
+											<DataPath>Запись.ЭлектронныйАдрес</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ЭлектронныйАдресКонтекстноеМеню" id="131"/>
+											<ExtendedTooltip name="ЭлектронныйАдресРасширеннаяПодсказка" id="132"/>
+										</InputField>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаИнформацияОбОбучении" id="182">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Информация об обучении</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа информация об обучении</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаИнформацияОбОбученииРасширеннаяПодсказка" id="183"/>
+					<ChildItems>
+						<InputField name="Организация" id="136">
+							<DataPath>Запись.Организация</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="137"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="138"/>
+						</InputField>
+						<InputField name="МестоОбучения" id="139">
+							<DataPath>Запись.МестоОбучения</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="МестоОбученияКонтекстноеМеню" id="140"/>
+							<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="141"/>
+						</InputField>
+						<InputField name="Зачетка" id="142">
+							<DataPath>Запись.Зачетка</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ЗачеткаКонтекстноеМеню" id="143"/>
+							<ExtendedTooltip name="ЗачеткаРасширеннаяПодсказка" id="144"/>
+						</InputField>
+						<UsualGroup name="ГруппаСтатус" id="236">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа статус</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа статус</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаСтатусРасширеннаяПодсказка" id="237"/>
+							<ChildItems>
+								<InputField name="Статус" id="145">
+									<DataPath>Запись.Статус</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="СтатусКонтекстноеМеню" id="146"/>
+									<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="147"/>
+								</InputField>
+								<InputField name="СтатусДатаИзменения" id="148">
+									<DataPath>Запись.СтатусДатаИзменения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата изменения</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="СтатусДатаИзмененияКонтекстноеМеню" id="149"/>
+									<ExtendedTooltip name="СтатусДатаИзмененияРасширеннаяПодсказка" id="150"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаДатыОбучения" id="299">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа даты обучения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа даты обучения</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДатыОбученияРасширеннаяПодсказка" id="300"/>
+							<ChildItems>
+								<InputField name="ДатаНачалаОбучения" id="151">
+									<DataPath>Запись.ДатаНачалаОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДатаНачалаОбученияКонтекстноеМеню" id="152"/>
+									<ExtendedTooltip name="ДатаНачалаОбученияРасширеннаяПодсказка" id="153"/>
+								</InputField>
+								<InputField name="ДатаОкончанияОбучения" id="301">
+									<DataPath>Запись.ДатаОкончанияОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ДатаОкончанияОбученияКонтекстноеМеню" id="302"/>
+									<ExtendedTooltip name="ДатаОкончанияОбученияРасширеннаяПодсказка" id="303"/>
+								</InputField>
+								<InputField name="ДатаНачалаАкадемическогоОтпуска" id="325">
+									<DataPath>Запись.ДатаНачалаАкадемическогоОтпуска</DataPath>
+									<ContextMenu name="ДатаНачалаАкадемическогоОтпускаКонтекстноеМеню" id="326"/>
+									<ExtendedTooltip name="ДатаНачалаАкадемическогоОтпускаРасширеннаяПодсказка" id="327"/>
+								</InputField>
+								<InputField name="ДатаОкончанияАкадемическогоОтпуска" id="328">
+									<DataPath>Запись.ДатаОкончанияАкадемическогоОтпуска</DataPath>
+									<ContextMenu name="ДатаОкончанияАкадемическогоОтпускаКонтекстноеМеню" id="329"/>
+									<ExtendedTooltip name="ДатаОкончанияАкадемическогоОтпускаРасширеннаяПодсказка" id="330"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="Курс" id="154">
+							<DataPath>Запись.Курс</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="КурсКонтекстноеМеню" id="155"/>
+							<ExtendedTooltip name="КурсРасширеннаяПодсказка" id="156"/>
+						</InputField>
+						<UsualGroup name="ГруппаПрограммаФормаОбучения" id="238">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа программа форма обучения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа программа форма обучения</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПрограммаФормаОбученияРасширеннаяПодсказка" id="239"/>
+							<ChildItems>
+								<InputField name="ФормыОбучения" id="157">
+									<DataPath>Запись.ФормыОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ФормыОбученияКонтекстноеМеню" id="158"/>
+									<ExtendedTooltip name="ФормыОбученияРасширеннаяПодсказка" id="159"/>
+								</InputField>
+								<InputField name="ПрограммаОбучения" id="160">
+									<DataPath>Запись.ПрограммаОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Квалификация</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ПрограммаОбученияКонтекстноеМеню" id="161"/>
+									<ExtendedTooltip name="ПрограммаОбученияРасширеннаяПодсказка" id="162"/>
+								</InputField>
+								<InputField name="Направление" id="322">
+									<DataPath>Запись.Направление</DataPath>
+									<ContextMenu name="НаправлениеКонтекстноеМеню" id="323"/>
+									<ExtendedTooltip name="НаправлениеРасширеннаяПодсказка" id="324"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПредыдущиеДанныеОбучения" id="264">
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Предыдущие данные обучения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа предыдущие данные обучения</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаПредыдущиеДанныеОбученияРасширеннаяПодсказка" id="265"/>
+							<ChildItems>
+								<InputField name="ПредыдущаяОрганизация" id="266">
+									<DataPath>Запись.ПредыдущаяОрганизация</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Организация</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ПредыдущаяОрганизацияКонтекстноеМеню" id="267"/>
+									<ExtendedTooltip name="ПредыдущаяОрганизацияРасширеннаяПодсказка" id="268"/>
+								</InputField>
+								<InputField name="ПредыдущаяМестоОбучения" id="269">
+									<DataPath>Запись.ПредыдущаяМестоОбучения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Место обучения</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ПредыдущаяМестоОбученияКонтекстноеМеню" id="270"/>
+									<ExtendedTooltip name="ПредыдущаяМестоОбученияРасширеннаяПодсказка" id="271"/>
+								</InputField>
+								<UsualGroup name="ГруппаПредыдущиеКурсСтатус" id="284">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа предыдущие курс статус</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа предыдущие курс статус</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПредыдущиеКурсСтатусРасширеннаяПодсказка" id="285"/>
+									<ChildItems>
+										<InputField name="ПредыдущаяСтатус" id="272">
+											<DataPath>Запись.ПредыдущаяСтатус</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Статус</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ПредыдущаяСтатусКонтекстноеМеню" id="273"/>
+											<ExtendedTooltip name="ПредыдущаяСтатусРасширеннаяПодсказка" id="274"/>
+										</InputField>
+										<InputField name="ПредыдущаяКурс" id="275">
+											<DataPath>Запись.ПредыдущаяКурс</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Курс</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ПредыдущаяКурсКонтекстноеМеню" id="276"/>
+											<ExtendedTooltip name="ПредыдущаяКурсРасширеннаяПодсказка" id="277"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаПредыдущиеФормаПрограммаОбучения" id="286">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа предыдущие форма программа обучения</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа предыдущие форма программа обучения</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПредыдущиеФормаПрограммаОбученияРасширеннаяПодсказка" id="287"/>
+									<ChildItems>
+										<InputField name="ПредыдущаяФормыОбучения" id="278">
+											<DataPath>Запись.ПредыдущаяФормыОбучения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Форма обучения</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ПредыдущаяФормыОбученияКонтекстноеМеню" id="279"/>
+											<ExtendedTooltip name="ПредыдущаяФормыОбученияРасширеннаяПодсказка" id="280"/>
+										</InputField>
+										<InputField name="ПредыдущаяПрограммаОбучения" id="281">
+											<DataPath>Запись.ПредыдущаяПрограммаОбучения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Квалификация</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ПредыдущаяПрограммаОбученияКонтекстноеМеню" id="282"/>
+											<ExtendedTooltip name="ПредыдущаяПрограммаОбученияРасширеннаяПодсказка" id="283"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПоследнийПриказ" id="184">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Последний приказ</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа последний приказ</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПоследнийПриказРасширеннаяПодсказка" id="185"/>
+					<ChildItems>
+						<InputField name="ПоследнийПриказПоСтуденту" id="163">
+							<DataPath>Запись.ПоследнийПриказПоСтуденту</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ПоследнийПриказПоСтудентуКонтекстноеМеню" id="164"/>
+							<ExtendedTooltip name="ПоследнийПриказПоСтудентуРасширеннаяПодсказка" id="165"/>
+						</InputField>
+						<Table name="ДанныеПоВсемПриказам" id="240">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>ДанныеПоВсемПриказам</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ДанныеПоВсемПриказамКонтекстноеМеню" id="241"/>
+							<AutoCommandBar name="ДанныеПоВсемПриказамКоманднаяПанель" id="242">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ДанныеПоВсемПриказамРасширеннаяПодсказка" id="243"/>
+							<SearchStringAddition name="ДанныеПоВсемПриказамСтрокаПоиска" id="244">
+								<AdditionSource>
+									<Item>ДанныеПоВсемПриказам</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДанныеПоВсемПриказамСтрокаПоискаКонтекстноеМеню" id="245"/>
+								<ExtendedTooltip name="ДанныеПоВсемПриказамСтрокаПоискаРасширеннаяПодсказка" id="246"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДанныеПоВсемПриказамСостояниеПросмотра" id="247">
+								<AdditionSource>
+									<Item>ДанныеПоВсемПриказам</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДанныеПоВсемПриказамСостояниеПросмотраКонтекстноеМеню" id="248"/>
+								<ExtendedTooltip name="ДанныеПоВсемПриказамСостояниеПросмотраРасширеннаяПодсказка" id="249"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДанныеПоВсемПриказамУправлениеПоиском" id="250">
+								<AdditionSource>
+									<Item>ДанныеПоВсемПриказам</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДанныеПоВсемПриказамУправлениеПоискомКонтекстноеМеню" id="251"/>
+								<ExtendedTooltip name="ДанныеПоВсемПриказамУправлениеПоискомРасширеннаяПодсказка" id="252"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ДанныеПоВсемПриказамПериод" id="253">
+									<DataPath>ДанныеПоВсемПриказам.Период</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДанныеПоВсемПриказамПериодКонтекстноеМеню" id="254"/>
+									<ExtendedTooltip name="ДанныеПоВсемПриказамПериодРасширеннаяПодсказка" id="255"/>
+								</InputField>
+								<InputField name="ДанныеПоВсемПриказамПриказ" id="256">
+									<DataPath>ДанныеПоВсемПриказам.Приказ</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДанныеПоВсемПриказамПриказКонтекстноеМеню" id="257"/>
+									<ExtendedTooltip name="ДанныеПоВсемПриказамПриказРасширеннаяПодсказка" id="258"/>
+								</InputField>
+								<PictureField name="ДанныеПоВсемПриказамМеняетСтатус" id="259">
+									<DataPath>ДанныеПоВсемПриказам.МеняетСтатус</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<HorizontalAlign>Center</HorizontalAlign>
+									<EditMode>EnterOnInput</EditMode>
+									<HeaderHorizontalAlign>Center</HeaderHorizontalAlign>
+									<FooterHorizontalAlign>Center</FooterHorizontalAlign>
+									<ValuesPicture>
+										<xr:Ref>CommonPicture.СтатусыУтвержденияДокументов</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</ValuesPicture>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="ДанныеПоВсемПриказамМеняетСтатусКонтекстноеМеню" id="260"/>
+									<ExtendedTooltip name="ДанныеПоВсемПриказамМеняетСтатусРасширеннаяПодсказка" id="261"/>
+								</PictureField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ДанныеПоОбновлениюИВыгрузке" id="339">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные по обновлению и выгрузке</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ДанныеПоОбновлениюИВыгрузкеРасширеннаяПодсказка" id="340"/>
+					<ChildItems>
+						<InputField name="ДатаВремяИзменения" id="341">
+							<DataPath>Запись.ДатаВремяИзменения</DataPath>
+							<ContextMenu name="ДатаВремяИзмененияКонтекстноеМеню" id="342"/>
+							<ExtendedTooltip name="ДатаВремяИзмененияРасширеннаяПодсказка" id="343"/>
+						</InputField>
+						<InputField name="ДатаВремяВыгрузки" id="344">
+							<DataPath>Запись.ДатаВремяВыгрузки</DataPath>
+							<ContextMenu name="ДатаВремяВыгрузкиКонтекстноеМеню" id="345"/>
+							<ExtendedTooltip name="ДатаВремяВыгрузкиРасширеннаяПодсказка" id="346"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаОшибки" id="304">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ошибки при выгрузке</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа ошибки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Picture>
+						<xr:Ref>CommonPicture.Важно</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="ГруппаОшибкиРасширеннаяПодсказка" id="305"/>
+					<ChildItems>
+						<Table name="СписокОшибок" id="306">
+							<Representation>List</Representation>
+							<Header>false</Header>
+							<HorizontalLines>false</HorizontalLines>
+							<VerticalLines>false</VerticalLines>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>СписокОшибок</DataPath>
+							<RowPictureDataPath>СписокОшибок.Picture</RowPictureDataPath>
+							<ContextMenu name="СписокОшибокКонтекстноеМеню" id="307"/>
+							<AutoCommandBar name="СписокОшибокКоманднаяПанель" id="308">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СписокОшибокРасширеннаяПодсказка" id="309"/>
+							<SearchStringAddition name="СписокОшибокСтрокаПоиска" id="310">
+								<AdditionSource>
+									<Item>СписокОшибок</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокОшибокСтрокаПоискаКонтекстноеМеню" id="311"/>
+								<ExtendedTooltip name="СписокОшибокСтрокаПоискаРасширеннаяПодсказка" id="312"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокОшибокСостояниеПросмотра" id="313">
+								<AdditionSource>
+									<Item>СписокОшибок</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокОшибокСостояниеПросмотраКонтекстноеМеню" id="314"/>
+								<ExtendedTooltip name="СписокОшибокСостояниеПросмотраРасширеннаяПодсказка" id="315"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокОшибокУправлениеПоиском" id="316">
+								<AdditionSource>
+									<Item>СписокОшибок</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокОшибокУправлениеПоискомКонтекстноеМеню" id="317"/>
+								<ExtendedTooltip name="СписокОшибокУправлениеПоискомРасширеннаяПодсказка" id="318"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="СписокОшибокЗначение" id="319">
+									<DataPath>СписокОшибок.Value</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<TextEdit>false</TextEdit>
+									<ContextMenu name="СписокОшибокЗначениеКонтекстноеМеню" id="320"/>
+									<ExtendedTooltip name="СписокОшибокЗначениеРасширеннаяПодсказка" id="321"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<UsualGroup name="ГруппаДанныеСоцКарты" id="291">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа данные соц карты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа данные соц карты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДанныеСоцКартыРасширеннаяПодсказка" id="292"/>
+			<ChildItems>
+				<InputField name="Номер" id="293">
+					<DataPath>Запись.Номер</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="НомерКонтекстноеМеню" id="294"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="295"/>
+				</InputField>
+				<InputField name="Серия" id="296">
+					<DataPath>Запись.Серия</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="СерияКонтекстноеМеню" id="297"/>
+					<ExtendedTooltip name="СерияРасширеннаяПодсказка" id="298"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.ДанныеПоСоцКартам</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="МассивПолей" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Массив полей</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription"/>
+		</Attribute>
+		<Attribute name="ДанныеПоВсемПриказам" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные по всем приказам</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Период" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Приказ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приказ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:DocumentRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="МеняетСтатус" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Меняет статус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>0</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СписокОшибок" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список ошибок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription"/>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьДанные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДанные</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

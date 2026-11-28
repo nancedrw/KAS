@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаявлениеНаПоступлениеНаПервыйКурс</dataPath>
+			<field>ЗаявлениеНаПоступлениеНаПервыйКурс</field>
+			<attributeUseRestriction>
+				<field>true</field>
+				<condition>true</condition>
+				<group>true</group>
+				<order>true</order>
+			</attributeUseRestriction>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПодалДокументы</dataPath>
+			<field>ПодалДокументы</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+			<attributeUseRestriction>
+				<field>true</field>
+				<condition>true</condition>
+				<group>true</group>
+				<order>true</order>
+			</attributeUseRestriction>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Квалификация</dataPath>
+			<field>Квалификация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОсноваОбучения</dataPath>
+			<field>ОсноваОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦелевойНабор</dataPath>
+			<field>ЦелевойНабор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МестоОбучения</dataPath>
+			<field>МестоОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Профиль</dataPath>
+			<field>Профиль</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидАбитуриента</dataPath>
+			<field>ВидАбитуриента</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс КАК ЗаявлениеНаПоступлениеНаПервыйКурс,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо КАК ФизЛицо,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Квалификация,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЦелевойНабор,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ПрограммаОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.МестоОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Профиль,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.ВидАбитуриента КАК ВидАбитуриента,
+	ВЫБОР
+		КОГДА ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.ПодалДокументы
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ КАК ПодалДокументы
+ИЗ
+	РегистрСведений.ЗаявленияНаПоступлениеНаПервыйКурс КАК ЗаявленияНаПоступлениеНаПервыйКурс
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.is_ЗаявлениеОПоступлении КАК is_ЗаявлениеОПоступлении
+		ПО ЗаявленияНаПоступлениеНаПервыйКурс.Организация = is_ЗаявлениеОПоступлении.Организация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = is_ЗаявлениеОПоступлении.УчебныйГод
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо = is_ЗаявлениеОПоступлении.ФизЛицо
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения = is_ЗаявлениеОПоступлении.ФормыОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ПрограммаОбучения = is_ЗаявлениеОПоступлении.ПрограммаОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Специальность = is_ЗаявлениеОПоступлении.Направление
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Квалификация = is_ЗаявлениеОПоступлении.Квалификация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения = is_ЗаявлениеОПоступлении.ОсновыОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ЦелевойНабор = is_ЗаявлениеОПоступлении.ЦелевойНабор
+			И ЗаявленияНаПоступлениеНаПервыйКурс.МестоОбучения = is_ЗаявлениеОПоступлении.МестоОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Профиль = is_ЗаявлениеОПоступлении.Профиль
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.ЗаявлениеНаПоступлениеНаПервыйКурс.Спецификация КАК ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация
+		ПО ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка
+			И ЗаявленияНаПоступлениеНаПервыйКурс.МестоОбучения = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.МестоОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Специальность = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Специальность
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Квалификация = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Квалификация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Профиль = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Профиль
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.ОсноваОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ЦелевойНабор = ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.ЦелевойНабор
+ГДЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.Статус = ЗНАЧЕНИЕ(Перечисление.is_СтатусЗаявленияОПоступлении.КПриему)
+	И ЗаявленияНаПоступлениеНаПервыйКурс.Организация = &amp;Организация
+	И ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = &amp;УчебныйГод
+	И (is_ЗаявлениеОПоступлении.Ссылка ЕСТЬ NULL 
+			ИЛИ is_ЗаявлениеОПоступлении.ПометкаУдаления = ИСТИНА)
+	И ЗаявленияНаПоступлениеНаПервыйКурс.Принят = ЛОЖЬ</query>
+	</dataSet>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.is_ГодОбучения.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФизЛицо</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗаявлениеНаПоступлениеНаПервыйКурс</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПодалДокументы</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОсноваОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Специальность</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МестоОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЦелевойНабор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Профиль</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидАбитуриента</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидАбитуриента</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ВидАбитуриента.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Квалификация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.КлассификаторКвалификаций.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОсноваОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.is_ОсновыОбучения.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ПрограммаОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ПрограммыОбучения.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Специальность</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.КлассификаторСпециальностейПоОбразованию.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ФормаОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ФормыОбучение.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ЦелевойНабор</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ЦелевыеНаборы.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Профиль</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.КлассификаторСпециализаций.ПустаяСсылка</dcsset:right>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидАбитуриента.ПустаяСсылка</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФизЛицо</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

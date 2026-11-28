@@ -1,0 +1,1106 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ТипВыгрузки" id="152">
+			<DataPath>Объект.ТипВыгрузки</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChooseType>false</ChooseType>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">ВО</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">ДПО</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">СПО</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Электронный документ ДПО</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">ЭлектронныйДокументДПО</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ТипВыгрузкиКонтекстноеМеню" id="153"/>
+			<ExtendedTooltip name="ТипВыгрузкиРасширеннаяПодсказка" id="154"/>
+			<Events>
+				<Event name="OnChange">ТипВыгрузкиПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Организация" id="119">
+			<DataPath>Объект.Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="120"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="121"/>
+		</InputField>
+		<InputField name="МестоОбучения" id="122">
+			<DataPath>Объект.МестоОбучения</DataPath>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="123"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="124"/>
+		</InputField>
+		<InputField name="АкадемическаяГруппа" id="125">
+			<DataPath>Объект.АкадемическаяГруппа</DataPath>
+			<ContextMenu name="АкадемическаяГруппаКонтекстноеМеню" id="126"/>
+			<ExtendedTooltip name="АкадемическаяГруппаРасширеннаяПодсказка" id="127"/>
+		</InputField>
+		<InputField name="Направление" id="138">
+			<DataPath>Объект.Направление</DataPath>
+			<ContextMenu name="НаправлениеКонтекстноеМеню" id="139"/>
+			<ExtendedTooltip name="НаправлениеРасширеннаяПодсказка" id="140"/>
+		</InputField>
+		<InputField name="Проект" id="420">
+			<DataPath>Объект.Проект</DataPath>
+			<ContextMenu name="ПроектКонтекстноеМеню" id="421"/>
+			<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="422"/>
+		</InputField>
+		<CheckBoxField name="ТолькоПодписанные" id="414">
+			<DataPath>ТолькоПодписанные</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ТолькоПодписанныеКонтекстноеМеню" id="415"/>
+			<ExtendedTooltip name="ТолькоПодписанныеРасширеннаяПодсказка" id="416"/>
+		</CheckBoxField>
+		<UsualGroup name="Группа1" id="150">
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="151"/>
+			<ChildItems>
+				<InputField name="ДатаВыдачиС" id="144">
+					<DataPath>Объект.ДатаВыдачиС</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата выдачи с</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаВыдачиСКонтекстноеМеню" id="145"/>
+					<ExtendedTooltip name="ДатаВыдачиСРасширеннаяПодсказка" id="146"/>
+				</InputField>
+				<InputField name="ДатаВыдачиПо" id="147">
+					<DataPath>Объект.ДатаВыдачиПо</DataPath>
+					<ContextMenu name="ДатаВыдачиПоКонтекстноеМеню" id="148"/>
+					<ExtendedTooltip name="ДатаВыдачиПоРасширеннаяПодсказка" id="149"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Button name="Сформировать" id="128">
+			<Type>UsualButton</Type>
+			<DefaultButton>true</DefaultButton>
+			<CommandName>Form.Command.Сформировать</CommandName>
+			<ExtendedTooltip name="СформироватьРасширеннаяПодсказка" id="129"/>
+		</Button>
+		<SpreadSheetDocumentField name="РезультатНаФорме" id="930">
+			<DataPath>РезультатНаФорме</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<ContextMenu name="РезультатНаФормеКонтекстноеМеню" id="931"/>
+			<ExtendedTooltip name="РезультатНаФормеРасширеннаяПодсказка" id="932"/>
+		</SpreadSheetDocumentField>
+		<Table name="Отчет" id="423">
+			<Representation>List</Representation>
+			<Visible>false</Visible>
+			<DataPath>Объект.Отчет</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ОтчетКонтекстноеМеню" id="425"/>
+			<AutoCommandBar name="ОтчетКоманднаяПанель" id="424">
+				<ChildItems>
+					<Button name="ОтчетВывестиСписок" id="909">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Отчет.StandardCommand.OutputList</CommandName>
+						<ExtendedTooltip name="ОтчетВывестиСписокРасширеннаяПодсказка" id="910"/>
+					</Button>
+					<Button name="ОтчетСортироватьСписокПоУбыванию" id="911">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Отчет.StandardCommand.SortListDesc</CommandName>
+						<ExtendedTooltip name="ОтчетСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="912"/>
+					</Button>
+					<Button name="ОтчетСортироватьСписокПоВозрастанию" id="913">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.Отчет.StandardCommand.SortListAsc</CommandName>
+						<ExtendedTooltip name="ОтчетСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="914"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ОтчетРасширеннаяПодсказка" id="426"/>
+			<SearchStringAddition name="ОтчетСтрокаПоиска" id="427">
+				<AdditionSource>
+					<Item>Отчет</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетСтрокаПоискаКонтекстноеМеню" id="428"/>
+				<ExtendedTooltip name="ОтчетСтрокаПоискаРасширеннаяПодсказка" id="429"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ОтчетСостояниеПросмотра" id="433">
+				<AdditionSource>
+					<Item>Отчет</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетСостояниеПросмотраКонтекстноеМеню" id="434"/>
+				<ExtendedTooltip name="ОтчетСостояниеПросмотраРасширеннаяПодсказка" id="435"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ОтчетУправлениеПоиском" id="430">
+				<AdditionSource>
+					<Item>Отчет</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетУправлениеПоискомКонтекстноеМеню" id="431"/>
+				<ExtendedTooltip name="ОтчетУправлениеПоискомРасширеннаяПодсказка" id="432"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="ОтчетНомерСтроки" id="436">
+					<DataPath>Объект.Отчет.LineNumber</DataPath>
+					<ContextMenu name="ОтчетНомерСтрокиКонтекстноеМеню" id="437"/>
+					<ExtendedTooltip name="ОтчетНомерСтрокиРасширеннаяПодсказка" id="438"/>
+				</InputField>
+				<InputField name="ОтчетНазваниеДокумента" id="927">
+					<DataPath>Объект.Отчет.НазваниеДокумента</DataPath>
+					<ContextMenu name="ОтчетНазваниеДокументаКонтекстноеМеню" id="928"/>
+					<ExtendedTooltip name="ОтчетНазваниеДокументаРасширеннаяПодсказка" id="929"/>
+				</InputField>
+				<InputField name="ОтчетСтатусДокумента" id="439">
+					<DataPath>Объект.Отчет.СтатусДокумента</DataPath>
+					<ContextMenu name="ОтчетСтатусДокументаКонтекстноеМеню" id="440"/>
+					<ExtendedTooltip name="ОтчетСтатусДокументаРасширеннаяПодсказка" id="441"/>
+				</InputField>
+				<InputField name="ОтчетПодтверждениеУтраты" id="442">
+					<DataPath>Объект.Отчет.ПодтверждениеУтраты</DataPath>
+					<ContextMenu name="ОтчетПодтверждениеУтратыКонтекстноеМеню" id="443"/>
+					<ExtendedTooltip name="ОтчетПодтверждениеУтратыРасширеннаяПодсказка" id="444"/>
+				</InputField>
+				<InputField name="ОтчетПодтверждениеОбмена" id="445">
+					<DataPath>Объект.Отчет.ПодтверждениеОбмена</DataPath>
+					<ContextMenu name="ОтчетПодтверждениеОбменаКонтекстноеМеню" id="446"/>
+					<ExtendedTooltip name="ОтчетПодтверждениеОбменаРасширеннаяПодсказка" id="447"/>
+				</InputField>
+				<InputField name="ОтчетПодтверждениеУничтожения" id="448">
+					<DataPath>Объект.Отчет.ПодтверждениеУничтожения</DataPath>
+					<ContextMenu name="ОтчетПодтверждениеУничтоженияКонтекстноеМеню" id="449"/>
+					<ExtendedTooltip name="ОтчетПодтверждениеУничтоженияРасширеннаяПодсказка" id="450"/>
+				</InputField>
+				<InputField name="ОтчетУровеньОбразования" id="451">
+					<DataPath>Объект.Отчет.УровеньОбразования</DataPath>
+					<ContextMenu name="ОтчетУровеньОбразованияКонтекстноеМеню" id="452"/>
+					<ExtendedTooltip name="ОтчетУровеньОбразованияРасширеннаяПодсказка" id="453"/>
+				</InputField>
+				<InputField name="ОтчетСерияДокумента" id="454">
+					<DataPath>Объект.Отчет.СерияДокумента</DataPath>
+					<ContextMenu name="ОтчетСерияДокументаКонтекстноеМеню" id="455"/>
+					<ExtendedTooltip name="ОтчетСерияДокументаРасширеннаяПодсказка" id="456"/>
+				</InputField>
+				<InputField name="ОтчетНомерДокумента" id="457">
+					<DataPath>Объект.Отчет.НомерДокумента</DataPath>
+					<ContextMenu name="ОтчетНомерДокументаКонтекстноеМеню" id="458"/>
+					<ExtendedTooltip name="ОтчетНомерДокументаРасширеннаяПодсказка" id="459"/>
+				</InputField>
+				<InputField name="ОтчетДатаВыдачи" id="460">
+					<DataPath>Объект.Отчет.ДатаВыдачи</DataPath>
+					<ContextMenu name="ОтчетДатаВыдачиКонтекстноеМеню" id="461"/>
+					<ExtendedTooltip name="ОтчетДатаВыдачиРасширеннаяПодсказка" id="462"/>
+				</InputField>
+				<InputField name="ОтчетРегистрационныйНомер" id="463">
+					<DataPath>Объект.Отчет.РегистрационныйНомер</DataPath>
+					<ContextMenu name="ОтчетРегистрационныйНомерКонтекстноеМеню" id="464"/>
+					<ExtendedTooltip name="ОтчетРегистрационныйНомерРасширеннаяПодсказка" id="465"/>
+				</InputField>
+				<InputField name="ОтчетОбразовательнаяПрограмма" id="466">
+					<DataPath>Объект.Отчет.ОбразовательнаяПрограмма</DataPath>
+					<ContextMenu name="ОтчетОбразовательнаяПрограммаКонтекстноеМеню" id="467"/>
+					<ExtendedTooltip name="ОтчетОбразовательнаяПрограммаРасширеннаяПодсказка" id="468"/>
+				</InputField>
+				<InputField name="ОтчетКодСпециальностиНаправленияПодготовки" id="469">
+					<DataPath>Объект.Отчет.КодСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетКодСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="470"/>
+					<ExtendedTooltip name="ОтчетКодСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="471"/>
+				</InputField>
+				<InputField name="ОтчетУкрупненнаяГруппаСпециальности" id="472">
+					<DataPath>Объект.Отчет.УкрупненнаяГруппаСпециальности</DataPath>
+					<ContextMenu name="ОтчетУкрупненнаяГруппаСпециальностиКонтекстноеМеню" id="473"/>
+					<ExtendedTooltip name="ОтчетУкрупненнаяГруппаСпециальностиРасширеннаяПодсказка" id="474"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеСпециальностиНаправленияПодготовки" id="475">
+					<DataPath>Объект.Отчет.НаименованиеСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетНаименованиеСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="476"/>
+					<ExtendedTooltip name="ОтчетНаименованиеСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="477"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеОбластиПрофессиональнойДеятельности" id="478">
+					<DataPath>Объект.Отчет.НаименованиеОбластиПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетНаименованиеОбластиПрофессиональнойДеятельностиКонтекстноеМеню" id="479"/>
+					<ExtendedTooltip name="ОтчетНаименованиеОбластиПрофессиональнойДеятельностиРасширеннаяПодсказка" id="480"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеВидаПрофессиональнойДеятельности" id="481">
+					<DataPath>Объект.Отчет.НаименованиеВидаПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетНаименованиеВидаПрофессиональнойДеятельностиКонтекстноеМеню" id="482"/>
+					<ExtendedTooltip name="ОтчетНаименованиеВидаПрофессиональнойДеятельностиРасширеннаяПодсказка" id="483"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеПрисвоеннойКвалификации" id="484">
+					<DataPath>Объект.Отчет.НаименованиеПрисвоеннойКвалификации</DataPath>
+					<ContextMenu name="ОтчетНаименованиеПрисвоеннойКвалификацииКонтекстноеМеню" id="485"/>
+					<ExtendedTooltip name="ОтчетНаименованиеПрисвоеннойКвалификацииРасширеннаяПодсказка" id="486"/>
+				</InputField>
+				<InputField name="ОтчетКодВторойСпециальностиНаправленияПодготовки" id="487">
+					<DataPath>Объект.Отчет.КодВторойСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетКодВторойСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="488"/>
+					<ExtendedTooltip name="ОтчетКодВторойСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="489"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеВторойУкрупненнойГруппыСпециальностей" id="490">
+					<DataPath>Объект.Отчет.НаименованиеВторойУкрупненнойГруппыСпециальностей</DataPath>
+					<ContextMenu name="ОтчетНаименованиеВторойУкрупненнойГруппыСпециальностейКонтекстноеМеню" id="491"/>
+					<ExtendedTooltip name="ОтчетНаименованиеВторойУкрупненнойГруппыСпециальностейРасширеннаяПодсказка" id="492"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеВторойСпециальностиНаправленияПодготовки" id="493">
+					<DataPath>Объект.Отчет.НаименованиеВторойСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетНаименованиеВторойСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="494"/>
+					<ExtendedTooltip name="ОтчетНаименованиеВторойСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="495"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеВторойОбластиПрофессиональнойДеятельности" id="496">
+					<DataPath>Объект.Отчет.НаименованиеВторойОбластиПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетНаименованиеВторойОбластиПрофессиональнойДеятельностиКонтекстноеМеню" id="497"/>
+					<ExtendedTooltip name="ОтчетНаименованиеВторойОбластиПрофессиональнойДеятельностиРасширеннаяПодсказка" id="498"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеВторойВидаПрофессиональнойДеятельности" id="499">
+					<DataPath>Объект.Отчет.НаименованиеВторойВидаПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетНаименованиеВторойВидаПрофессиональнойДеятельностиКонтекстноеМеню" id="500"/>
+					<ExtendedTooltip name="ОтчетНаименованиеВторойВидаПрофессиональнойДеятельностиРасширеннаяПодсказка" id="501"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеВторойПрисвоеннойКвалификации" id="502">
+					<DataPath>Объект.Отчет.НаименованиеВторойПрисвоеннойКвалификации</DataPath>
+					<ContextMenu name="ОтчетНаименованиеВторойПрисвоеннойКвалификацииКонтекстноеМеню" id="503"/>
+					<ExtendedTooltip name="ОтчетНаименованиеВторойПрисвоеннойКвалификацииРасширеннаяПодсказка" id="504"/>
+				</InputField>
+				<InputField name="ОтчетКодТретьейСпециальностиНаправленияПодготовки" id="505">
+					<DataPath>Объект.Отчет.КодТретьейСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетКодТретьейСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="506"/>
+					<ExtendedTooltip name="ОтчетКодТретьейСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="507"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеТретьейУкрупненнойГруппыСпециальностей" id="508">
+					<DataPath>Объект.Отчет.НаименованиеТретьейУкрупненнойГруппыСпециальностей</DataPath>
+					<ContextMenu name="ОтчетНаименованиеТретьейУкрупненнойГруппыСпециальностейКонтекстноеМеню" id="509"/>
+					<ExtendedTooltip name="ОтчетНаименованиеТретьейУкрупненнойГруппыСпециальностейРасширеннаяПодсказка" id="510"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеТретьейСпециальностиНаправленияПодготовки" id="511">
+					<DataPath>Объект.Отчет.НаименованиеТретьейСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетНаименованиеТретьейСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="512"/>
+					<ExtendedTooltip name="ОтчетНаименованиеТретьейСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="513"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеТретьейОбластиПрофессиональнойДеятельности" id="514">
+					<DataPath>Объект.Отчет.НаименованиеТретьейОбластиПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетНаименованиеТретьейОбластиПрофессиональнойДеятельностиКонтекстноеМеню" id="515"/>
+					<ExtendedTooltip name="ОтчетНаименованиеТретьейОбластиПрофессиональнойДеятельностиРасширеннаяПодсказка" id="516"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеТретьегоВидаПрофессиональнойДеятельности" id="517">
+					<DataPath>Объект.Отчет.НаименованиеТретьегоВидаПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетНаименованиеТретьегоВидаПрофессиональнойДеятельностиКонтекстноеМеню" id="518"/>
+					<ExtendedTooltip name="ОтчетНаименованиеТретьегоВидаПрофессиональнойДеятельностиРасширеннаяПодсказка" id="519"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеТретьейПрисвоеннойКвалификации" id="520">
+					<DataPath>Объект.Отчет.НаименованиеТретьейПрисвоеннойКвалификации</DataPath>
+					<ContextMenu name="ОтчетНаименованиеТретьейПрисвоеннойКвалификацииКонтекстноеМеню" id="521"/>
+					<ExtendedTooltip name="ОтчетНаименованиеТретьейПрисвоеннойКвалификацииРасширеннаяПодсказка" id="522"/>
+				</InputField>
+				<InputField name="ОтчетГодПоступления" id="523">
+					<DataPath>Объект.Отчет.ГодПоступления</DataPath>
+					<ContextMenu name="ОтчетГодПоступленияКонтекстноеМеню" id="524"/>
+					<ExtendedTooltip name="ОтчетГодПоступленияРасширеннаяПодсказка" id="525"/>
+				</InputField>
+				<InputField name="ОтчетГодОкончания" id="526">
+					<DataPath>Объект.Отчет.ГодОкончания</DataPath>
+					<ContextMenu name="ОтчетГодОкончанияКонтекстноеМеню" id="527"/>
+					<ExtendedTooltip name="ОтчетГодОкончанияРасширеннаяПодсказка" id="528"/>
+				</InputField>
+				<InputField name="ОтчетСрокОбученияЛет" id="529">
+					<DataPath>Объект.Отчет.СрокОбученияЛет</DataPath>
+					<ContextMenu name="ОтчетСрокОбученияЛетКонтекстноеМеню" id="530"/>
+					<ExtendedTooltip name="ОтчетСрокОбученияЛетРасширеннаяПодсказка" id="531"/>
+				</InputField>
+				<InputField name="ОтчетФамилияПолучателя" id="532">
+					<DataPath>Объект.Отчет.ФамилияПолучателя</DataPath>
+					<ContextMenu name="ОтчетФамилияПолучателяКонтекстноеМеню" id="533"/>
+					<ExtendedTooltip name="ОтчетФамилияПолучателяРасширеннаяПодсказка" id="534"/>
+				</InputField>
+				<InputField name="ОтчетИмяПолучателя" id="535">
+					<DataPath>Объект.Отчет.ИмяПолучателя</DataPath>
+					<ContextMenu name="ОтчетИмяПолучателяКонтекстноеМеню" id="536"/>
+					<ExtendedTooltip name="ОтчетИмяПолучателяРасширеннаяПодсказка" id="537"/>
+				</InputField>
+				<InputField name="ОтчетОтчествоПолучателя" id="538">
+					<DataPath>Объект.Отчет.ОтчествоПолучателя</DataPath>
+					<ContextMenu name="ОтчетОтчествоПолучателяКонтекстноеМеню" id="539"/>
+					<ExtendedTooltip name="ОтчетОтчествоПолучателяРасширеннаяПодсказка" id="540"/>
+				</InputField>
+				<InputField name="ОтчетДатаРожденияПолучателя" id="541">
+					<DataPath>Объект.Отчет.ДатаРожденияПолучателя</DataPath>
+					<ContextMenu name="ОтчетДатаРожденияПолучателяКонтекстноеМеню" id="542"/>
+					<ExtendedTooltip name="ОтчетДатаРожденияПолучателяРасширеннаяПодсказка" id="543"/>
+				</InputField>
+				<InputField name="ОтчетПолПолучателя" id="544">
+					<DataPath>Объект.Отчет.ПолПолучателя</DataPath>
+					<ContextMenu name="ОтчетПолПолучателяКонтекстноеМеню" id="545"/>
+					<ExtendedTooltip name="ОтчетПолПолучателяРасширеннаяПодсказка" id="546"/>
+				</InputField>
+				<InputField name="ОтчетГражданствоПолучателяКодСтраныПоОКСМ" id="547">
+					<DataPath>Объект.Отчет.ГражданствоПолучателяКодСтраныПоОКСМ</DataPath>
+					<ContextMenu name="ОтчетГражданствоПолучателяКодСтраныПоОКСМКонтекстноеМеню" id="548"/>
+					<ExtendedTooltip name="ОтчетГражданствоПолучателяКодСтраныПоОКСМРасширеннаяПодсказка" id="549"/>
+				</InputField>
+				<InputField name="ОтчетФормаОбучения" id="550">
+					<DataPath>Объект.Отчет.ФормаОбучения</DataPath>
+					<ContextMenu name="ОтчетФормаОбученияКонтекстноеМеню" id="551"/>
+					<ExtendedTooltip name="ОтчетФормаОбученияРасширеннаяПодсказка" id="552"/>
+				</InputField>
+				<InputField name="ОтчетВысшееОбразованиеПолучаемоеВпервые" id="553">
+					<DataPath>Объект.Отчет.ВысшееОбразованиеПолучаемоеВпервые</DataPath>
+					<ContextMenu name="ОтчетВысшееОбразованиеПолучаемоеВпервыеКонтекстноеМеню" id="554"/>
+					<ExtendedTooltip name="ОтчетВысшееОбразованиеПолучаемоеВпервыеРасширеннаяПодсказка" id="555"/>
+				</InputField>
+				<InputField name="ОтчетИсточникФинансированияОбучения" id="556">
+					<DataPath>Объект.Отчет.ИсточникФинансированияОбучения</DataPath>
+					<ContextMenu name="ОтчетИсточникФинансированияОбученияКонтекстноеМеню" id="557"/>
+					<ExtendedTooltip name="ОтчетИсточникФинансированияОбученияРасширеннаяПодсказка" id="558"/>
+				</InputField>
+				<InputField name="ОтчетСНИЛС" id="559">
+					<DataPath>Объект.Отчет.СНИЛС</DataPath>
+					<ContextMenu name="ОтчетСНИЛСКонтекстноеМеню" id="560"/>
+					<ExtendedTooltip name="ОтчетСНИЛСРасширеннаяПодсказка" id="561"/>
+				</InputField>
+				<InputField name="ОтчетФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношений" id="562">
+					<DataPath>Объект.Отчет.ФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношений</DataPath>
+					<ContextMenu name="ОтчетФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношенийКонтекстноеМеню" id="563"/>
+					<ExtendedTooltip name="ОтчетФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношенийРасширеннаяПодсказка" id="564"/>
+				</InputField>
+				<InputField name="ОтчетНаличиеДоговораОЦелевомОбучении" id="565">
+					<DataPath>Объект.Отчет.НаличиеДоговораОЦелевомОбучении</DataPath>
+					<ContextMenu name="ОтчетНаличиеДоговораОЦелевомОбученииКонтекстноеМеню" id="566"/>
+					<ExtendedTooltip name="ОтчетНаличиеДоговораОЦелевомОбученииРасширеннаяПодсказка" id="567"/>
+				</InputField>
+				<InputField name="ОтчетДоговорОЦелевомОбученииНомер" id="568">
+					<DataPath>Объект.Отчет.ДоговорОЦелевомОбученииНомер</DataPath>
+					<ContextMenu name="ОтчетДоговорОЦелевомОбученииНомерКонтекстноеМеню" id="569"/>
+					<ExtendedTooltip name="ОтчетДоговорОЦелевомОбученииНомерРасширеннаяПодсказка" id="570"/>
+				</InputField>
+				<InputField name="ОтчетДоговорОЦелевомОбученииДата" id="571">
+					<DataPath>Объект.Отчет.ДоговорОЦелевомОбученииДата</DataPath>
+					<ContextMenu name="ОтчетДоговорОЦелевомОбученииДатаКонтекстноеМеню" id="572"/>
+					<ExtendedTooltip name="ОтчетДоговорОЦелевомОбученииДатаРасширеннаяПодсказка" id="573"/>
+				</InputField>
+				<InputField name="ОтчетДоговорОЦелевомОбученииОрганизация" id="574">
+					<DataPath>Объект.Отчет.ДоговорОЦелевомОбученииОрганизация</DataPath>
+					<ContextMenu name="ОтчетДоговорОЦелевомОбученииОрганизацияКонтекстноеМеню" id="575"/>
+					<ExtendedTooltip name="ОтчетДоговорОЦелевомОбученииОрганизацияРасширеннаяПодсказка" id="576"/>
+				</InputField>
+				<InputField name="ОтчетДоговорОЦелевомОбученииОрганизацияОГРН" id="577">
+					<DataPath>Объект.Отчет.ДоговорОЦелевомОбученииОрганизацияОГРН</DataPath>
+					<ContextMenu name="ОтчетДоговорОЦелевомОбученииОрганизацияОГРНКонтекстноеМеню" id="578"/>
+					<ExtendedTooltip name="ОтчетДоговорОЦелевомОбученииОрганизацияОГРНРасширеннаяПодсказка" id="579"/>
+				</InputField>
+				<InputField name="ОтчетДоговорОЦелевомОбученииОрганизацияКПП" id="580">
+					<DataPath>Объект.Отчет.ДоговорОЦелевомОбученииОрганизацияКПП</DataPath>
+					<ContextMenu name="ОтчетДоговорОЦелевомОбученииОрганизацияКППКонтекстноеМеню" id="581"/>
+					<ExtendedTooltip name="ОтчетДоговорОЦелевомОбученииОрганизацияКППРасширеннаяПодсказка" id="582"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеОрганизацииРаботодателя" id="583">
+					<DataPath>Объект.Отчет.НаименованиеОрганизацииРаботодателя</DataPath>
+					<ContextMenu name="ОтчетНаименованиеОрганизацииРаботодателяКонтекстноеМеню" id="584"/>
+					<ExtendedTooltip name="ОтчетНаименованиеОрганизацииРаботодателяРасширеннаяПодсказка" id="585"/>
+				</InputField>
+				<InputField name="ОтчетОрганизацияРаботодателяОГРН" id="586">
+					<DataPath>Объект.Отчет.ОрганизацияРаботодателяОГРН</DataPath>
+					<ContextMenu name="ОтчетОрганизацияРаботодателяОГРНКонтекстноеМеню" id="587"/>
+					<ExtendedTooltip name="ОтчетОрганизацияРаботодателяОГРНРасширеннаяПодсказка" id="588"/>
+				</InputField>
+				<InputField name="ОтчетОрганизацияРаботодателяКПП" id="589">
+					<DataPath>Объект.Отчет.ОрганизацияРаботодателяКПП</DataPath>
+					<ContextMenu name="ОтчетОрганизацияРаботодателяКППКонтекстноеМеню" id="590"/>
+					<ExtendedTooltip name="ОтчетОрганизацияРаботодателяКППРасширеннаяПодсказка" id="591"/>
+				</InputField>
+				<InputField name="ОтчетОрганизацияРаботодателяСубъект" id="592">
+					<DataPath>Объект.Отчет.ОрганизацияРаботодателяСубъект</DataPath>
+					<ContextMenu name="ОтчетОрганизацияРаботодателяСубъектКонтекстноеМеню" id="593"/>
+					<ExtendedTooltip name="ОтчетОрганизацияРаботодателяСубъектРасширеннаяПодсказка" id="594"/>
+				</InputField>
+				<InputField name="ОтчетНаименованиеДокументаОбОбразованииОригинала" id="595">
+					<DataPath>Объект.Отчет.НаименованиеДокументаОбОбразованииОригинала</DataPath>
+					<ContextMenu name="ОтчетНаименованиеДокументаОбОбразованииОригиналаКонтекстноеМеню" id="596"/>
+					<ExtendedTooltip name="ОтчетНаименованиеДокументаОбОбразованииОригиналаРасширеннаяПодсказка" id="597"/>
+				</InputField>
+				<InputField name="ОтчетСерияОригинала" id="598">
+					<DataPath>Объект.Отчет.СерияОригинала</DataPath>
+					<ContextMenu name="ОтчетСерияОригиналаКонтекстноеМеню" id="599"/>
+					<ExtendedTooltip name="ОтчетСерияОригиналаРасширеннаяПодсказка" id="600"/>
+				</InputField>
+				<InputField name="ОтчетНомерОригинала" id="601">
+					<DataPath>Объект.Отчет.НомерОригинала</DataPath>
+					<ContextMenu name="ОтчетНомерОригиналаКонтекстноеМеню" id="602"/>
+					<ExtendedTooltip name="ОтчетНомерОригиналаРасширеннаяПодсказка" id="603"/>
+				</InputField>
+				<InputField name="ОтчетРегистрационныйНомерОригинала" id="604">
+					<DataPath>Объект.Отчет.РегистрационныйНомерОригинала</DataPath>
+					<ContextMenu name="ОтчетРегистрационныйНомерОригиналаКонтекстноеМеню" id="605"/>
+					<ExtendedTooltip name="ОтчетРегистрационныйНомерОригиналаРасширеннаяПодсказка" id="606"/>
+				</InputField>
+				<InputField name="ОтчетДатаВыдачиОригинала" id="607">
+					<DataPath>Объект.Отчет.ДатаВыдачиОригинала</DataPath>
+					<ContextMenu name="ОтчетДатаВыдачиОригиналаКонтекстноеМеню" id="608"/>
+					<ExtendedTooltip name="ОтчетДатаВыдачиОригиналаРасширеннаяПодсказка" id="609"/>
+				</InputField>
+				<InputField name="ОтчетФамилияПолучателяОригинала" id="610">
+					<DataPath>Объект.Отчет.ФамилияПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетФамилияПолучателяОригиналаКонтекстноеМеню" id="611"/>
+					<ExtendedTooltip name="ОтчетФамилияПолучателяОригиналаРасширеннаяПодсказка" id="612"/>
+				</InputField>
+				<InputField name="ОтчетИмяПолучателяОригинала" id="613">
+					<DataPath>Объект.Отчет.ИмяПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетИмяПолучателяОригиналаКонтекстноеМеню" id="614"/>
+					<ExtendedTooltip name="ОтчетИмяПолучателяОригиналаРасширеннаяПодсказка" id="615"/>
+				</InputField>
+				<InputField name="ОтчетОтчествоПолучателяОригинала" id="616">
+					<DataPath>Объект.Отчет.ОтчествоПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетОтчествоПолучателяОригиналаКонтекстноеМеню" id="617"/>
+					<ExtendedTooltip name="ОтчетОтчествоПолучателяОригиналаРасширеннаяПодсказка" id="618"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Table name="ОтчетДПО" id="619">
+			<Representation>List</Representation>
+			<Visible>false</Visible>
+			<DataPath>Объект.ОтчетДПО</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ОтчетДПОКонтекстноеМеню" id="621"/>
+			<AutoCommandBar name="ОтчетДПОКоманднаяПанель" id="620">
+				<ChildItems>
+					<Button name="ОтчетДПОВывестиСписок" id="915">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ОтчетДПО.StandardCommand.OutputList</CommandName>
+						<ExtendedTooltip name="ОтчетДПОВывестиСписокРасширеннаяПодсказка" id="916"/>
+					</Button>
+					<Button name="ОтчетДПОСортироватьСписокПоУбыванию" id="917">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ОтчетДПО.StandardCommand.SortListDesc</CommandName>
+						<ExtendedTooltip name="ОтчетДПОСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="918"/>
+					</Button>
+					<Button name="ОтчетДПОСортироватьСписокПоВозрастанию" id="919">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ОтчетДПО.StandardCommand.SortListAsc</CommandName>
+						<ExtendedTooltip name="ОтчетДПОСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="920"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ОтчетДПОРасширеннаяПодсказка" id="622"/>
+			<SearchStringAddition name="ОтчетДПОСтрокаПоиска" id="623">
+				<AdditionSource>
+					<Item>ОтчетДПО</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетДПОСтрокаПоискаКонтекстноеМеню" id="624"/>
+				<ExtendedTooltip name="ОтчетДПОСтрокаПоискаРасширеннаяПодсказка" id="625"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ОтчетДПОСостояниеПросмотра" id="629">
+				<AdditionSource>
+					<Item>ОтчетДПО</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетДПОСостояниеПросмотраКонтекстноеМеню" id="630"/>
+				<ExtendedTooltip name="ОтчетДПОСостояниеПросмотраРасширеннаяПодсказка" id="631"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ОтчетДПОУправлениеПоиском" id="626">
+				<AdditionSource>
+					<Item>ОтчетДПО</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетДПОУправлениеПоискомКонтекстноеМеню" id="627"/>
+				<ExtendedTooltip name="ОтчетДПОУправлениеПоискомРасширеннаяПодсказка" id="628"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="ОтчетДПОВидДокумента" id="635">
+					<DataPath>Объект.ОтчетДПО.ВидДокумента</DataPath>
+					<ContextMenu name="ОтчетДПОВидДокументаКонтекстноеМеню" id="636"/>
+					<ExtendedTooltip name="ОтчетДПОВидДокументаРасширеннаяПодсказка" id="637"/>
+				</InputField>
+				<InputField name="ОтчетДПОСтатусДокумента" id="638">
+					<DataPath>Объект.ОтчетДПО.СтатусДокумента</DataPath>
+					<ContextMenu name="ОтчетДПОСтатусДокументаКонтекстноеМеню" id="639"/>
+					<ExtendedTooltip name="ОтчетДПОСтатусДокументаРасширеннаяПодсказка" id="640"/>
+				</InputField>
+				<InputField name="ОтчетДПОПодтверждениеУтраты" id="641">
+					<DataPath>Объект.ОтчетДПО.ПодтверждениеУтраты</DataPath>
+					<ContextMenu name="ОтчетДПОПодтверждениеУтратыКонтекстноеМеню" id="642"/>
+					<ExtendedTooltip name="ОтчетДПОПодтверждениеУтратыРасширеннаяПодсказка" id="643"/>
+				</InputField>
+				<InputField name="ОтчетДПОПодтверждениеОбмена" id="644">
+					<DataPath>Объект.ОтчетДПО.ПодтверждениеОбмена</DataPath>
+					<ContextMenu name="ОтчетДПОПодтверждениеОбменаКонтекстноеМеню" id="645"/>
+					<ExtendedTooltip name="ОтчетДПОПодтверждениеОбменаРасширеннаяПодсказка" id="646"/>
+				</InputField>
+				<InputField name="ОтчетДПОПодтверждениеУничтожения" id="647">
+					<DataPath>Объект.ОтчетДПО.ПодтверждениеУничтожения</DataPath>
+					<ContextMenu name="ОтчетДПОПодтверждениеУничтоженияКонтекстноеМеню" id="648"/>
+					<ExtendedTooltip name="ОтчетДПОПодтверждениеУничтоженияРасширеннаяПодсказка" id="649"/>
+				</InputField>
+				<InputField name="ОтчетДПОСерияДокумента" id="650">
+					<DataPath>Объект.ОтчетДПО.СерияДокумента</DataPath>
+					<ContextMenu name="ОтчетДПОСерияДокументаКонтекстноеМеню" id="651"/>
+					<ExtendedTooltip name="ОтчетДПОСерияДокументаРасширеннаяПодсказка" id="652"/>
+				</InputField>
+				<InputField name="ОтчетДПОНомерДокумента" id="653">
+					<DataPath>Объект.ОтчетДПО.НомерДокумента</DataPath>
+					<ContextMenu name="ОтчетДПОНомерДокументаКонтекстноеМеню" id="654"/>
+					<ExtendedTooltip name="ОтчетДПОНомерДокументаРасширеннаяПодсказка" id="655"/>
+				</InputField>
+				<InputField name="ОтчетДПОДатаВыдачи" id="656">
+					<DataPath>Объект.ОтчетДПО.ДатаВыдачи</DataPath>
+					<ContextMenu name="ОтчетДПОДатаВыдачиКонтекстноеМеню" id="657"/>
+					<ExtendedTooltip name="ОтчетДПОДатаВыдачиРасширеннаяПодсказка" id="658"/>
+				</InputField>
+				<InputField name="ОтчетДПОРегистрационныйНомер" id="659">
+					<DataPath>Объект.ОтчетДПО.РегистрационныйНомер</DataPath>
+					<ContextMenu name="ОтчетДПОРегистрационныйНомерКонтекстноеМеню" id="660"/>
+					<ExtendedTooltip name="ОтчетДПОРегистрационныйНомерРасширеннаяПодсказка" id="661"/>
+				</InputField>
+				<InputField name="ОтчетДПОДополнительнаяПрофессиональнаяПрограмма" id="662">
+					<DataPath>Объект.ОтчетДПО.ДополнительнаяПрофессиональнаяПрограмма</DataPath>
+					<ContextMenu name="ОтчетДПОДополнительнаяПрофессиональнаяПрограммаКонтекстноеМеню" id="663"/>
+					<ExtendedTooltip name="ОтчетДПОДополнительнаяПрофессиональнаяПрограммаРасширеннаяПодсказка" id="664"/>
+				</InputField>
+				<InputField name="ОтчетДПОНаименованиеДополнительнойПрофессиональнойПрограммы" id="665">
+					<DataPath>Объект.ОтчетДПО.НаименованиеДополнительнойПрофессиональнойПрограммы</DataPath>
+					<ContextMenu name="ОтчетДПОНаименованиеДополнительнойПрофессиональнойПрограммыКонтекстноеМеню" id="666"/>
+					<ExtendedTooltip name="ОтчетДПОНаименованиеДополнительнойПрофессиональнойПрограммыРасширеннаяПодсказка" id="667"/>
+				</InputField>
+				<InputField name="ОтчетДПОНаименованиеОбластиПрофессиональнойДеятельности" id="668">
+					<DataPath>Объект.ОтчетДПО.НаименованиеОбластиПрофессиональнойДеятельности</DataPath>
+					<ContextMenu name="ОтчетДПОНаименованиеОбластиПрофессиональнойДеятельностиКонтекстноеМеню" id="669"/>
+					<ExtendedTooltip name="ОтчетДПОНаименованиеОбластиПрофессиональнойДеятельностиРасширеннаяПодсказка" id="670"/>
+				</InputField>
+				<InputField name="ОтчетДПОУкрупненныеГруппыСпециальностей" id="671">
+					<DataPath>Объект.ОтчетДПО.УкрупненныеГруппыСпециальностей</DataPath>
+					<ContextMenu name="ОтчетДПОУкрупненныеГруппыСпециальностейКонтекстноеМеню" id="672"/>
+					<ExtendedTooltip name="ОтчетДПОУкрупненныеГруппыСпециальностейРасширеннаяПодсказка" id="673"/>
+				</InputField>
+				<InputField name="ОтчетДПОНаименованиеКвалификации" id="674">
+					<DataPath>Объект.ОтчетДПО.НаименованиеКвалификации</DataPath>
+					<ContextMenu name="ОтчетДПОНаименованиеКвалификацииКонтекстноеМеню" id="675"/>
+					<ExtendedTooltip name="ОтчетДПОНаименованиеКвалификацииРасширеннаяПодсказка" id="676"/>
+				</InputField>
+				<InputField name="ОтчетДПОУровеньОбразованияВОСПО" id="677">
+					<DataPath>Объект.ОтчетДПО.УровеньОбразованияВОСПО</DataPath>
+					<ContextMenu name="ОтчетДПОУровеньОбразованияВОСПОКонтекстноеМеню" id="678"/>
+					<ExtendedTooltip name="ОтчетДПОУровеньОбразованияВОСПОРасширеннаяПодсказка" id="679"/>
+				</InputField>
+				<InputField name="ОтчетДПОФамилияУказаннаяВДипломеОВОИлиСПО" id="680">
+					<DataPath>Объект.ОтчетДПО.ФамилияУказаннаяВДипломеОВОИлиСПО</DataPath>
+					<ContextMenu name="ОтчетДПОФамилияУказаннаяВДипломеОВОИлиСПОКонтекстноеМеню" id="681"/>
+					<ExtendedTooltip name="ОтчетДПОФамилияУказаннаяВДипломеОВОИлиСПОРасширеннаяПодсказка" id="682"/>
+				</InputField>
+				<InputField name="ОтчетДПОСерияДокументаОВОСПО" id="683">
+					<DataPath>Объект.ОтчетДПО.СерияДокументаОВОСПО</DataPath>
+					<ContextMenu name="ОтчетДПОСерияДокументаОВОСПОКонтекстноеМеню" id="684"/>
+					<ExtendedTooltip name="ОтчетДПОСерияДокументаОВОСПОРасширеннаяПодсказка" id="685"/>
+				</InputField>
+				<InputField name="ОтчетДПОНомерДокументаОВОСПО" id="686">
+					<DataPath>Объект.ОтчетДПО.НомерДокументаОВОСПО</DataPath>
+					<ContextMenu name="ОтчетДПОНомерДокументаОВОСПОКонтекстноеМеню" id="687"/>
+					<ExtendedTooltip name="ОтчетДПОНомерДокументаОВОСПОРасширеннаяПодсказка" id="688"/>
+				</InputField>
+				<InputField name="ОтчетДПОГодНачалаОбученияДляДокументаОКвалификации" id="689">
+					<DataPath>Объект.ОтчетДПО.ГодНачалаОбученияДляДокументаОКвалификации</DataPath>
+					<ContextMenu name="ОтчетДПОГодНачалаОбученияДляДокументаОКвалификацииКонтекстноеМеню" id="690"/>
+					<ExtendedTooltip name="ОтчетДПОГодНачалаОбученияДляДокументаОКвалификацииРасширеннаяПодсказка" id="691"/>
+				</InputField>
+				<InputField name="ОтчетДПОГодОкончанияОбученияДляДокументаОКвалификации" id="692">
+					<DataPath>Объект.ОтчетДПО.ГодОкончанияОбученияДляДокументаОКвалификации</DataPath>
+					<ContextMenu name="ОтчетДПОГодОкончанияОбученияДляДокументаОКвалификацииКонтекстноеМеню" id="693"/>
+					<ExtendedTooltip name="ОтчетДПОГодОкончанияОбученияДляДокументаОКвалификацииРасширеннаяПодсказка" id="694"/>
+				</InputField>
+				<InputField name="ОтчетДПОСрокОбученияЧасовДляДокументаОКвалификации" id="695">
+					<DataPath>Объект.ОтчетДПО.СрокОбученияЧасовДляДокументаОКвалификации</DataPath>
+					<ContextMenu name="ОтчетДПОСрокОбученияЧасовДляДокументаОКвалификацииКонтекстноеМеню" id="696"/>
+					<ExtendedTooltip name="ОтчетДПОСрокОбученияЧасовДляДокументаОКвалификацииРасширеннаяПодсказка" id="697"/>
+				</InputField>
+				<InputField name="ОтчетДПОФамилияПолучателя" id="698">
+					<DataPath>Объект.ОтчетДПО.ФамилияПолучателя</DataPath>
+					<ContextMenu name="ОтчетДПОФамилияПолучателяКонтекстноеМеню" id="699"/>
+					<ExtendedTooltip name="ОтчетДПОФамилияПолучателяРасширеннаяПодсказка" id="700"/>
+				</InputField>
+				<InputField name="ОтчетДПОИмяПолучателя" id="701">
+					<DataPath>Объект.ОтчетДПО.ИмяПолучателя</DataPath>
+					<ContextMenu name="ОтчетДПОИмяПолучателяКонтекстноеМеню" id="702"/>
+					<ExtendedTooltip name="ОтчетДПОИмяПолучателяРасширеннаяПодсказка" id="703"/>
+				</InputField>
+				<InputField name="ОтчетДПООтчествоПолучателя" id="704">
+					<DataPath>Объект.ОтчетДПО.ОтчествоПолучателя</DataPath>
+					<ContextMenu name="ОтчетДПООтчествоПолучателяКонтекстноеМеню" id="705"/>
+					<ExtendedTooltip name="ОтчетДПООтчествоПолучателяРасширеннаяПодсказка" id="706"/>
+				</InputField>
+				<InputField name="ОтчетДПОДатаРожденияПолучателя" id="707">
+					<DataPath>Объект.ОтчетДПО.ДатаРожденияПолучателя</DataPath>
+					<ContextMenu name="ОтчетДПОДатаРожденияПолучателяКонтекстноеМеню" id="708"/>
+					<ExtendedTooltip name="ОтчетДПОДатаРожденияПолучателяРасширеннаяПодсказка" id="709"/>
+				</InputField>
+				<InputField name="ОтчетДПОПолПолучателя" id="710">
+					<DataPath>Объект.ОтчетДПО.ПолПолучателя</DataPath>
+					<ContextMenu name="ОтчетДПОПолПолучателяКонтекстноеМеню" id="711"/>
+					<ExtendedTooltip name="ОтчетДПОПолПолучателяРасширеннаяПодсказка" id="712"/>
+				</InputField>
+				<InputField name="ОтчетДПОСНИЛС" id="713">
+					<DataPath>Объект.ОтчетДПО.СНИЛС</DataPath>
+					<ContextMenu name="ОтчетДПОСНИЛСКонтекстноеМеню" id="714"/>
+					<ExtendedTooltip name="ОтчетДПОСНИЛСРасширеннаяПодсказка" id="715"/>
+				</InputField>
+				<InputField name="ОтчетДПОФормаОбучения" id="716">
+					<DataPath>Объект.ОтчетДПО.ФормаОбучения</DataPath>
+					<ContextMenu name="ОтчетДПОФормаОбученияКонтекстноеМеню" id="717"/>
+					<ExtendedTooltip name="ОтчетДПОФормаОбученияРасширеннаяПодсказка" id="718"/>
+				</InputField>
+				<InputField name="ОтчетДПОИсточникФинансированияОбучения" id="719">
+					<DataPath>Объект.ОтчетДПО.ИсточникФинансированияОбучения</DataPath>
+					<ContextMenu name="ОтчетДПОИсточникФинансированияОбученияКонтекстноеМеню" id="720"/>
+					<ExtendedTooltip name="ОтчетДПОИсточникФинансированияОбученияРасширеннаяПодсказка" id="721"/>
+				</InputField>
+				<InputField name="ОтчетДПОФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношений" id="722">
+					<DataPath>Объект.ОтчетДПО.ФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношений</DataPath>
+					<ContextMenu name="ОтчетДПОФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношенийКонтекстноеМеню" id="723"/>
+					<ExtendedTooltip name="ОтчетДПОФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношенийРасширеннаяПодсказка" id="724"/>
+				</InputField>
+				<InputField name="ОтчетДПОГражданствоПолучателяКодСтраныПоОКСМ" id="725">
+					<DataPath>Объект.ОтчетДПО.ГражданствоПолучателяКодСтраныПоОКСМ</DataPath>
+					<ContextMenu name="ОтчетДПОГражданствоПолучателяКодСтраныПоОКСМКонтекстноеМеню" id="726"/>
+					<ExtendedTooltip name="ОтчетДПОГражданствоПолучателяКодСтраныПоОКСМРасширеннаяПодсказка" id="727"/>
+				</InputField>
+				<InputField name="ОтчетДПОНаименованиеДокументаОбОбразованииОригинала" id="728">
+					<DataPath>Объект.ОтчетДПО.НаименованиеДокументаОбОбразованииОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОНаименованиеДокументаОбОбразованииОригиналаКонтекстноеМеню" id="729"/>
+					<ExtendedTooltip name="ОтчетДПОНаименованиеДокументаОбОбразованииОригиналаРасширеннаяПодсказка" id="730"/>
+				</InputField>
+				<InputField name="ОтчетДПОСерияОригинала" id="731">
+					<DataPath>Объект.ОтчетДПО.СерияОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОСерияОригиналаКонтекстноеМеню" id="732"/>
+					<ExtendedTooltip name="ОтчетДПОСерияОригиналаРасширеннаяПодсказка" id="733"/>
+				</InputField>
+				<InputField name="ОтчетДПОНомерОригинала" id="734">
+					<DataPath>Объект.ОтчетДПО.НомерОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОНомерОригиналаКонтекстноеМеню" id="735"/>
+					<ExtendedTooltip name="ОтчетДПОНомерОригиналаРасширеннаяПодсказка" id="736"/>
+				</InputField>
+				<InputField name="ОтчетДПОРегистрационныйНомерОригинала" id="737">
+					<DataPath>Объект.ОтчетДПО.РегистрационныйНомерОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОРегистрационныйНомерОригиналаКонтекстноеМеню" id="738"/>
+					<ExtendedTooltip name="ОтчетДПОРегистрационныйНомерОригиналаРасширеннаяПодсказка" id="739"/>
+				</InputField>
+				<InputField name="ОтчетДПОДатаВыдачиОригинала" id="740">
+					<DataPath>Объект.ОтчетДПО.ДатаВыдачиОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОДатаВыдачиОригиналаКонтекстноеМеню" id="741"/>
+					<ExtendedTooltip name="ОтчетДПОДатаВыдачиОригиналаРасширеннаяПодсказка" id="742"/>
+				</InputField>
+				<InputField name="ОтчетДПОФамилияПолучателяОригинала" id="743">
+					<DataPath>Объект.ОтчетДПО.ФамилияПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОФамилияПолучателяОригиналаКонтекстноеМеню" id="744"/>
+					<ExtendedTooltip name="ОтчетДПОФамилияПолучателяОригиналаРасширеннаяПодсказка" id="745"/>
+				</InputField>
+				<InputField name="ОтчетДПОИмяПолучателяОригинала" id="746">
+					<DataPath>Объект.ОтчетДПО.ИмяПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетДПОИмяПолучателяОригиналаКонтекстноеМеню" id="747"/>
+					<ExtendedTooltip name="ОтчетДПОИмяПолучателяОригиналаРасширеннаяПодсказка" id="748"/>
+				</InputField>
+				<InputField name="ОтчетДПООтчествоПолучателяОригинала" id="749">
+					<DataPath>Объект.ОтчетДПО.ОтчествоПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетДПООтчествоПолучателяОригиналаКонтекстноеМеню" id="750"/>
+					<ExtendedTooltip name="ОтчетДПООтчествоПолучателяОригиналаРасширеннаяПодсказка" id="751"/>
+				</InputField>
+				<InputField name="ОтчетДПОНомерДокументаДляИзменения" id="752">
+					<DataPath>Объект.ОтчетДПО.НомерДокументаДляИзменения</DataPath>
+					<ContextMenu name="ОтчетДПОНомерДокументаДляИзмененияКонтекстноеМеню" id="753"/>
+					<ExtendedTooltip name="ОтчетДПОНомерДокументаДляИзмененияРасширеннаяПодсказка" id="754"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Table name="ОтчетСПО" id="755">
+			<Representation>List</Representation>
+			<Visible>false</Visible>
+			<DataPath>Объект.ОтчетСПО</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ОтчетСПОКонтекстноеМеню" id="757"/>
+			<AutoCommandBar name="ОтчетСПОКоманднаяПанель" id="756">
+				<ChildItems>
+					<Button name="ОтчетСПОВывестиСписок" id="921">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ОтчетСПО.StandardCommand.OutputList</CommandName>
+						<ExtendedTooltip name="ОтчетСПОВывестиСписокРасширеннаяПодсказка" id="922"/>
+					</Button>
+					<Button name="ОтчетСПОСортироватьСписокПоУбыванию" id="923">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ОтчетСПО.StandardCommand.SortListDesc</CommandName>
+						<ExtendedTooltip name="ОтчетСПОСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="924"/>
+					</Button>
+					<Button name="ОтчетСПОСортироватьСписокПоВозрастанию" id="925">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ОтчетСПО.StandardCommand.SortListAsc</CommandName>
+						<ExtendedTooltip name="ОтчетСПОСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="926"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ОтчетСПОРасширеннаяПодсказка" id="758"/>
+			<SearchStringAddition name="ОтчетСПОСтрокаПоиска" id="759">
+				<AdditionSource>
+					<Item>ОтчетСПО</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетСПОСтрокаПоискаКонтекстноеМеню" id="760"/>
+				<ExtendedTooltip name="ОтчетСПОСтрокаПоискаРасширеннаяПодсказка" id="761"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ОтчетСПОСостояниеПросмотра" id="765">
+				<AdditionSource>
+					<Item>ОтчетСПО</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетСПОСостояниеПросмотраКонтекстноеМеню" id="766"/>
+				<ExtendedTooltip name="ОтчетСПОСостояниеПросмотраРасширеннаяПодсказка" id="767"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ОтчетСПОУправлениеПоиском" id="762">
+				<AdditionSource>
+					<Item>ОтчетСПО</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ОтчетСПОУправлениеПоискомКонтекстноеМеню" id="763"/>
+				<ExtendedTooltip name="ОтчетСПОУправлениеПоискомРасширеннаяПодсказка" id="764"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="ОтчетСПОНомерСтроки" id="768">
+					<DataPath>Объект.ОтчетСПО.LineNumber</DataPath>
+					<ContextMenu name="ОтчетСПОНомерСтрокиКонтекстноеМеню" id="769"/>
+					<ExtendedTooltip name="ОтчетСПОНомерСтрокиРасширеннаяПодсказка" id="770"/>
+				</InputField>
+				<InputField name="ОтчетСПОНазваниеДокумента" id="771">
+					<DataPath>Объект.ОтчетСПО.НазваниеДокумента</DataPath>
+					<ContextMenu name="ОтчетСПОНазваниеДокументаКонтекстноеМеню" id="772"/>
+					<ExtendedTooltip name="ОтчетСПОНазваниеДокументаРасширеннаяПодсказка" id="773"/>
+				</InputField>
+				<InputField name="ОтчетСПОВидДокумента" id="774">
+					<DataPath>Объект.ОтчетСПО.ВидДокумента</DataPath>
+					<ContextMenu name="ОтчетСПОВидДокументаКонтекстноеМеню" id="775"/>
+					<ExtendedTooltip name="ОтчетСПОВидДокументаРасширеннаяПодсказка" id="776"/>
+				</InputField>
+				<InputField name="ОтчетСПОСтатусДокумента" id="777">
+					<DataPath>Объект.ОтчетСПО.СтатусДокумента</DataPath>
+					<ContextMenu name="ОтчетСПОСтатусДокументаКонтекстноеМеню" id="778"/>
+					<ExtendedTooltip name="ОтчетСПОСтатусДокументаРасширеннаяПодсказка" id="779"/>
+				</InputField>
+				<InputField name="ОтчетСПОПодтверждениеУтраты" id="780">
+					<DataPath>Объект.ОтчетСПО.ПодтверждениеУтраты</DataPath>
+					<ContextMenu name="ОтчетСПОПодтверждениеУтратыКонтекстноеМеню" id="781"/>
+					<ExtendedTooltip name="ОтчетСПОПодтверждениеУтратыРасширеннаяПодсказка" id="782"/>
+				</InputField>
+				<InputField name="ОтчетСПОПодтверждениеОбмена" id="783">
+					<DataPath>Объект.ОтчетСПО.ПодтверждениеОбмена</DataPath>
+					<ContextMenu name="ОтчетСПОПодтверждениеОбменаКонтекстноеМеню" id="784"/>
+					<ExtendedTooltip name="ОтчетСПОПодтверждениеОбменаРасширеннаяПодсказка" id="785"/>
+				</InputField>
+				<InputField name="ОтчетСПОПодтверждениеУничтожения" id="786">
+					<DataPath>Объект.ОтчетСПО.ПодтверждениеУничтожения</DataPath>
+					<ContextMenu name="ОтчетСПОПодтверждениеУничтоженияКонтекстноеМеню" id="787"/>
+					<ExtendedTooltip name="ОтчетСПОПодтверждениеУничтоженияРасширеннаяПодсказка" id="788"/>
+				</InputField>
+				<InputField name="ОтчетСПОУровеньОбразования" id="789">
+					<DataPath>Объект.ОтчетСПО.УровеньОбразования</DataPath>
+					<ContextMenu name="ОтчетСПОУровеньОбразованияКонтекстноеМеню" id="790"/>
+					<ExtendedTooltip name="ОтчетСПОУровеньОбразованияРасширеннаяПодсказка" id="791"/>
+				</InputField>
+				<InputField name="ОтчетСПОСерияДокумента" id="792">
+					<DataPath>Объект.ОтчетСПО.СерияДокумента</DataPath>
+					<ContextMenu name="ОтчетСПОСерияДокументаКонтекстноеМеню" id="793"/>
+					<ExtendedTooltip name="ОтчетСПОСерияДокументаРасширеннаяПодсказка" id="794"/>
+				</InputField>
+				<InputField name="ОтчетСПОНомерДокумента" id="795">
+					<DataPath>Объект.ОтчетСПО.НомерДокумента</DataPath>
+					<ContextMenu name="ОтчетСПОНомерДокументаКонтекстноеМеню" id="796"/>
+					<ExtendedTooltip name="ОтчетСПОНомерДокументаРасширеннаяПодсказка" id="797"/>
+				</InputField>
+				<InputField name="ОтчетСПОДатаВыдачи" id="798">
+					<DataPath>Объект.ОтчетСПО.ДатаВыдачи</DataPath>
+					<ContextMenu name="ОтчетСПОДатаВыдачиКонтекстноеМеню" id="799"/>
+					<ExtendedTooltip name="ОтчетСПОДатаВыдачиРасширеннаяПодсказка" id="800"/>
+				</InputField>
+				<InputField name="ОтчетСПОРегистрационныйНомер" id="801">
+					<DataPath>Объект.ОтчетСПО.РегистрационныйНомер</DataPath>
+					<ContextMenu name="ОтчетСПОРегистрационныйНомерКонтекстноеМеню" id="802"/>
+					<ExtendedTooltip name="ОтчетСПОРегистрационныйНомерРасширеннаяПодсказка" id="803"/>
+				</InputField>
+				<InputField name="ОтчетСПОКодСпециальностиНаправленияПодготовки" id="804">
+					<DataPath>Объект.ОтчетСПО.КодСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетСПОКодСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="805"/>
+					<ExtendedTooltip name="ОтчетСПОКодСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="806"/>
+				</InputField>
+				<InputField name="ОтчетСПОНаименованиеСпециальностиНаправленияПодготовки" id="807">
+					<DataPath>Объект.ОтчетСПО.НаименованиеСпециальностиНаправленияПодготовки</DataPath>
+					<ContextMenu name="ОтчетСПОНаименованиеСпециальностиНаправленияПодготовкиКонтекстноеМеню" id="808"/>
+					<ExtendedTooltip name="ОтчетСПОНаименованиеСпециальностиНаправленияПодготовкиРасширеннаяПодсказка" id="809"/>
+				</InputField>
+				<InputField name="ОтчетСПОНаименованиеКвалификации" id="810">
+					<DataPath>Объект.ОтчетСПО.НаименованиеКвалификации</DataPath>
+					<ContextMenu name="ОтчетСПОНаименованиеКвалификацииКонтекстноеМеню" id="811"/>
+					<ExtendedTooltip name="ОтчетСПОНаименованиеКвалификацииРасширеннаяПодсказка" id="812"/>
+				</InputField>
+				<InputField name="ОтчетСПООбразовательнаяПрограмма" id="813">
+					<DataPath>Объект.ОтчетСПО.ОбразовательнаяПрограмма</DataPath>
+					<ContextMenu name="ОтчетСПООбразовательнаяПрограммаКонтекстноеМеню" id="814"/>
+					<ExtendedTooltip name="ОтчетСПООбразовательнаяПрограммаРасширеннаяПодсказка" id="815"/>
+				</InputField>
+				<InputField name="ОтчетСПОГодПоступления" id="816">
+					<DataPath>Объект.ОтчетСПО.ГодПоступления</DataPath>
+					<ContextMenu name="ОтчетСПОГодПоступленияКонтекстноеМеню" id="817"/>
+					<ExtendedTooltip name="ОтчетСПОГодПоступленияРасширеннаяПодсказка" id="818"/>
+				</InputField>
+				<InputField name="ОтчетСПОГодОкончания" id="819">
+					<DataPath>Объект.ОтчетСПО.ГодОкончания</DataPath>
+					<ContextMenu name="ОтчетСПОГодОкончанияКонтекстноеМеню" id="820"/>
+					<ExtendedTooltip name="ОтчетСПОГодОкончанияРасширеннаяПодсказка" id="821"/>
+				</InputField>
+				<InputField name="ОтчетСПОСрокОбученияЛет" id="822">
+					<DataPath>Объект.ОтчетСПО.СрокОбученияЛет</DataPath>
+					<ContextMenu name="ОтчетСПОСрокОбученияЛетКонтекстноеМеню" id="823"/>
+					<ExtendedTooltip name="ОтчетСПОСрокОбученияЛетРасширеннаяПодсказка" id="824"/>
+				</InputField>
+				<InputField name="ОтчетСПОФамилияПолучателя" id="825">
+					<DataPath>Объект.ОтчетСПО.ФамилияПолучателя</DataPath>
+					<ContextMenu name="ОтчетСПОФамилияПолучателяКонтекстноеМеню" id="826"/>
+					<ExtendedTooltip name="ОтчетСПОФамилияПолучателяРасширеннаяПодсказка" id="827"/>
+				</InputField>
+				<InputField name="ОтчетСПОИмяПолучателя" id="828">
+					<DataPath>Объект.ОтчетСПО.ИмяПолучателя</DataPath>
+					<ContextMenu name="ОтчетСПОИмяПолучателяКонтекстноеМеню" id="829"/>
+					<ExtendedTooltip name="ОтчетСПОИмяПолучателяРасширеннаяПодсказка" id="830"/>
+				</InputField>
+				<InputField name="ОтчетСПООтчествоПолучателя" id="831">
+					<DataPath>Объект.ОтчетСПО.ОтчествоПолучателя</DataPath>
+					<ContextMenu name="ОтчетСПООтчествоПолучателяКонтекстноеМеню" id="832"/>
+					<ExtendedTooltip name="ОтчетСПООтчествоПолучателяРасширеннаяПодсказка" id="833"/>
+				</InputField>
+				<InputField name="ОтчетСПОДатаРожденияПолучателя" id="834">
+					<DataPath>Объект.ОтчетСПО.ДатаРожденияПолучателя</DataPath>
+					<ContextMenu name="ОтчетСПОДатаРожденияПолучателяКонтекстноеМеню" id="835"/>
+					<ExtendedTooltip name="ОтчетСПОДатаРожденияПолучателяРасширеннаяПодсказка" id="836"/>
+				</InputField>
+				<InputField name="ОтчетСПОПолПолучателя" id="837">
+					<DataPath>Объект.ОтчетСПО.ПолПолучателя</DataPath>
+					<ContextMenu name="ОтчетСПОПолПолучателяКонтекстноеМеню" id="838"/>
+					<ExtendedTooltip name="ОтчетСПОПолПолучателяРасширеннаяПодсказка" id="839"/>
+				</InputField>
+				<InputField name="ОтчетСПОСНИЛС" id="840">
+					<DataPath>Объект.ОтчетСПО.СНИЛС</DataPath>
+					<ContextMenu name="ОтчетСПОСНИЛСКонтекстноеМеню" id="841"/>
+					<ExtendedTooltip name="ОтчетСПОСНИЛСРасширеннаяПодсказка" id="842"/>
+				</InputField>
+				<InputField name="ОтчетСПОГражданствоПолучателяКодСтраныПоОКСМ" id="843">
+					<DataPath>Объект.ОтчетСПО.ГражданствоПолучателяКодСтраныПоОКСМ</DataPath>
+					<ContextMenu name="ОтчетСПОГражданствоПолучателяКодСтраныПоОКСМКонтекстноеМеню" id="844"/>
+					<ExtendedTooltip name="ОтчетСПОГражданствоПолучателяКодСтраныПоОКСМРасширеннаяПодсказка" id="845"/>
+				</InputField>
+				<InputField name="ОтчетСПОФормаОбучения" id="846">
+					<DataPath>Объект.ОтчетСПО.ФормаОбучения</DataPath>
+					<ContextMenu name="ОтчетСПОФормаОбученияКонтекстноеМеню" id="847"/>
+					<ExtendedTooltip name="ОтчетСПОФормаОбученияРасширеннаяПодсказка" id="848"/>
+				</InputField>
+				<InputField name="ОтчетСПОФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношений" id="849">
+					<DataPath>Объект.ОтчетСПО.ФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношений</DataPath>
+					<ContextMenu name="ОтчетСПОФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношенийКонтекстноеМеню" id="850"/>
+					<ExtendedTooltip name="ОтчетСПОФормаПолученияОбразованияНаМоментПрекращенияОбразовательныхОтношенийРасширеннаяПодсказка" id="851"/>
+				</InputField>
+				<InputField name="ОтчетСПОИсточникФинансированияОбучения" id="852">
+					<DataPath>Объект.ОтчетСПО.ИсточникФинансированияОбучения</DataPath>
+					<ContextMenu name="ОтчетСПОИсточникФинансированияОбученияКонтекстноеМеню" id="853"/>
+					<ExtendedTooltip name="ОтчетСПОИсточникФинансированияОбученияРасширеннаяПодсказка" id="854"/>
+				</InputField>
+				<InputField name="ОтчетСПОНаличиеДоговораОЦелевомОбучении" id="855">
+					<DataPath>Объект.ОтчетСПО.НаличиеДоговораОЦелевомОбучении</DataPath>
+					<ContextMenu name="ОтчетСПОНаличиеДоговораОЦелевомОбученииКонтекстноеМеню" id="856"/>
+					<ExtendedTooltip name="ОтчетСПОНаличиеДоговораОЦелевомОбученииРасширеннаяПодсказка" id="857"/>
+				</InputField>
+				<InputField name="ОтчетСПОДоговорОЦелевомОбученииНомер" id="858">
+					<DataPath>Объект.ОтчетСПО.ДоговорОЦелевомОбученииНомер</DataPath>
+					<ContextMenu name="ОтчетСПОДоговорОЦелевомОбученииНомерКонтекстноеМеню" id="859"/>
+					<ExtendedTooltip name="ОтчетСПОДоговорОЦелевомОбученииНомерРасширеннаяПодсказка" id="860"/>
+				</InputField>
+				<InputField name="ОтчетСПОДоговорОЦелевомОбученииДата" id="861">
+					<DataPath>Объект.ОтчетСПО.ДоговорОЦелевомОбученииДата</DataPath>
+					<ContextMenu name="ОтчетСПОДоговорОЦелевомОбученииДатаКонтекстноеМеню" id="862"/>
+					<ExtendedTooltip name="ОтчетСПОДоговорОЦелевомОбученииДатаРасширеннаяПодсказка" id="863"/>
+				</InputField>
+				<InputField name="ОтчетСПОДоговорОЦелевомОбученииОрганизация" id="864">
+					<DataPath>Объект.ОтчетСПО.ДоговорОЦелевомОбученииОрганизация</DataPath>
+					<ContextMenu name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияКонтекстноеМеню" id="865"/>
+					<ExtendedTooltip name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияРасширеннаяПодсказка" id="866"/>
+				</InputField>
+				<InputField name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияОГРН" id="867">
+					<DataPath>Объект.ОтчетСПО.ДоговорОЦелевомОбученииОрганизацияОГРН</DataPath>
+					<ContextMenu name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияОГРНКонтекстноеМеню" id="868"/>
+					<ExtendedTooltip name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияОГРНРасширеннаяПодсказка" id="869"/>
+				</InputField>
+				<InputField name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияКПП" id="870">
+					<DataPath>Объект.ОтчетСПО.ДоговорОЦелевомОбученииОрганизацияКПП</DataPath>
+					<ContextMenu name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияКППКонтекстноеМеню" id="871"/>
+					<ExtendedTooltip name="ОтчетСПОДоговорОЦелевомОбученииОрганизацияКППРасширеннаяПодсказка" id="872"/>
+				</InputField>
+				<InputField name="ОтчетСПОНаименованиеОрганизацииРаботодателя" id="873">
+					<DataPath>Объект.ОтчетСПО.НаименованиеОрганизацииРаботодателя</DataPath>
+					<ContextMenu name="ОтчетСПОНаименованиеОрганизацииРаботодателяКонтекстноеМеню" id="874"/>
+					<ExtendedTooltip name="ОтчетСПОНаименованиеОрганизацииРаботодателяРасширеннаяПодсказка" id="875"/>
+				</InputField>
+				<InputField name="ОтчетСПООрганизацияРаботодателяОГРН" id="876">
+					<DataPath>Объект.ОтчетСПО.ОрганизацияРаботодателяОГРН</DataPath>
+					<ContextMenu name="ОтчетСПООрганизацияРаботодателяОГРНКонтекстноеМеню" id="877"/>
+					<ExtendedTooltip name="ОтчетСПООрганизацияРаботодателяОГРНРасширеннаяПодсказка" id="878"/>
+				</InputField>
+				<InputField name="ОтчетСПООрганизацияРаботодателяКПП" id="879">
+					<DataPath>Объект.ОтчетСПО.ОрганизацияРаботодателяКПП</DataPath>
+					<ContextMenu name="ОтчетСПООрганизацияРаботодателяКППКонтекстноеМеню" id="880"/>
+					<ExtendedTooltip name="ОтчетСПООрганизацияРаботодателяКППРасширеннаяПодсказка" id="881"/>
+				</InputField>
+				<InputField name="ОтчетСПООрганизацияРаботодателяСубъект" id="882">
+					<DataPath>Объект.ОтчетСПО.ОрганизацияРаботодателяСубъект</DataPath>
+					<ContextMenu name="ОтчетСПООрганизацияРаботодателяСубъектКонтекстноеМеню" id="883"/>
+					<ExtendedTooltip name="ОтчетСПООрганизацияРаботодателяСубъектРасширеннаяПодсказка" id="884"/>
+				</InputField>
+				<InputField name="ОтчетСПОНаименованиеДокументаОбОбразованииОригинала" id="885">
+					<DataPath>Объект.ОтчетСПО.НаименованиеДокументаОбОбразованииОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОНаименованиеДокументаОбОбразованииОригиналаКонтекстноеМеню" id="886"/>
+					<ExtendedTooltip name="ОтчетСПОНаименованиеДокументаОбОбразованииОригиналаРасширеннаяПодсказка" id="887"/>
+				</InputField>
+				<InputField name="ОтчетСПОСерияОригинала" id="888">
+					<DataPath>Объект.ОтчетСПО.СерияОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОСерияОригиналаКонтекстноеМеню" id="889"/>
+					<ExtendedTooltip name="ОтчетСПОСерияОригиналаРасширеннаяПодсказка" id="890"/>
+				</InputField>
+				<InputField name="ОтчетСПОНомерОригинала" id="891">
+					<DataPath>Объект.ОтчетСПО.НомерОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОНомерОригиналаКонтекстноеМеню" id="892"/>
+					<ExtendedTooltip name="ОтчетСПОНомерОригиналаРасширеннаяПодсказка" id="893"/>
+				</InputField>
+				<InputField name="ОтчетСПОРегистрационныйНомерОригинала" id="894">
+					<DataPath>Объект.ОтчетСПО.РегистрационныйНомерОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОРегистрационныйНомерОригиналаКонтекстноеМеню" id="895"/>
+					<ExtendedTooltip name="ОтчетСПОРегистрационныйНомерОригиналаРасширеннаяПодсказка" id="896"/>
+				</InputField>
+				<InputField name="ОтчетСПОДатаВыдачиОригинала" id="897">
+					<DataPath>Объект.ОтчетСПО.ДатаВыдачиОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОДатаВыдачиОригиналаКонтекстноеМеню" id="898"/>
+					<ExtendedTooltip name="ОтчетСПОДатаВыдачиОригиналаРасширеннаяПодсказка" id="899"/>
+				</InputField>
+				<InputField name="ОтчетСПОФамилияПолучателяОригинала" id="900">
+					<DataPath>Объект.ОтчетСПО.ФамилияПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОФамилияПолучателяОригиналаКонтекстноеМеню" id="901"/>
+					<ExtendedTooltip name="ОтчетСПОФамилияПолучателяОригиналаРасширеннаяПодсказка" id="902"/>
+				</InputField>
+				<InputField name="ОтчетСПОИмяПолучателяОригинала" id="903">
+					<DataPath>Объект.ОтчетСПО.ИмяПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетСПОИмяПолучателяОригиналаКонтекстноеМеню" id="904"/>
+					<ExtendedTooltip name="ОтчетСПОИмяПолучателяОригиналаРасширеннаяПодсказка" id="905"/>
+				</InputField>
+				<InputField name="ОтчетСПООтчествоПолучателяОригинала" id="906">
+					<DataPath>Объект.ОтчетСПО.ОтчествоПолучателяОригинала</DataPath>
+					<ContextMenu name="ОтчетСПООтчествоПолучателяОригиналаКонтекстноеМеню" id="907"/>
+					<ExtendedTooltip name="ОтчетСПООтчествоПолучателяОригиналаРасширеннаяПодсказка" id="908"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Button name="Сохранить" id="136">
+			<Type>UsualButton</Type>
+			<Visible>false</Visible>
+			<CommandName>Form.Command.Сохранить</CommandName>
+			<TextColor>#000000</TextColor>
+			<BackColor>web:Gold</BackColor>
+			<ExtendedTooltip name="СохранитьРасширеннаяПодсказка" id="137"/>
+		</Button>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ВыгрузкаФРДО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Объект.Отчет.LineNumber</Field>
+				<Field>Объект.ОтчетДПО.LineNumber</Field>
+				<Field>Объект.ОтчетСПО.LineNumber</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ТолькоПодписанные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только подписанные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="РезультатНаФорме" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат на форме</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Сформировать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сформировать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Сохранить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать Excel</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+			<AssociatedTableElementId xsi:type="xs:string">Отчет</AssociatedTableElementId>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаПровести" id="54">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>Form.StandardCommand.Post</CommandName>
+				<ExtendedTooltip name="ФормаПровестиРасширеннаяПодсказка" id="55"/>
+			</Button>
+			<Button name="ФормаСправка" id="56">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Help</CommandName>
+				<ExtendedTooltip name="ФормаСправкаРасширеннаяПодсказка" id="57"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="52">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="53"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНомерДата" id="58">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа номер дата</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа номер дата</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНомерДатаРасширеннаяПодсказка" id="59"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ЗаявкаФИО" id="60">
+			<DataPath>Объект.Заявка.ФИО</DataPath>
+			<ContextMenu name="ЗаявкаФИОКонтекстноеМеню" id="61"/>
+			<ExtendedTooltip name="ЗаявкаФИОРасширеннаяПодсказка" id="62"/>
+		</InputField>
+		<InputField name="Заявка" id="7">
+			<DataPath>Объект.Заявка</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ЗаявкаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ЗаявкаРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="OnChange">ЗаявкаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Мероприятие" id="10">
+			<DataPath>Объект.Мероприятие</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="МероприятиеКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="МероприятиеРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="УчебныйГод" id="13">
+			<DataPath>Объект.УчебныйГод</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="НаименованиеТемыНИР" id="16">
+			<DataPath>Объект.НаименованиеТемыНИР</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеТемыНИРКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="НаименованиеТемыНИРРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="СтатусПланаРабот" id="19">
+			<DataPath>Объект.СтатусПланаРабот</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="СтатусПланаРаботКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="СтатусПланаРаботРасширеннаяПодсказка" id="21"/>
+			<Events>
+				<Event name="OnChange">СтатусПланаРаботПриИзменении</Event>
+			</Events>
+		</InputField>
+		<Table name="ПланРабот" id="22">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ПланРабот</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПланРаботКонтекстноеМеню" id="23"/>
+			<AutoCommandBar name="ПланРаботКоманднаяПанель" id="24"/>
+			<ExtendedTooltip name="ПланРаботРасширеннаяПодсказка" id="25"/>
+			<SearchStringAddition name="ПланРаботСтрокаПоиска" id="26">
+				<AdditionSource>
+					<Item>ПланРабот</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПланРаботСтрокаПоискаКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="ПланРаботСтрокаПоискаРасширеннаяПодсказка" id="28"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПланРаботСостояниеПросмотра" id="29">
+				<AdditionSource>
+					<Item>ПланРабот</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПланРаботСостояниеПросмотраКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ПланРаботСостояниеПросмотраРасширеннаяПодсказка" id="31"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПланРаботУправлениеПоиском" id="32">
+				<AdditionSource>
+					<Item>ПланРабот</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПланРаботУправлениеПоискомКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ПланРаботУправлениеПоискомРасширеннаяПодсказка" id="34"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ПланРаботНомерСтроки" id="35">
+					<DataPath>Объект.ПланРабот.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПланРаботНомерСтрокиКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ПланРаботНомерСтрокиРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<InputField name="ПланРаботОтчетныйПериод" id="38">
+					<DataPath>Объект.ПланРабот.ОтчетныйПериод</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПланРаботОтчетныйПериодКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПланРаботОтчетныйПериодРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="ПланРаботВидОтчетности" id="41">
+					<DataPath>Объект.ПланРабот.ВидОтчетности</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПланРаботВидОтчетностиКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ПланРаботВидОтчетностиРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="ПланРаботСодержаниеРабот" id="44">
+					<DataPath>Объект.ПланРабот.СодержаниеРабот</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПланРаботСодержаниеРаботКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ПланРаботСодержаниеРаботРасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="ПланРаботКомментарийНаучногоКонсультанта" id="47">
+					<DataPath>Объект.ПланРабот.КомментарийНаучногоКонсультанта</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПланРаботКомментарийНаучногоКонсультантаКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ПланРаботКомментарийНаучногоКонсультантаРасширеннаяПодсказка" id="49"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПланРаботы</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

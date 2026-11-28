@@ -1,0 +1,839 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗаполнитьДанные" id="52">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ЗаполнитьДанные</CommandName>
+				<ExtendedTooltip name="ФормаЗаполнитьДанныеРасширеннаяПодсказка" id="92"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="93"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаУчебныйГод" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа учебный год</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа учебный год</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаУчебныйГодРасширеннаяПодсказка" id="94"/>
+					<ChildItems>
+						<InputField name="Организация" id="7">
+							<DataPath>Объект.Организация</DataPath>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="95"/>
+							<Events>
+								<Event name="OnChange">ШапкаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="УчебныйГод" id="3">
+							<DataPath>Объект.УчебныйГод</DataPath>
+							<ContextMenu name="УчебныйГодКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="96"/>
+							<Events>
+								<Event name="OnChange">УчебныйГодПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="МестоОбучения" id="168">
+					<DataPath>Объект.МестоОбучения</DataPath>
+					<ContextMenu name="МестоОбученияКонтекстноеМеню" id="169"/>
+					<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="170"/>
+				</InputField>
+				<UsualGroup name="Группа1" id="90">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="97"/>
+					<ChildItems>
+						<InputField name="ДатаСреза" id="5">
+							<DataPath>Объект.ДатаСреза</DataPath>
+							<ContextMenu name="ДатаСрезаКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="ДатаСрезаРасширеннаяПодсказка" id="98"/>
+						</InputField>
+						<CheckBoxField name="ЧетныйСеместр" id="53">
+							<DataPath>Объект.ЧетныйСеместр</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЧетныйСеместрКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="ЧетныйСеместрРасширеннаяПодсказка" id="99"/>
+							<Events>
+								<Event name="OnChange">ШапкаПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<InputField name="Погрешность" id="58">
+							<DataPath>Объект.Погрешность</DataPath>
+							<SpinButton>true</SpinButton>
+							<ContextMenu name="ПогрешностьКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="ПогрешностьРасширеннаяПодсказка" id="100"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="60">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="101"/>
+			<ChildItems>
+				<Page name="СтраницаГруппы" id="61">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница группы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаГруппыРасширеннаяПодсказка" id="102"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаГруппы" id="9">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа группы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа группы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаГруппыРасширеннаяПодсказка" id="103"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаНагрузкаГруппы" id="50">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группы</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа нагрузка группы</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ExtendedTooltip name="ГруппаНагрузкаГруппыРасширеннаяПодсказка" id="104"/>
+									<ChildItems>
+										<Table name="НагрузкаГруппы" id="10">
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<EnableStartDrag>true</EnableStartDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>НагрузкаГруппы</DataPath>
+											<RowPictureDataPath>НагрузкаГруппы.DefaultPicture</RowPictureDataPath>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<AutoRefresh>false</AutoRefresh>
+											<AutoRefreshPeriod>60</AutoRefreshPeriod>
+											<Period>
+												<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+												<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+												<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+											</Period>
+											<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+											<RestoreCurrentRow>false</RestoreCurrentRow>
+											<TopLevelParent xsi:nil="true"/>
+											<ShowRoot>true</ShowRoot>
+											<AllowRootChoice>false</AllowRootChoice>
+											<UpdateOnDataChange>Auto</UpdateOnDataChange>
+											<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+											<ContextMenu name="НагрузкаГруппыКонтекстноеМеню" id="11"/>
+											<AutoCommandBar name="НагрузкаГруппыКоманднаяПанель" id="12">
+												<ChildItems>
+													<Button name="НагрузкаГруппыЗаполнитьДанные" id="91">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.ЗаполнитьДанные</CommandName>
+														<ExtendedTooltip name="НагрузкаГруппыЗаполнитьДанныеРасширеннаяПодсказка" id="105"/>
+													</Button>
+												</ChildItems>
+											</AutoCommandBar>
+											<ExtendedTooltip name="НагрузкаГруппыРасширеннаяПодсказка" id="106"/>
+											<SearchStringAddition name="НагрузкаГруппыСтрокаПоиска" id="107">
+												<AdditionSource>
+													<Item>НагрузкаГруппы</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаГруппыСтрокаПоискаКонтекстноеМеню" id="108"/>
+												<ExtendedTooltip name="НагрузкаГруппыСтрокаПоискаРасширеннаяПодсказка" id="109"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="НагрузкаГруппыСостояниеПросмотра" id="110">
+												<AdditionSource>
+													<Item>НагрузкаГруппы</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаГруппыСостояниеПросмотраКонтекстноеМеню" id="111"/>
+												<ExtendedTooltip name="НагрузкаГруппыСостояниеПросмотраРасширеннаяПодсказка" id="112"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="НагрузкаГруппыУправлениеПоиском" id="113">
+												<AdditionSource>
+													<Item>НагрузкаГруппы</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаГруппыУправлениеПоискомКонтекстноеМеню" id="114"/>
+												<ExtendedTooltip name="НагрузкаГруппыУправлениеПоискомРасширеннаяПодсказка" id="115"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnActivateRow">НагрузкаГруппыПриАктивизацииСтроки</Event>
+											</Events>
+											<ChildItems>
+												<LabelField name="НагрузкаГруппыГруппа" id="15">
+													<DataPath>НагрузкаГруппы.Группа</DataPath>
+													<ContextMenu name="НагрузкаГруппыГруппаКонтекстноеМеню" id="16"/>
+													<ExtendedTooltip name="НагрузкаГруппыГруппаРасширеннаяПодсказка" id="116"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыМестоОбучения" id="19">
+													<DataPath>НагрузкаГруппы.МестоОбучения</DataPath>
+													<ContextMenu name="НагрузкаГруппыМестоОбученияКонтекстноеМеню" id="20"/>
+													<ExtendedTooltip name="НагрузкаГруппыМестоОбученияРасширеннаяПодсказка" id="117"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыФормаОбучения" id="21">
+													<DataPath>НагрузкаГруппы.ФормаОбучения</DataPath>
+													<ContextMenu name="НагрузкаГруппыФормаОбученияКонтекстноеМеню" id="22"/>
+													<ExtendedTooltip name="НагрузкаГруппыФормаОбученияРасширеннаяПодсказка" id="118"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыНаправление" id="23">
+													<DataPath>НагрузкаГруппы.Направление</DataPath>
+													<ContextMenu name="НагрузкаГруппыНаправлениеКонтекстноеМеню" id="24"/>
+													<ExtendedTooltip name="НагрузкаГруппыНаправлениеРасширеннаяПодсказка" id="119"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыПрофиль" id="25">
+													<DataPath>НагрузкаГруппы.Профиль</DataPath>
+													<ContextMenu name="НагрузкаГруппыПрофильКонтекстноеМеню" id="26"/>
+													<ExtendedTooltip name="НагрузкаГруппыПрофильРасширеннаяПодсказка" id="120"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыУровеньПодготовки" id="27">
+													<DataPath>НагрузкаГруппы.УровеньПодготовки</DataPath>
+													<ContextMenu name="НагрузкаГруппыУровеньПодготовкиКонтекстноеМеню" id="28"/>
+													<ExtendedTooltip name="НагрузкаГруппыУровеньПодготовкиРасширеннаяПодсказка" id="121"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыУчебныйПлан" id="29">
+													<DataPath>НагрузкаГруппы.УчебныйПлан</DataPath>
+													<ContextMenu name="НагрузкаГруппыУчебныйПланКонтекстноеМеню" id="30"/>
+													<ExtendedTooltip name="НагрузкаГруппыУчебныйПланРасширеннаяПодсказка" id="122"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыСеместр" id="31">
+													<DataPath>НагрузкаГруппы.Семестр</DataPath>
+													<ContextMenu name="НагрузкаГруппыСеместрКонтекстноеМеню" id="32"/>
+													<ExtendedTooltip name="НагрузкаГруппыСеместрРасширеннаяПодсказка" id="123"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыДисциплинаИнЯз" id="35">
+													<DataPath>~НагрузкаГруппы.ДисциплинаИнЯз</DataPath>
+													<ContextMenu name="НагрузкаГруппыДисциплинаИнЯзКонтекстноеМеню" id="36"/>
+													<ExtendedTooltip name="НагрузкаГруппыДисциплинаИнЯзРасширеннаяПодсказка" id="124"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыКоличествоБюджет" id="37">
+													<DataPath>НагрузкаГруппы.КоличествоБюджет</DataPath>
+													<ContextMenu name="НагрузкаГруппыКоличествоБюджетКонтекстноеМеню" id="38"/>
+													<ExtendedTooltip name="НагрузкаГруппыКоличествоБюджетРасширеннаяПодсказка" id="125"/>
+												</LabelField>
+												<LabelField name="НагрузкаГруппыКоличествоВнебюджет" id="39">
+													<DataPath>НагрузкаГруппы.КоличествоВнебюджет</DataPath>
+													<ContextMenu name="НагрузкаГруппыКоличествоВнебюджетКонтекстноеМеню" id="40"/>
+													<ExtendedTooltip name="НагрузкаГруппыКоличествоВнебюджетРасширеннаяПодсказка" id="126"/>
+												</LabelField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаНагрузкаЗависимостиГрупп" id="51">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Зависимости</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа нагрузка зависимости групп</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ExtendedTooltip name="ГруппаНагрузкаЗависимостиГруппРасширеннаяПодсказка" id="127"/>
+									<ChildItems>
+										<Table name="НагрузкаЗависимостиГрупп" id="41">
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<EnableStartDrag>true</EnableStartDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>НагрузкаЗависимостиГрупп</DataPath>
+											<RowPictureDataPath>НагрузкаЗависимостиГрупп.DefaultPicture</RowPictureDataPath>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<AutoRefresh>false</AutoRefresh>
+											<AutoRefreshPeriod>60</AutoRefreshPeriod>
+											<Period>
+												<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+												<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+												<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+											</Period>
+											<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+											<RestoreCurrentRow>false</RestoreCurrentRow>
+											<TopLevelParent xsi:nil="true"/>
+											<ShowRoot>true</ShowRoot>
+											<AllowRootChoice>false</AllowRootChoice>
+											<UpdateOnDataChange>Auto</UpdateOnDataChange>
+											<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+											<ContextMenu name="НагрузкаЗависимостиГруппКонтекстноеМеню" id="42"/>
+											<AutoCommandBar name="НагрузкаЗависимостиГруппКоманднаяПанель" id="43"/>
+											<ExtendedTooltip name="НагрузкаЗависимостиГруппРасширеннаяПодсказка" id="128"/>
+											<SearchStringAddition name="НагрузкаЗависимостиГруппСтрокаПоиска" id="129">
+												<AdditionSource>
+													<Item>НагрузкаЗависимостиГрупп</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаЗависимостиГруппСтрокаПоискаКонтекстноеМеню" id="130"/>
+												<ExtendedTooltip name="НагрузкаЗависимостиГруппСтрокаПоискаРасширеннаяПодсказка" id="131"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="НагрузкаЗависимостиГруппСостояниеПросмотра" id="132">
+												<AdditionSource>
+													<Item>НагрузкаЗависимостиГрупп</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаЗависимостиГруппСостояниеПросмотраКонтекстноеМеню" id="133"/>
+												<ExtendedTooltip name="НагрузкаЗависимостиГруппСостояниеПросмотраРасширеннаяПодсказка" id="134"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="НагрузкаЗависимостиГруппУправлениеПоиском" id="135">
+												<AdditionSource>
+													<Item>НагрузкаЗависимостиГрупп</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаЗависимостиГруппУправлениеПоискомКонтекстноеМеню" id="136"/>
+												<ExtendedTooltip name="НагрузкаЗависимостиГруппУправлениеПоискомРасширеннаяПодсказка" id="137"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="НагрузкаЗависимостиГруппЗависимаяГруппа" id="48">
+													<DataPath>НагрузкаЗависимостиГрупп.ЗависимаяГруппа</DataPath>
+													<ContextMenu name="НагрузкаЗависимостиГруппЗависимаяГруппаКонтекстноеМеню" id="49"/>
+													<ExtendedTooltip name="НагрузкаЗависимостиГруппЗависимаяГруппаРасширеннаяПодсказка" id="138"/>
+												</LabelField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаАкадемическиеГруппы" id="62">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Академические группы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница академические группы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаАкадемическиеГруппыРасширеннаяПодсказка" id="139"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаАкадемическиеГруппы" id="63">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Академические группы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа академические группы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаАкадемическиеГруппыРасширеннаяПодсказка" id="140"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаАкадемическиеГруппыАкадемическиеГруппы" id="64">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Академические группы</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа академические группы академические группы</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ExtendedTooltip name="ГруппаАкадемическиеГруппыАкадемическиеГруппыРасширеннаяПодсказка" id="141"/>
+									<ChildItems>
+										<Table name="АкадемическиеГруппы" id="66">
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>АкадемическиеГруппы</DataPath>
+											<RowPictureDataPath>АкадемическиеГруппы.DefaultPicture</RowPictureDataPath>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<AutoRefresh>false</AutoRefresh>
+											<AutoRefreshPeriod>60</AutoRefreshPeriod>
+											<Period>
+												<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+												<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+												<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+											</Period>
+											<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+											<RestoreCurrentRow>false</RestoreCurrentRow>
+											<TopLevelParent xsi:nil="true"/>
+											<ShowRoot>true</ShowRoot>
+											<AllowRootChoice>false</AllowRootChoice>
+											<UpdateOnDataChange>Auto</UpdateOnDataChange>
+											<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+											<ContextMenu name="АкадемическиеГруппыКонтекстноеМеню" id="67"/>
+											<AutoCommandBar name="АкадемическиеГруппыКоманднаяПанель" id="68"/>
+											<ExtendedTooltip name="АкадемическиеГруппыРасширеннаяПодсказка" id="142"/>
+											<SearchStringAddition name="АкадемическиеГруппыСтрокаПоиска" id="143">
+												<AdditionSource>
+													<Item>АкадемическиеГруппы</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="АкадемическиеГруппыСтрокаПоискаКонтекстноеМеню" id="144"/>
+												<ExtendedTooltip name="АкадемическиеГруппыСтрокаПоискаРасширеннаяПодсказка" id="145"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="АкадемическиеГруппыСостояниеПросмотра" id="146">
+												<AdditionSource>
+													<Item>АкадемическиеГруппы</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="АкадемическиеГруппыСостояниеПросмотраКонтекстноеМеню" id="147"/>
+												<ExtendedTooltip name="АкадемическиеГруппыСостояниеПросмотраРасширеннаяПодсказка" id="148"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="АкадемическиеГруппыУправлениеПоиском" id="149">
+												<AdditionSource>
+													<Item>АкадемическиеГруппы</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="АкадемическиеГруппыУправлениеПоискомКонтекстноеМеню" id="150"/>
+												<ExtendedTooltip name="АкадемическиеГруппыУправлениеПоискомРасширеннаяПодсказка" id="151"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnActivateRow">АкадемическиеГруппыПриАктивизацииСтроки</Event>
+											</Events>
+											<ChildItems>
+												<LabelField name="АкадемическиеГруппыНаименование" id="69">
+													<DataPath>АкадемическиеГруппы.Description</DataPath>
+													<ContextMenu name="АкадемическиеГруппыНаименованиеКонтекстноеМеню" id="70"/>
+													<ExtendedTooltip name="АкадемическиеГруппыНаименованиеРасширеннаяПодсказка" id="152"/>
+												</LabelField>
+												<LabelField name="АкадемическиеГруппыКод" id="71">
+													<DataPath>АкадемическиеГруппы.Code</DataPath>
+													<ContextMenu name="АкадемическиеГруппыКодКонтекстноеМеню" id="72"/>
+													<ExtendedTooltip name="АкадемическиеГруппыКодРасширеннаяПодсказка" id="153"/>
+												</LabelField>
+												<LabelField name="АкадемическиеГруппыМестоОбучения" id="79">
+													<DataPath>АкадемическиеГруппы.МестоОбучения</DataPath>
+													<ContextMenu name="АкадемическиеГруппыМестоОбученияКонтекстноеМеню" id="80"/>
+													<ExtendedTooltip name="АкадемическиеГруппыМестоОбученияРасширеннаяПодсказка" id="154"/>
+												</LabelField>
+												<CheckBoxField name="АкадемическиеГруппыНеИспользуется" id="77">
+													<DataPath>АкадемическиеГруппы.НеИспользуется</DataPath>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="АкадемическиеГруппыНеИспользуетсяКонтекстноеМеню" id="78"/>
+													<ExtendedTooltip name="АкадемическиеГруппыНеИспользуетсяРасширеннаяПодсказка" id="155"/>
+												</CheckBoxField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаАкадемическиеГруппыОтношенияГрупп" id="65">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Отношения групп</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа академические группы отношения групп</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ExtendedTooltip name="ГруппаАкадемическиеГруппыОтношенияГруппРасширеннаяПодсказка" id="156"/>
+									<ChildItems>
+										<Table name="НагрузкаОтношенияГрупп" id="81">
+											<UseAlternationRowColor>true</UseAlternationRowColor>
+											<EnableStartDrag>true</EnableStartDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>НагрузкаОтношенияГрупп</DataPath>
+											<RowPictureDataPath>НагрузкаОтношенияГрупп.DefaultPicture</RowPictureDataPath>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<AutoRefresh>false</AutoRefresh>
+											<AutoRefreshPeriod>60</AutoRefreshPeriod>
+											<Period>
+												<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+												<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+												<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+											</Period>
+											<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+											<RestoreCurrentRow>false</RestoreCurrentRow>
+											<TopLevelParent xsi:nil="true"/>
+											<ShowRoot>true</ShowRoot>
+											<AllowRootChoice>false</AllowRootChoice>
+											<UpdateOnDataChange>Auto</UpdateOnDataChange>
+											<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+											<ContextMenu name="НагрузкаОтношенияГруппКонтекстноеМеню" id="82"/>
+											<AutoCommandBar name="НагрузкаОтношенияГруппКоманднаяПанель" id="83"/>
+											<ExtendedTooltip name="НагрузкаОтношенияГруппРасширеннаяПодсказка" id="157"/>
+											<SearchStringAddition name="НагрузкаОтношенияГруппСтрокаПоиска" id="158">
+												<AdditionSource>
+													<Item>НагрузкаОтношенияГрупп</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаОтношенияГруппСтрокаПоискаКонтекстноеМеню" id="159"/>
+												<ExtendedTooltip name="НагрузкаОтношенияГруппСтрокаПоискаРасширеннаяПодсказка" id="160"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="НагрузкаОтношенияГруппСостояниеПросмотра" id="161">
+												<AdditionSource>
+													<Item>НагрузкаОтношенияГрупп</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаОтношенияГруппСостояниеПросмотраКонтекстноеМеню" id="162"/>
+												<ExtendedTooltip name="НагрузкаОтношенияГруппСостояниеПросмотраРасширеннаяПодсказка" id="163"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="НагрузкаОтношенияГруппУправлениеПоиском" id="164">
+												<AdditionSource>
+													<Item>НагрузкаОтношенияГрупп</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="НагрузкаОтношенияГруппУправлениеПоискомКонтекстноеМеню" id="165"/>
+												<ExtendedTooltip name="НагрузкаОтношенияГруппУправлениеПоискомРасширеннаяПодсказка" id="166"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="НагрузкаОтношенияГруппГруппа" id="88">
+													<DataPath>НагрузкаОтношенияГрупп.Группа</DataPath>
+													<ContextMenu name="НагрузкаОтношенияГруппГруппаКонтекстноеМеню" id="89"/>
+													<ExtendedTooltip name="НагрузкаОтношенияГруппГруппаРасширеннаяПодсказка" id="167"/>
+												</LabelField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ФормированиеГрупп</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>1/0:8548a5cf-2f65-4dc7-a00e-ccb9a8ee9092</Field>
+				<Field>Объект.ДатаСреза</Field>
+				<Field>Объект.Организация</Field>
+				<Field>Объект.Погрешность</Field>
+				<Field>Объект.УчебныйГод</Field>
+				<Field>Объект.ЧетныйСеместр</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="НагрузкаГруппы" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нагрузка группы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>InformationRegister.НагрузкаГруппы</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">УчебныйГод</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.is_ГодОбучения.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ЧетныйСеместр</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Группа.Наименование</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="НагрузкаЗависимостиГрупп" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нагрузка зависимости групп</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>InformationRegister.НагрузкаЗависимостиГрупп</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">УчебныйГод</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.is_ГодОбучения.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ЧетныйСеместр</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Группа</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field"/>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:field>АкадемическаяГруппа.Наименование</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="АкадемическиеГруппы" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Академические группы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>АкадемическиеГруппы.Ref</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>Catalog.АкадемическаяГруппа</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">МестоОбучения.Подразделение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="НагрузкаОтношенияГрупп" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нагрузка отношения групп</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>InformationRegister.НагрузкаОтношенияГрупп</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">УчебныйГод</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.is_ГодОбучения.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ЧетныйСеместр</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">АкадемическаяГруппа</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.АкадемическаяГруппа.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Группа.Наименование</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьДанные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьДанные</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

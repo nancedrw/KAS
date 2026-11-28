@@ -1,0 +1,515 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаФормаСпециальнойКвоты" id="94">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ФормаСпециальнойКвоты</CommandName>
+				<TextColor>#FFFFFF</TextColor>
+				<BackColor>#921A1D</BackColor>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Со специальной квотой</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаФормаСпециальнойКвотыРасширеннаяПодсказка" id="95"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="74">
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<Button name="ФормаОбновить" id="72">
+					<Type>UsualButton</Type>
+					<CommandName>Form.StandardCommand.Refresh</CommandName>
+					<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="73"/>
+				</Button>
+				<Button name="НастройкаСписка" id="70">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Item.Список.StandardCommand.ListSettings</CommandName>
+					<ExtendedTooltip name="НастройкаСпискаРасширеннаяПодсказка" id="71"/>
+				</Button>
+				<InputField name="УсловноеОформление" id="76">
+					<DataPath>Список.ConditionalAppearance</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Условное оформление</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="УсловноеОформлениеКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="УсловноеОформлениеРасширеннаяПодсказка" id="78"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<Table name="Список" id="3">
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7" DisplayImportance="VeryLow">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
+			</Events>
+			<ChildItems>
+				<PictureField name="ТипПодачи" id="43">
+					<DataPath>Список.ТипПодачи</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ValuesPicture>
+						<xr:Ref>CommonPicture.КоллекцияПиктограммФайлов</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</ValuesPicture>
+					<ContextMenu name="ТипПодачиКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ТипПодачиРасширеннаяПодсказка" id="45"/>
+				</PictureField>
+				<CheckBoxField name="ПришлоСПортала" id="31">
+					<DataPath>Список.ПришлоСПортала</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПришлоСПорталаКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ПришлоСПорталаРасширеннаяПодсказка" id="33"/>
+				</CheckBoxField>
+				<LabelField name="ДатаПоследнейЗаписи" id="61">
+					<DataPath>Список.ДатаПоследнейЗаписи</DataPath>
+					<ContextMenu name="ДатаПоследнейЗаписиКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ДатаПоследнейЗаписиРасширеннаяПодсказка" id="63"/>
+				</LabelField>
+				<LabelField name="Номер" id="85">
+					<DataPath>Список.Номер</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID заявления</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НомерКонтекстноеМеню" id="86"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="87"/>
+				</LabelField>
+				<LabelField name="Код" id="22">
+					<DataPath>Список.Код</DataPath>
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID поступающего</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="КодКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="ФизЛицо" id="55">
+					<DataPath>Список.ФизЛицо</DataPath>
+					<ContextMenu name="ФизЛицоКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ФизЛицоРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<LabelField name="УчебныйГод" id="52">
+					<DataPath>Список.УчебныйГод</DataPath>
+					<ContextMenu name="УчебныйГодКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="54"/>
+				</LabelField>
+				<LabelField name="ВидПриемнойКампании" id="16">
+					<DataPath>Список.ВидПриемнойКампании</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Филиал</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВидПриемнойКампанииКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ВидПриемнойКампанииРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="ТипПрограммы" id="49">
+					<DataPath>Список.ТипПрограммы</DataPath>
+					<ContextMenu name="ТипПрограммыКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ТипПрограммыРасширеннаяПодсказка" id="51"/>
+				</LabelField>
+				<CheckBoxField name="ЕстьБюджет" id="79">
+					<DataPath>Список.ЕстьБюджет</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЕстьБюджетКонтекстноеМеню" id="80"/>
+					<ExtendedTooltip name="ЕстьБюджетРасширеннаяПодсказка" id="81"/>
+				</CheckBoxField>
+				<LabelField name="ТипПодачиЗаявления" id="46">
+					<DataPath>Список.ТипПодачиЗаявления</DataPath>
+					<ContextMenu name="ТипПодачиЗаявленияКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ТипПодачиЗаявленияРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<LabelField name="СтатусЗаявления" id="37">
+					<DataPath>Список.СтатусЗаявленияАбитуриента</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус заявления</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СтатусЗаявленияКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="СтатусЗаявленияРасширеннаяПодсказка" id="39"/>
+				</LabelField>
+				<LabelField name="СтатусПроверкиДокументов" id="40">
+					<DataPath>Список.СтатусПроверкиДокументов</DataPath>
+					<ContextMenu name="СтатусПроверкиДокументовКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="СтатусПроверкиДокументовРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<CheckBoxField name="НовыеСогласия" id="28">
+					<DataPath>Список.НовыеСогласия</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НовыеСогласияКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="НовыеСогласияРасширеннаяПодсказка" id="30"/>
+				</CheckBoxField>
+				<LabelField name="ОснованиеПриема" id="91">
+					<DataPath>Список.ОснованиеПриема</DataPath>
+					<ContextMenu name="ОснованиеПриемаКонтекстноеМеню" id="92"/>
+					<ExtendedTooltip name="ОснованиеПриемаРасширеннаяПодсказка" id="93"/>
+				</LabelField>
+				<CheckBoxField name="ЗаявкаНаДоговор" id="82">
+					<DataPath>Список.ЗаявкаНаДоговор</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаявкаНаДоговорКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="ЗаявкаНаДоговорРасширеннаяПодсказка" id="84"/>
+				</CheckBoxField>
+				<LabelField name="Дата" id="19">
+					<DataPath>Список.Дата</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="21"/>
+				</LabelField>
+				<LabelField name="Наименование" id="25">
+					<DataPath>Список.Наименование</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<CheckBoxField name="Проведен" id="34">
+					<DataPath>Список.Проведен</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроведенКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ПроведенРасширеннаяПодсказка" id="36"/>
+				</CheckBoxField>
+				<LabelField name="СтандартнаяКартинка" id="58">
+					<DataPath>Список.DefaultPicture</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="СтандартнаяКартинкаКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="СтандартнаяКартинкаРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<CheckBoxField name="НовоеОбращение" id="64">
+					<DataPath>Список.НовоеОбращение</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новое/незакрытое обращение</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НовоеОбращениеКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="НовоеОбращениеРасширеннаяПодсказка" id="66"/>
+				</CheckBoxField>
+				<LabelField name="РегистрационныйНомер" id="67">
+					<DataPath>Список.РегистрационныйНомер</DataPath>
+					<ContextMenu name="РегистрационныйНомерКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="РегистрационныйНомерРасширеннаяПодсказка" id="69"/>
+				</LabelField>
+				<PictureField name="ЕстьЗаявка" id="88">
+					<DataPath>Список.ЕстьЗаявка</DataPath>
+					<Visible>false</Visible>
+					<ValuesPicture>
+						<xr:Ref>CommonPicture.Важно</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</ValuesPicture>
+					<ContextMenu name="ЕстьЗаявкаКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="ЕстьЗаявкаРасширеннаяПодсказка" id="90"/>
+				</PictureField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(ФайлыРепозиторий.ФизЛицо) КАК Количество,
+	ФайлыРепозиторий.ДокументСсылка КАК ДокументСсылка
+ПОМЕСТИТЬ ВТ_Документы
+ИЗ
+	Справочник.ФайлыРепозиторий КАК ФайлыРепозиторий
+ГДЕ
+	ФайлыРепозиторий.ВидДокумента = ЗНАЧЕНИЕ(Перечисление.ВидДокументаРепозиторий.СканКопияЗаявления)
+	И НЕ ФайлыРепозиторий.ПометкаУдаления
+
+СГРУППИРОВАТЬ ПО
+	ФайлыРепозиторий.ДокументСсылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявкаНаПодписьСогласия.Заявление КАК Заявление
+ПОМЕСТИТЬ ВТ_Согласия
+ИЗ
+	Документ.ЗаявкаНаПодписьСогласия КАК ЗаявкаНаПодписьСогласия
+ГДЕ
+	НЕ ЗаявкаНаПодписьСогласия.ПометкаУдаления
+	И ЗаявкаНаПодписьСогласия.Статус В (ЗНАЧЕНИЕ(Перечисление.СтатусыСогласийНаЗачисление.ПоданоЭлектронно), ЗНАЧЕНИЕ(Перечисление.СтатусыСогласийНаЗачисление.ОтзываетсяЭлектронно))
+	И ЗаявкаНаПодписьСогласия.УчебныйГод = &amp;УчебныйГод
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ВЫБОР
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ПришлоСПортала
+			ТОГДА 16
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.rh_ИзСуперсервиса
+			ТОГДА 78
+		ИНАЧЕ 6
+	КОНЕЦ КАК ТипПодачи,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо КАК ФизЛицо,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ТипПрограммы КАК ТипПрограммы,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Дата КАК Дата,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ВидПриемнойКампании КАК ВидПриемнойКампании,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен КАК Проведен,
+	ВЫБОР
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ИностраннаяКвота
+			ТОГДА ВЫБОР
+					КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+						ТОГДА "Принято"
+					ИНАЧЕ ВЫБОР
+							КОГДА ЕСТЬNULL(Файлы.Количество, 0) &gt; 0
+									И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусЗаявления = ЗНАЧЕНИЕ(Справочник.СтатусыЗаявления.Принято)
+								ТОГДА "Подано"
+							ИНАЧЕ ВЫБОР
+									КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусЗаявления = ЗНАЧЕНИЕ(Справочник.СтатусыЗаявления.Принято)
+										ТОГДА "Сформировано"
+									ИНАЧЕ "Редактируется"
+								КОНЕЦ
+						КОНЕЦ
+				КОНЕЦ
+		ИНАЧЕ ВЫБОР
+				КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+					ТОГДА "Принято"
+				ИНАЧЕ ВЫБОР
+						КОГДА НЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+								И НЕ ПОДСТРОКА(ДокументЗаявлениеНаПоступлениеНаПервыйКурс.РегистрационныйНомер, 1, 1) = ""
+							ТОГДА "Исключено"
+						КОГДА НЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+								И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.Возврат)
+							ТОГДА "Возвращено"
+						ИНАЧЕ ВЫБОР
+								КОГДА НЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+										И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.Отклонены)
+									ТОГДА "Отклонено"
+								ИНАЧЕ ВЫБОР
+										КОГДА НЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+												И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.ПустаяСсылка)
+											ТОГДА "Редактируется"
+										ИНАЧЕ "Подано"
+									КОНЕЦ
+							КОНЕЦ
+					КОНЕЦ
+			КОНЕЦ
+	КОНЕЦ КАК СтатусЗаявления,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.УчебныйГод КАК УчебныйГод,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ПришлоСПортала КАК ПришлоСПортала,
+	ВЫБОР
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо ЕСТЬ NULL
+			ТОГДА ""
+		ИНАЧЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо.Код
+	КОНЕЦ КАК Код,
+	ВЫБОР
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФИОПриПоступлении &lt;&gt; ""
+			ТОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФИОПриПоступлении
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо ЕСТЬ NULL
+			ТОГДА ""
+		ИНАЧЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо.Наименование
+	КОНЕЦ КАК Наименование,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусПроверкиДокументов КАК СтатусПроверкиДокументов,
+	НЕ ВТ_Согласия.Заявление ЕСТЬ NULL КАК НовыеСогласия,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ОснованиеПриема КАК ОснованиеПриема,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ТипПодачиЗаявления КАК ТипПодачиЗаявления,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ДатаПоследнейЗаписи КАК ДатаПоследнейЗаписи,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.РегистрационныйНомер КАК РегистрационныйНомер,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ЕстьБюджет КАК ЕстьБюджет,
+	НовыеОбращения.НовОбр КАК НовоеОбращение,
+	НоваяЗаявкаНаДоговор.Ссылка КАК ЗаявкаНаДоговор,
+	ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Номер КАК Номер,
+	ЕстьЗаявки.ЕстьЗаявка КАК ЕстьЗаявка,
+	ВЫБОР
+		КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ИностраннаяКвота
+			ТОГДА ВЫБОР
+					КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Проведен
+						ТОГДА ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Принято)
+					КОГДА ЕСТЬNULL(Файлы.Количество, 0) &gt; 0
+							И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусЗаявления = ЗНАЧЕНИЕ(Справочник.СтатусыЗаявления.Принято)
+						ТОГДА ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Подано)
+					КОГДА ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусЗаявления = ЗНАЧЕНИЕ(Справочник.СтатусыЗаявления.Принято)
+						ТОГДА ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Сформировано)
+					ИНАЧЕ ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Редактируется)
+				КОНЕЦ
+		ИНАЧЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.СтатусЗаявленияАбитуриента
+	КОНЕЦ КАК СтатусЗаявленияАбитуриента
+ИЗ
+	Документ.ЗаявлениеНаПоступлениеНаПервыйКурс КАК ДокументЗаявлениеНаПоступлениеНаПервыйКурс
+		ЛЕВОЕ СОЕДИНЕНИЕ ВТ_Документы КАК Файлы
+		ПО ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка = Файлы.ДокументСсылка
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ РАЗЛИЧНЫЕ
+			ВЫБОР
+				КОГДА НЕ ОбращениеСПортала.Ссылка ЕСТЬ NULL
+						ИЛИ ОбращениеСПортала.Ссылка &lt;&gt; НЕОПРЕДЕЛЕНО
+					ТОГДА ИСТИНА
+				ИНАЧЕ ЛОЖЬ
+			КОНЕЦ КАК НовОбр,
+			ОбращениеСПортала.ФизЛицо КАК ФизЛицо
+		ИЗ
+			Документ.ОбращениеСПортала КАК ОбращениеСПортала
+		ГДЕ
+			НЕ ОбращениеСПортала.Обработано
+			И НЕ ОбращениеСПортала.ПометкаУдаления) КАК НовыеОбращения
+		ПО ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо = НовыеОбращения.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ВЫБОР
+				КОГДА НЕ ЗаявкаНаДоговор.Ссылка ЕСТЬ NULL
+						ИЛИ ЗаявкаНаДоговор.Ссылка &lt;&gt; НЕОПРЕДЕЛЕНО
+					ТОГДА ИСТИНА
+				ИНАЧЕ ЛОЖЬ
+			КОНЕЦ КАК Ссылка,
+			ЗаявкаНаДоговор.ЗаявлениеНаУчастиеВКонкурсе КАК ЗаявлениеНаУчастиеВКонкурсе
+		ИЗ
+			Документ.ЗаявкаНаДоговор КАК ЗаявкаНаДоговор
+		ГДЕ
+			ЗаявкаНаДоговор.СтатусДоговора = ЗНАЧЕНИЕ(Перечисление.СтатусыДоговоров.Заявка)
+			И НЕ ЗаявкаНаДоговор.ПометкаУдаления) КАК НоваяЗаявкаНаДоговор
+		ПО ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка = НоваяЗаявкаНаДоговор.ЗаявлениеНаУчастиеВКонкурсе
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ЗаявкаНаИзменениеДанныхФизЛица.ФизЛицо КАК ФизЛицо,
+			ВЫБОР
+				КОГДА ЗаявкаНаИзменениеДанныхФизЛица.Ссылка &lt;&gt; ЗНАЧЕНИЕ(Документ.ЗаявкаНаИзменениеДанныхФизЛица.ПустаяСсылка)
+					ТОГДА ИСТИНА
+				ИНАЧЕ ЛОЖЬ
+			КОНЕЦ КАК ЕстьЗаявка
+		ИЗ
+			Документ.ЗаявкаНаИзменениеДанныхФизЛица КАК ЗаявкаНаИзменениеДанныхФизЛица
+		ГДЕ
+			ЗаявкаНаИзменениеДанныхФизЛица.СтатусЗаявки = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДанных.НаПроверке)
+			И НЕ ЗаявкаНаИзменениеДанныхФизЛица.ПерваяПодача
+			И НЕ ЗаявкаНаИзменениеДанныхФизЛица.ПометкаУдаления) КАК ЕстьЗаявки
+		ПО ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо = ЕстьЗаявки.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ ВТ_Согласия КАК ВТ_Согласия
+		ПО (ВТ_Согласия.Заявление = ДокументЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка)
+ГДЕ
+	НЕ ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ПометкаУдаления
+	И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.УчебныйГод = &amp;УчебныйГод
+	И ДокументЗаявлениеНаПоступлениеНаПервыйКурс.ОснованиеПриема &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ОснованияПриема.СпециальнаяКвота)</QueryText>
+				<MainTable>Document.ЗаявлениеНаПоступлениеНаПервыйКурс</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ДатаПоследнейЗаписи</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ФормаСпециальнойКвоты" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма специальной квоты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма специальной квоты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ФормаСпециальнойКвоты</Action>
+		</Command>
+	</Commands>
+</Form>

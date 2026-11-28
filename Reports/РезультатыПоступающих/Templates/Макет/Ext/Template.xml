@@ -1,0 +1,659 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ФИО</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заявление</dataPath>
+			<field>Заявление</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявление</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УчебныйГод</dataPath>
+			<field>УчебныйГод</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПриемнойКампании</dataPath>
+			<field>ВидПриемнойКампании</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина</dataPath>
+			<field>Дисциплина</field>
+			<role>
+				<dcscom:required>true</dcscom:required>
+			</role>
+			<orderExpression>
+				<dcscom:expression>СортировкаДисциплины</dcscom:expression>
+				<dcscom:orderType>Asc</dcscom:orderType>
+				<dcscom:autoOrder>false</dcscom:autoOrder>
+			</orderExpression>
+			<orderExpression>
+				<dcscom:expression>ДисциплинаНаименование</dcscom:expression>
+				<dcscom:orderType>Asc</dcscom:orderType>
+				<dcscom:autoOrder>false</dcscom:autoOrder>
+			</orderExpression>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипПрограммы</dataPath>
+			<field>ТипПрограммы</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип программы</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>БаллыВИ</dataPath>
+			<field>БаллыВИ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Баллы ВИ</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:ignoreNullValues>true</dcscom:ignoreNullValues>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=; ЧН=</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Направление подготовки/Специальность</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>БаллыЕГЭ</dataPath>
+			<field>БаллыЕГЭ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Баллы ЕГЭ</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:ignoreNullValues>true</dcscom:ignoreNullValues>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=; ЧН=</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДела</dataPath>
+			<field>НомерДела</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер дела</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:required>true</dcscom:required>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДисциплинаНаименование</dataPath>
+			<field>ДисциплинаНаименование</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дисциплина наименование</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СортировкаДисциплины</dataPath>
+			<field>СортировкаДисциплины</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировка дисциплины</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо,
+	ДисциплиныТестирования.Ссылка КАК Дисциплина,
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Организация,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.ТипПрограммы КАК ТипПрограммы,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс КАК Заявление,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ВЫБОР
+		КОГДА ДисциплиныТестирования.Наименование = "русский язык"
+			ТОГДА 1
+		КОГДА ДисциплиныТестирования.Наименование = "математика"
+			ТОГДА 2
+		КОГДА ДисциплиныТестирования.Наименование = "физика"
+			ТОГДА 3
+		КОГДА ДисциплиныТестирования.Наименование = "информатика и ИКТ"
+			ТОГДА 4
+		КОГДА ДисциплиныТестирования.Наименование = "биология"
+			ТОГДА 5
+		КОГДА ДисциплиныТестирования.Наименование = "история"
+			ТОГДА 6
+		КОГДА ДисциплиныТестирования.Наименование = "обществознание"
+			ТОГДА 7
+		КОГДА ДисциплиныТестирования.Наименование = "литература"
+			ТОГДА 8
+		КОГДА ДисциплиныТестирования.Наименование = "иностранный язык"
+			ТОГДА 9
+	КОНЕЦ КАК СортировкаДисциплины,
+	ВЫБОР
+		КОГДА УсловияПриемаРезультатыЕГЭ.Дисциплина ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ КАК ЕстьВУсловииПриема
+ПОМЕСТИТЬ ВТДисциплины
+ИЗ
+	РегистрСведений.ЗаявленияНаПоступлениеНаПервыйКурс КАК ЗаявленияНаПоступлениеНаПервыйКурс
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ДисциплиныТестирования КАК ДисциплиныТестирования
+		ПО (ИСТИНА)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УсловияПриемаРезультатыЕГЭ КАК УсловияПриемаРезультатыЕГЭ
+		ПО ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = УсловияПриемаРезультатыЕГЭ.УчебныйГод
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании = УсловияПриемаРезультатыЕГЭ.ВидПриемнойКампании
+			И ЗаявленияНаПоступлениеНаПервыйКурс.МестоОбучения = УсловияПриемаРезультатыЕГЭ.МестоОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Организация = УсловияПриемаРезультатыЕГЭ.Организация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ПрограммаОбучения = УсловияПриемаРезультатыЕГЭ.ПрограммаОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения = УсловияПриемаРезультатыЕГЭ.ФормаОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Специальность = УсловияПриемаРезультатыЕГЭ.Специальность
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Профиль = УсловияПриемаРезультатыЕГЭ.Профиль
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Квалификация = УсловияПриемаРезультатыЕГЭ.Квалификация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения = УсловияПриемаРезультатыЕГЭ.ОсноваОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Крым = УсловияПриемаРезультатыЕГЭ.Крым
+			И (ДисциплиныТестирования.Ссылка = УсловияПриемаРезультатыЕГЭ.Дисциплина)
+			И (УсловияПриемаРезультатыЕГЭ.Дисциплина &lt;&gt; ЗНАЧЕНИЕ(Справочник.ДисциплиныТестирования.ИндивидуальноеДостижение))
+ГДЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.Проведен = ИСТИНА
+	И ЗаявленияНаПоступлениеНаПервыйКурс.Крым = ЛОЖЬ
+	И ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения = &amp;ОсноваОбучения
+	И ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании = &amp;ВидПриемнойКампании
+	И (ЗаявленияНаПоступлениеНаПервыйКурс.Профиль = &amp;Профиль
+			ИЛИ &amp;Профиль = ЗНАЧЕНИЕ(Справочник.СовокупностьОбразовательныхПрограмм.ПустаяСсылка))
+	И (ЗаявленияНаПоступлениеНаПервыйКурс.Специальность = &amp;Специальность
+			ИЛИ &amp;Специальность = ЗНАЧЕНИЕ(Справочник.КлассификаторСпециальностейПоОбразованию.ПустаяСсылка))
+	И (ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения = &amp;ФормаОбучения
+			ИЛИ &amp;ФормаОбучения = ЗНАЧЕНИЕ(Справочник.ФормыОбучение.ПустаяСсылка))
+	И ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = &amp;УчебныйГод
+	И ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.ТипПрограммы = &amp;ТипПрограммы
+	И ДисциплиныТестирования.Наименование В ("русский язык", "математика", "физика", "информатика и ИКТ", "биология", "история", "обществознание", "литература", "иностранный язык")
+
+СГРУППИРОВАТЬ ПО
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо,
+	ДисциплиныТестирования.Ссылка,
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Организация,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.ТипПрограммы,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ВЫБОР
+		КОГДА ДисциплиныТестирования.Наименование = "русский язык"
+			ТОГДА 1
+		КОГДА ДисциплиныТестирования.Наименование = "математика"
+			ТОГДА 2
+		КОГДА ДисциплиныТестирования.Наименование = "физика"
+			ТОГДА 3
+		КОГДА ДисциплиныТестирования.Наименование = "информатика и ИКТ"
+			ТОГДА 4
+		КОГДА ДисциплиныТестирования.Наименование = "биология"
+			ТОГДА 5
+		КОГДА ДисциплиныТестирования.Наименование = "история"
+			ТОГДА 6
+		КОГДА ДисциплиныТестирования.Наименование = "обществознание"
+			ТОГДА 7
+		КОГДА ДисциплиныТестирования.Наименование = "литература"
+			ТОГДА 8
+		КОГДА ДисциплиныТестирования.Наименование = "иностранный язык"
+			ТОГДА 9
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА УсловияПриемаРезультатыЕГЭ.Дисциплина ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	СУММА(ВЫБОР
+			КОГДА НЕ РезультатыВступительныхИспытаний.Баллы ЕСТЬ NULL
+					И ВТДисциплины.ЕстьВУсловииПриема = ИСТИНА
+				ТОГДА РезультатыВступительныхИспытаний.Баллы
+			ИНАЧЕ NULL
+		КОНЕЦ) КАК БаллыВИ,
+	ВТДисциплины.ФизЛицо,
+	ВТДисциплины.Дисциплина,
+	ВТДисциплины.УчебныйГод,
+	ВТДисциплины.Организация,
+	ВТДисциплины.ВидПриемнойКампании,
+	ВТДисциплины.ТипПрограммы,
+	ВТДисциплины.Специальность,
+	ВТДисциплины.Заявление,
+	ВЫБОР
+		КОГДА РезультатыВступительныхИспытаний.Баллы ЕСТЬ NULL
+				И ВТДисциплины.ЕстьВУсловииПриема = ИСТИНА
+			ТОГДА РезультатыЕГЭ.Баллы
+		ИНАЧЕ NULL
+	КОНЕЦ КАК БаллыЕГЭ,
+	ВТДисциплины.Заявление.РегистрационныйНомер КАК НомерДела,
+	ВТДисциплины.СортировкаДисциплины
+ПОМЕСТИТЬ ВТ1
+ИЗ
+	ВТДисциплины КАК ВТДисциплины
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.РезультатыВступительныхИспытаний КАК РезультатыВступительныхИспытаний
+		ПО ВТДисциплины.ФизЛицо = РезультатыВступительныхИспытаний.ФизЛицо
+			И ВТДисциплины.Дисциплина = РезультатыВступительныхИспытаний.Дисциплина
+			И ВТДисциплины.УчебныйГод = РезультатыВступительныхИспытаний.УчебныйГод
+			И ВТДисциплины.ТипПрограммы = РезультатыВступительныхИспытаний.ТипПрограммы
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.РезультатыЕГЭ КАК РезультатыЕГЭ
+		ПО ВТДисциплины.УчебныйГод = РезультатыЕГЭ.УчебныйГод
+			И ВТДисциплины.Дисциплина = РезультатыЕГЭ.Дисциплина
+			И ВТДисциплины.ФизЛицо = РезультатыЕГЭ.ФизЛицо
+
+СГРУППИРОВАТЬ ПО
+	ВТДисциплины.ФизЛицо,
+	ВТДисциплины.Дисциплина,
+	ВТДисциплины.УчебныйГод,
+	ВТДисциплины.Организация,
+	ВТДисциплины.ВидПриемнойКампании,
+	ВТДисциплины.ТипПрограммы,
+	ВТДисциплины.Специальность,
+	ВТДисциплины.Заявление,
+	ВТДисциплины.Заявление.РегистрационныйНомер,
+	ВТДисциплины.СортировкаДисциплины,
+	ВЫБОР
+		КОГДА РезультатыВступительныхИспытаний.Баллы ЕСТЬ NULL
+				И ВТДисциплины.ЕстьВУсловииПриема = ИСТИНА
+			ТОГДА РезультатыЕГЭ.Баллы
+		ИНАЧЕ NULL
+	КОНЕЦ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	МАКСИМУМ(ВТ1.БаллыВИ) КАК БаллыВИ,
+	ВТ1.ФизЛицо,
+	МАКСИМУМ(ВТ1.Дисциплина) КАК Дисциплина,
+	ВТ1.УчебныйГод,
+	ВТ1.Организация,
+	ВТ1.ВидПриемнойКампании,
+	ВТ1.ТипПрограммы,
+	ВТ1.Специальность,
+	ВТ1.Заявление,
+	МАКСИМУМ(ВТ1.БаллыЕГЭ) КАК БаллыЕГЭ,
+	ВТ1.НомерДела,
+	МИНИМУМ(ВТ1.СортировкаДисциплины) КАК СортировкаДисциплины,
+	ВТ1.Дисциплина.Наименование
+ИЗ
+	ВТ1 КАК ВТ1
+
+СГРУППИРОВАТЬ ПО
+	ВТ1.ФизЛицо,
+	ВТ1.ТипПрограммы,
+	ВТ1.Специальность,
+	ВТ1.Заявление,
+	ВТ1.ВидПриемнойКампании,
+	ВТ1.НомерДела,
+	ВТ1.Организация,
+	ВТ1.УчебныйГод,
+	ВТ1.Дисциплина.Наименование</query>
+	</dataSet>
+	<totalField>
+		<dataPath>БаллыВИ</dataPath>
+		<expression>Максимум(БаллыВИ)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>БаллыЕГЭ</dataPath>
+		<expression>Максимум(БаллыЕГЭ)</expression>
+	</totalField>
+	<parameter>
+		<name>ВидПриемнойКампании</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вид приемной кампании</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ВидПриемнойКампании</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ОсноваОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Основа обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.is_ОсновыОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Специальность</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Специальность</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.КлассификаторСпециальностейПоОбразованию</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ФормаОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Форма обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ФормыОбучение</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ТипПрограммы</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Тип программы</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ТипПрограммы</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ТипПрограммы.Бакалавриат_специалитет</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Профиль</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Профиль</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.СовокупностьОбразовательныхПрограмм</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.КлассификаторСпециализаций</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Бюджет</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:userFields>
+				<dcsset:item xsi:type="dcsset:UserFieldExpression">
+					<dcsset:dataPath>ПользовательскиеПоля.Поле1</dcsset:dataPath>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>      </v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:detailExpression>""</dcsset:detailExpression>
+					<dcsset:detailExpressionPresentation>""</dcsset:detailExpressionPresentation>
+					<dcsset:totalExpression/>
+					<dcsset:totalExpressionPresentation/>
+				</dcsset:item>
+			</dcsset:userFields>
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВидПриемнойКампании</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>2e4ca792-0357-49d3-8488-4aac78669436</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ОсноваОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>0e292694-cfd7-4984-becb-ea00f4709e48</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Специальность</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>d2aa5034-b094-41b8-859b-01dc54d13b8f</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ФормаОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>ff0eac65-8c59-4f82-9c78-26c00ad3a7f9</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>8e6aad03-2acd-4380-8341-d7ad6367d47d</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ТипПрограммы</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Профиль</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>43063a1f-95f7-4bb1-8998-2234cbc40f36</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФизЛицо</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>БаллыВИ</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">БаллыВИ</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">-1</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Текст</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Неявка</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результаты поступающих</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemTable">
+				<dcsset:column>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Дисциплина</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:column>
+				<dcsset:row>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ФизЛицо</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>НомерДела</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Специальность</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:row>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>БаллыЕГЭ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>БаллыВИ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

@@ -1,0 +1,16 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.cbias.ru/Direction.xsd" elementFormQualified="true" attributeFormQualified="false">
+	<objectType name="DirectionParamsValue">
+		<property name="UID" type="xs:string"/>
+	</objectType>
+	<objectType name="DirectionParamsValueList">
+		<property xmlns:d3p1="http://www.cbias.ru/Direction.xsd" name="DirectionParamsValue" type="d3p1:DirectionParamsValue"/>
+	</objectType>
+	<objectType name="OrgDirection">
+		<property name="Uid" type="xs:string"/>
+		<property name="IdDirection" type="xs:short"/>
+		<property xmlns:d3p1="http://www.cbias.ru/Direction.xsd" name="DirectionParamsValueList" type="d3p1:DirectionParamsValueList"/>
+	</objectType>
+	<objectType name="PackageData">
+		<property xmlns:d3p1="http://www.cbias.ru/Direction.xsd" name="OrgDirection" type="d3p1:OrgDirection" lowerBound="0" upperBound="-1"/>
+	</objectType>
+</package>

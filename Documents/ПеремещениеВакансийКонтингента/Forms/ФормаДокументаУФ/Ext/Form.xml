@@ -1,0 +1,579 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="60">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="69"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="70"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="71"/>
+				</InputField>
+				<InputField name="ГодПервогоКурса" id="9">
+					<DataPath>Объект.ГодПервогоКурса</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Учебный год</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ГодПервогоКурсаКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ГодПервогоКурсаРасширеннаяПодсказка" id="72"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="61">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="73"/>
+			<ChildItems>
+				<UsualGroup name="Группа5" id="154">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="155"/>
+					<ChildItems>
+						<InputField name="ВидПриемнойКампании" id="67">
+							<DataPath>Объект.ВидПриемнойКампании</DataPath>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ВидПриемнойКампанииКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ВидПриемнойКампанииРасширеннаяПодсказка" id="74"/>
+							<Events>
+								<Event name="OnChange">ВидПриемнойКампанииПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="УровеньБюджета" id="156">
+							<DataPath>Объект.УровеньБюджета</DataPath>
+							<ContextMenu name="УровеньБюджетаКонтекстноеМеню" id="157"/>
+							<ExtendedTooltip name="УровеньБюджетаРасширеннаяПодсказка" id="158"/>
+							<Events>
+								<Event name="ChoiceProcessing">УровеньБюджетаОбработкаВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="ОрганизацияИсточник" id="5">
+					<DataPath>Объект.ОрганизацияИсточник</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ОрганизацияИсточникКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="ОрганизацияИсточникРасширеннаяПодсказка" id="75"/>
+					<Events>
+						<Event name="OnChange">ОрганизацияИсточникПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ОрганизацияПриемник" id="7">
+					<DataPath>Объект.ОрганизацияПриемник</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ОрганизацияПриемникКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ОрганизацияПриемникРасширеннаяПодсказка" id="76"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Спецификация" id="13">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Спецификация</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СпецификацияКонтекстноеМеню" id="14"/>
+			<AutoCommandBar name="СпецификацияКоманднаяПанель" id="15">
+				<ChildItems>
+					<Button name="СпецификацияЗаполнитьОстаткамиВакансийЦелевогоИЛьготногоПриема" id="117">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаполнитьОстаткамиВакансийЦелевогоИЛьготногоПриема</CommandName>
+						<ExtendedTooltip name="СпецификацияЗаполнитьОстаткамиВакансийЦелевогоИЛьготногоПриемаРасширеннаяПодсказка" id="118"/>
+					</Button>
+					<ButtonGroup name="СпецификацияГруппаПоиск" id="140">
+						<ExtendedTooltip name="СпецификацияГруппаПоискРасширеннаяПодсказка" id="141"/>
+						<ChildItems>
+							<Button name="СпецификацияНайти" id="142">
+								<Type>CommandBarButton</Type>
+								<Representation>PictureAndText</Representation>
+								<CommandName>Form.Item.Спецификация.StandardCommand.Find</CommandName>
+								<ExtendedTooltip name="СпецификацияНайтиРасширеннаяПодсказка" id="143"/>
+							</Button>
+							<Button name="СпецификацияОтменитьПоиск" id="144">
+								<Type>CommandBarButton</Type>
+								<Representation>Picture</Representation>
+								<CommandName>Form.Item.Спецификация.StandardCommand.CancelSearch</CommandName>
+								<ExtendedTooltip name="СпецификацияОтменитьПоискРасширеннаяПодсказка" id="145"/>
+							</Button>
+						</ChildItems>
+					</ButtonGroup>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СпецификацияРасширеннаяПодсказка" id="77"/>
+			<SearchStringAddition name="СпецификацияСтрокаПоиска" id="78">
+				<AdditionSource>
+					<Item>Спецификация</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СпецификацияСтрокаПоискаКонтекстноеМеню" id="79"/>
+				<ExtendedTooltip name="СпецификацияСтрокаПоискаРасширеннаяПодсказка" id="80"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СпецификацияСостояниеПросмотра" id="81">
+				<AdditionSource>
+					<Item>Спецификация</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СпецификацияСостояниеПросмотраКонтекстноеМеню" id="82"/>
+				<ExtendedTooltip name="СпецификацияСостояниеПросмотраРасширеннаяПодсказка" id="83"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СпецификацияУправлениеПоиском" id="84">
+				<AdditionSource>
+					<Item>Спецификация</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СпецификацияУправлениеПоискомКонтекстноеМеню" id="85"/>
+				<ExtendedTooltip name="СпецификацияУправлениеПоискомРасширеннаяПодсказка" id="86"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СпецификацияНомерСтроки" id="16">
+					<DataPath>Объект.Спецификация.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СпецификацияНомерСтрокиКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="СпецификацияНомерСтрокиРасширеннаяПодсказка" id="87"/>
+				</LabelField>
+				<ColumnGroup name="СпецификацияГруппа1" id="52">
+					<ExtendedTooltip name="СпецификацияГруппа1РасширеннаяПодсказка" id="88"/>
+					<ChildItems>
+						<InputField name="СпецификацияМестоОбученияИсточник" id="18">
+							<DataPath>Объект.Спецификация.МестоОбученияИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияМестоОбученияИсточникКонтекстноеМеню" id="19"/>
+							<ExtendedTooltip name="СпецификацияМестоОбученияИсточникРасширеннаяПодсказка" id="89"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияМестоОбученияИсточникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СпецификацияМестоОбученияПриемник" id="20">
+							<DataPath>Объект.Спецификация.МестоОбученияПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияМестоОбученияПриемникКонтекстноеМеню" id="21"/>
+							<ExtendedTooltip name="СпецификацияМестоОбученияПриемникРасширеннаяПодсказка" id="90"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияМестоОбученияПриемникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа6" id="57">
+					<ExtendedTooltip name="СпецификацияГруппа6РасширеннаяПодсказка" id="91"/>
+					<ChildItems>
+						<InputField name="СпецификацияФормаОбученияИсточник" id="38">
+							<DataPath>Объект.Спецификация.ФормаОбученияИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияФормаОбученияИсточникКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="СпецификацияФормаОбученияИсточникРасширеннаяПодсказка" id="92"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияФормаОбученияИсточникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СпецификацияФормаОбученияПриемник" id="40">
+							<DataPath>Объект.Спецификация.ФормаОбученияПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияФормаОбученияПриемникКонтекстноеМеню" id="41"/>
+							<ExtendedTooltip name="СпецификацияФормаОбученияПриемникРасширеннаяПодсказка" id="93"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияФормаОбученияПриемникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа2" id="53">
+					<ExtendedTooltip name="СпецификацияГруппа2РасширеннаяПодсказка" id="94"/>
+					<ChildItems>
+						<InputField name="СпецификацияПрограммаОбученияИсточник" id="22">
+							<DataPath>Объект.Спецификация.ПрограммаОбученияИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияПрограммаОбученияИсточникКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="СпецификацияПрограммаОбученияИсточникРасширеннаяПодсказка" id="95"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияПрограммаОбученияИсточникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СпецификацияПрограммаОбученияПриемник" id="24">
+							<DataPath>Объект.Спецификация.ПрограммаОбученияПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияПрограммаОбученияПриемникКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="СпецификацияПрограммаОбученияПриемникРасширеннаяПодсказка" id="96"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияПрограммаОбученияПриемникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа3" id="54">
+					<ExtendedTooltip name="СпецификацияГруппа3РасширеннаяПодсказка" id="97"/>
+					<ChildItems>
+						<InputField name="СпецификацияСпециальностьИсточник" id="26">
+							<DataPath>Объект.Спецификация.СпециальностьИсточник</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Направление/специальность</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияСпециальностьИсточникКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="СпецификацияСпециальностьИсточникРасширеннаяПодсказка" id="98"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияСпециальностьИсточникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СпецификацияСпециальностьПриемник" id="28">
+							<DataPath>Объект.Спецификация.СпециальностьПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияСпециальностьПриемникКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="СпецификацияСпециальностьПриемникРасширеннаяПодсказка" id="99"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияСпециальностьПриемникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа4" id="55">
+					<ExtendedTooltip name="СпецификацияГруппа4РасширеннаяПодсказка" id="100"/>
+					<ChildItems>
+						<InputField name="СпецификацияКвалификацияИсточник" id="30">
+							<DataPath>Объект.Спецификация.КвалификацияИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияКвалификацияИсточникКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="СпецификацияКвалификацияИсточникРасширеннаяПодсказка" id="101"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияКвалификацияИсточникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СпецификацияКвалификацияПриемник" id="32">
+							<DataPath>Объект.Спецификация.КвалификацияПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СпецификацияКвалификацияПриемникКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="СпецификацияКвалификацияПриемникРасширеннаяПодсказка" id="102"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияКвалификацияПриемникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="Группа3" id="62">
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="103"/>
+					<ChildItems>
+						<InputField name="СпецификацияПрофильИсточник" id="63">
+							<DataPath>Объект.Спецификация.ПрофильИсточник</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Профиль</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ChoiceParameterLinks>
+								<xr:Link>
+									<xr:Name>Отбор.Владелец</xr:Name>
+									<xr:DataPath xsi:type="xs:string">Items.Спецификация.CurrentData.СпециальностьИсточник</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+							</ChoiceParameterLinks>
+							<ContextMenu name="СпецификацияПрофильИсточникКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="СпецификацияПрофильИсточникРасширеннаяПодсказка" id="104"/>
+						</InputField>
+						<InputField name="СпецификацияПрофильПриемник" id="65">
+							<DataPath>Объект.Спецификация.ПрофильПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ChoiceParameterLinks>
+								<xr:Link>
+									<xr:Name>Отбор.Владелец</xr:Name>
+									<xr:DataPath xsi:type="xs:string">Items.Спецификация.CurrentData.СпециальностьПриемник</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+							</ChoiceParameterLinks>
+							<ContextMenu name="СпецификацияПрофильПриемникКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="СпецификацияПрофильПриемникРасширеннаяПодсказка" id="105"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа5" id="56">
+					<ExtendedTooltip name="СпецификацияГруппа5РасширеннаяПодсказка" id="106"/>
+					<ChildItems>
+						<InputField name="СпецификацияСрокОбученияИсточник" id="34">
+							<DataPath>Объект.Спецификация.СрокОбученияИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияСрокОбученияИсточникКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="СпецификацияСрокОбученияИсточникРасширеннаяПодсказка" id="107"/>
+						</InputField>
+						<InputField name="СпецификацияСрокОбученияПриемник" id="36">
+							<DataPath>Объект.Спецификация.СрокОбученияПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияСрокОбученияПриемникКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="СпецификацияСрокОбученияПриемникРасширеннаяПодсказка" id="108"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа7" id="58">
+					<ExtendedTooltip name="СпецификацияГруппа7РасширеннаяПодсказка" id="109"/>
+					<ChildItems>
+						<InputField name="СпецификацияОсноваОбученияИсточник" id="42">
+							<DataPath>Объект.Спецификация.ОсноваОбученияИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияОсноваОбученияИсточникКонтекстноеМеню" id="43"/>
+							<ExtendedTooltip name="СпецификацияОсноваОбученияИсточникРасширеннаяПодсказка" id="110"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияОсноваОбученияИсточникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="СпецификацияОсноваОбученияПриемник" id="44">
+							<DataPath>Объект.Спецификация.ОсноваОбученияПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияОсноваОбученияПриемникКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="СпецификацияОсноваОбученияПриемникРасширеннаяПодсказка" id="111"/>
+							<Events>
+								<Event name="StartChoice">СпецификацияОсноваОбученияПриемникНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа8" id="59">
+					<ExtendedTooltip name="СпецификацияГруппа8РасширеннаяПодсказка" id="112"/>
+					<ChildItems>
+						<InputField name="СпецификацияЦелевойНаборИсточник" id="46">
+							<DataPath>Объект.Спецификация.ЦелевойНаборИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияЦелевойНаборИсточникКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="СпецификацияЦелевойНаборИсточникРасширеннаяПодсказка" id="113"/>
+						</InputField>
+						<InputField name="СпецификацияЦелевойНаборПриемник" id="48">
+							<DataPath>Объект.Спецификация.ЦелевойНаборПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияЦелевойНаборПриемникКонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="СпецификацияЦелевойНаборПриемникРасширеннаяПодсказка" id="114"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа12" id="159">
+					<ExtendedTooltip name="СпецификацияГруппа12РасширеннаяПодсказка" id="160"/>
+					<ChildItems>
+						<InputField name="СпецификацияСубъектЦелевогоНабораИсточник" id="161">
+							<DataPath>Объект.Спецификация.СубъектЦелевогоНабораИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияСубъектЦелевогоНабораИсточникКонтекстноеМеню" id="162"/>
+							<ExtendedTooltip name="СпецификацияСубъектЦелевогоНабораИсточникРасширеннаяПодсказка" id="163"/>
+						</InputField>
+						<InputField name="СпецификацияСубъектЦелевогоНабораПриемник" id="164">
+							<DataPath>Объект.Спецификация.СубъектЦелевогоНабораПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияСубъектЦелевогоНабораПриемникКонтекстноеМеню" id="165"/>
+							<ExtendedTooltip name="СпецификацияСубъектЦелевогоНабораПриемникРасширеннаяПодсказка" id="166"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа9" id="124">
+					<ExtendedTooltip name="СпецификацияГруппа9РасширеннаяПодсказка" id="125"/>
+					<ChildItems>
+						<CheckBoxField name="СпецификацияКвотаИсточник" id="126">
+							<DataPath>Объект.Спецификация.КвотаИсточник</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Квота</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СпецификацияКвотаИсточникКонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="СпецификацияКвотаИсточникРасширеннаяПодсказка" id="128"/>
+						</CheckBoxField>
+						<CheckBoxField name="СпецификацияКвотаПриемник" id="129">
+							<DataPath>Объект.Спецификация.КвотаПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СпецификацияКвотаПриемникКонтекстноеМеню" id="130"/>
+							<ExtendedTooltip name="СпецификацияКвотаПриемникРасширеннаяПодсказка" id="131"/>
+						</CheckBoxField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа13" id="167">
+					<ExtendedTooltip name="СпецификацияГруппа13РасширеннаяПодсказка" id="168"/>
+					<ChildItems>
+						<CheckBoxField name="СпецификацияСпециальнаяКвотаИсточник" id="169">
+							<DataPath>Объект.Спецификация.СпециальнаяКвотаИсточник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СпецификацияСпециальнаяКвотаИсточникКонтекстноеМеню" id="170"/>
+							<ExtendedTooltip name="СпецификацияСпециальнаяКвотаИсточникРасширеннаяПодсказка" id="171"/>
+						</CheckBoxField>
+						<CheckBoxField name="СпецификацияСпециальнаяКвотаПриемник" id="172">
+							<DataPath>Объект.Спецификация.СпециальнаяКвотаПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СпецификацияСпециальнаяКвотаПриемникКонтекстноеМеню" id="173"/>
+							<ExtendedTooltip name="СпецификацияСпециальнаяКвотаПриемникРасширеннаяПодсказка" id="174"/>
+						</CheckBoxField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа10" id="132">
+					<ExtendedTooltip name="СпецификацияГруппа10РасширеннаяПодсказка" id="133"/>
+					<ChildItems>
+						<InputField name="СпецификацияВидАбитуриентаИсточник" id="134">
+							<DataPath>Объект.Спецификация.ВидАбитуриентаИсточник</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вид абитуриента</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияВидАбитуриентаИсточникКонтекстноеМеню" id="135"/>
+							<ExtendedTooltip name="СпецификацияВидАбитуриентаИсточникРасширеннаяПодсказка" id="136"/>
+						</InputField>
+						<InputField name="СпецификацияВидАбитуриентаПриемник" id="137">
+							<DataPath>Объект.Спецификация.ВидАбитуриентаПриемник</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияВидАбитуриентаПриемникКонтекстноеМеню" id="138"/>
+							<ExtendedTooltip name="СпецификацияВидАбитуриентаПриемникРасширеннаяПодсказка" id="139"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СпецификацияГруппа11" id="146">
+					<ExtendedTooltip name="СпецификацияГруппа11РасширеннаяПодсказка" id="147"/>
+					<ChildItems>
+						<InputField name="СпецификацияУровеньБюджетаИсточник" id="148">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Уровень бюджета</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияУровеньБюджетаИсточникКонтекстноеМеню" id="149"/>
+							<ExtendedTooltip name="СпецификацияУровеньБюджетаИсточникРасширеннаяПодсказка" id="150"/>
+						</InputField>
+						<InputField name="СпецификацияУровеньБюджетаПриемник" id="151">
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СпецификацияУровеньБюджетаПриемникКонтекстноеМеню" id="152"/>
+							<ExtendedTooltip name="СпецификацияУровеньБюджетаПриемникРасширеннаяПодсказка" id="153"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="СпецификацияКоличествоМест" id="50">
+					<DataPath>Объект.Спецификация.КоличествоМест</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СпецификацияКоличествоМестКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="СпецификацияКоличествоМестРасширеннаяПодсказка" id="115"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="Группа4" id="122">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="123"/>
+			<ChildItems>
+				<InputField name="Ответственный" id="11">
+					<DataPath>Объект.Ответственный</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="116"/>
+				</InputField>
+				<InputField name="КоличествоМестИтог" id="119">
+					<DataPath>Объект.Спецификация.TotalКоличествоМест</DataPath>
+					<ContextMenu name="КоличествоМестИтогКонтекстноеМеню" id="120"/>
+					<ExtendedTooltip name="КоличествоМестИтогРасширеннаяПодсказка" id="121"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПеремещениеВакансийКонтингента</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьОстаткамиВакансийЦелевогоИЛьготногоПриема" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить остатками вакансий целевого и льготного приема</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить остатками вакансий целевого и льготного приема</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьОстаткамиВакансийЦелевогоИЛьготногоПриема</Action>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

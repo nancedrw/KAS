@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ФизЛицо" id="7">
+			<DataPath>Объект.ФизЛицо</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ФизЛицоКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ФизЛицоРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ИндивидуальноеДостижение" id="10">
+			<DataPath>Объект.ИндивидуальноеДостижение</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ИндивидуальноеДостижениеКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ИндивидуальноеДостижениеРасширеннаяПодсказка" id="12"/>
+			<Events>
+				<Event name="OnChange">ИндивидуальноеДостижениеПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ДатаВыдачи" id="13">
+			<DataPath>Объект.ДатаВыдачи</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаВыдачиКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ДатаВыдачиРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="ДокументСерия" id="16">
+			<DataPath>Объект.ДокументСерия</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДокументСерияКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ДокументСерияРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="ДокументНомер" id="19">
+			<DataPath>Объект.ДокументНомер</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДокументНомерКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ДокументНомерРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<InputField name="КемВыдан" id="22">
+			<DataPath>Объект.КемВыдан</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КемВыданКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="КемВыданРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<Table name="ПоляИД" id="25">
+			<Representation>List</Representation>
+			<Visible>false</Visible>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ПоляИД</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПоляИДКонтекстноеМеню" id="26"/>
+			<AutoCommandBar name="ПоляИДКоманднаяПанель" id="27"/>
+			<ExtendedTooltip name="ПоляИДРасширеннаяПодсказка" id="28"/>
+			<SearchStringAddition name="ПоляИДСтрокаПоиска" id="29">
+				<AdditionSource>
+					<Item>ПоляИД</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПоляИДСтрокаПоискаКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ПоляИДСтрокаПоискаРасширеннаяПодсказка" id="31"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПоляИДСостояниеПросмотра" id="32">
+				<AdditionSource>
+					<Item>ПоляИД</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПоляИДСостояниеПросмотраКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ПоляИДСостояниеПросмотраРасширеннаяПодсказка" id="34"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПоляИДУправлениеПоиском" id="35">
+				<AdditionSource>
+					<Item>ПоляИД</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПоляИДУправлениеПоискомКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="ПоляИДУправлениеПоискомРасширеннаяПодсказка" id="37"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ПоляИДНомерСтроки" id="38">
+					<DataPath>Объект.ПоляИД.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПоляИДНомерСтрокиКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПоляИДНомерСтрокиРасширеннаяПодсказка" id="40"/>
+				</LabelField>
+				<InputField name="ПоляИДНаименование" id="41">
+					<DataPath>Объект.ПоляИД.ПолеИд</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПоляИДНаименованиеКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ПоляИДНаименованиеРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="ПоляИДЗначение" id="44">
+					<DataPath>Объект.ПоляИД.Значение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПоляИДЗначениеКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ПоляИДЗначениеРасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="ПоляИДНазваниеПоляДляЛК" id="47">
+					<DataPath>Объект.ПоляИД.НазваниеПоляДляЛК</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПоляИДНазваниеПоляДляЛККонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ПоляИДНазваниеПоляДляЛКРасширеннаяПодсказка" id="49"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ДетализацияИндивидуальногоДостижения</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.ДетализацияИндивидуальныхДостижений.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

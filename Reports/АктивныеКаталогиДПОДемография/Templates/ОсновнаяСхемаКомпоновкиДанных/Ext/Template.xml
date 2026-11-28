@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Каталог</dataPath>
+			<field>Каталог</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каталог</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Филиал</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	rnhgs_КаталогДПО.Ссылка КАК Ссылка
+ПОМЕСТИТЬ ВТ_ПредДанные
+ИЗ
+	Документ.rnhgs_КаталогДПО КАК rnhgs_КаталогДПО
+ГДЕ
+	rnhgs_КаталогДПО.Проведен
+	И rnhgs_КаталогДПО.ОдобреноУМУ
+	И rnhgs_КаталогДПО.КоличествоРегионов &gt; 0
+	И rnhgs_КаталогДПО.Платформа = &amp;Демография
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	rnhgs_КаталогДПОДанныеДляСайта.Ссылка КАК Ссылка
+ПОМЕСТИТЬ ВТ_НаборНеОтменен
+ИЗ
+	Документ.rnhgs_КаталогДПО.ДанныеДляСайта КАК rnhgs_КаталогДПОДанныеДляСайта
+ГДЕ
+	rnhgs_КаталогДПОДанныеДляСайта.Ссылка В
+			(ВЫБРАТЬ РАЗЛИЧНЫЕ
+				ВТ_ПредДанные.Ссылка КАК Ссылка
+			ИЗ
+				ВТ_ПредДанные КАК ВТ_ПредДанные)
+	И НЕ rnhgs_КаталогДПОДанныеДляСайта.НаборОтменен
+	И rnhgs_КаталогДПОДанныеДляСайта.Набор.Код &lt;&gt; "000000201"
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	rnhgs_КаталогДПОМестаПроведения.Ссылка КАК Ссылка
+ПОМЕСТИТЬ ВТ_ВыгруженыНаРвР
+ИЗ
+	Документ.rnhgs_КаталогДПО.МестаПроведения КАК rnhgs_КаталогДПОМестаПроведения
+ГДЕ
+	rnhgs_КаталогДПОМестаПроведения.Ссылка В
+			(ВЫБРАТЬ
+				ВТ_НаборНеОтменен.Ссылка КАК Ссылка
+			ИЗ
+				ВТ_НаборНеОтменен КАК ВТ_НаборНеОтменен)
+	И НЕ rnhgs_КаталогДПОМестаПроведения.НаборНеВедется
+	И rnhgs_КаталогДПОМестаПроведения.ПрограммаВыгруженаВРВР
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ rnhgs_КаталогДПОДанныеДляСайта.Ссылка) КАК Каталог,
+	rnhgs_КаталогДПОДанныеДляСайта.Ссылка.ОбразовательнаяПрограмма.Организация КАК Филиал
+ИЗ
+	Документ.rnhgs_КаталогДПО.ДанныеДляСайта КАК rnhgs_КаталогДПОДанныеДляСайта
+ГДЕ
+	rnhgs_КаталогДПОДанныеДляСайта.Ссылка В
+			(ВЫБРАТЬ
+				ВТ_ВыгруженыНаРвР.Ссылка КАК Ссылка
+			ИЗ
+				ВТ_ВыгруженыНаРвР КАК ВТ_ВыгруженыНаРвР)
+	И rnhgs_КаталогДПОДанныеДляСайта.Набор.Код = "000000201"
+	И &amp;ТекДата МЕЖДУ rnhgs_КаталогДПОДанныеДляСайта.НачалоПриемаЗаявок И rnhgs_КаталогДПОДанныеДляСайта.ОкончаниеПриемаЗаявок
+
+СГРУППИРОВАТЬ ПО
+	rnhgs_КаталогДПОДанныеДляСайта.Ссылка.ОбразовательнаяПрограмма.Организация</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Каталог</dataPath>
+		<expression>Сумма(Каталог)</expression>
+	</totalField>
+	<parameter>
+		<name>Демография</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Демография</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ПлатформыДляИнтеграции</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ПлатформыДляИнтеграции.РаботаВРоссии</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ТекДата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Тек дата</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДата()</expression>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Филиал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Каталог</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество каталогов</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Демография</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Филиал.Наименование</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Античный</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>РасположениеИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">End</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">End</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

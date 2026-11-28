@@ -1,0 +1,102 @@
+﻿<xs:schema xmlns:tns="http://Kontingent/Schema/High" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://Kontingent/Schema/High" attributeFormDefault="unqualified" elementFormDefault="qualified">
+	<xs:complexType name="Data">
+		<xs:sequence>
+			<xs:element name="LastName" type="xs:string"/>
+			<xs:element name="FirstName" type="xs:string"/>
+			<xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+			<xs:element name="BirthPlace" type="xs:string"/>
+			<xs:element name="BirthDate" type="xs:date"/>
+			<xs:element name="Gender" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Docs">
+		<xs:sequence>
+			<xs:element name="Document" type="tns:Document" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Document">
+		<xs:choice>
+			<xs:element name="Series" type="xs:string"/>
+			<xs:element name="Number" type="xs:string"/>
+			<xs:element name="LastName" type="xs:string"/>
+			<xs:element name="FirstName" type="xs:string"/>
+			<xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+			<xs:element name="BirthPlace" type="xs:string"/>
+			<xs:element name="BirthDate" type="xs:date"/>
+			<xs:element name="Gender" type="xs:string"/>
+			<xs:element name="IssuedBy" type="xs:string"/>
+			<xs:element name="IssueDate" type="xs:date"/>
+			<xs:element name="UnitCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="HealthGroup" type="xs:string"/>
+			<xs:element name="PhysicalGroupCode" type="xs:string"/>
+			<xs:element name="InvalidGroup" type="xs:string"/>
+			<xs:element name="InvalidGroupDoc" type="xs:string"/>
+			<xs:element name="SpecificGroup" type="xs:string"/>
+			<xs:element name="LongTreatmentGroup" type="xs:string"/>
+			<xs:element name="DateAdmission" type="xs:date"/>
+			<xs:element name="DateOrderEnrollment" type="xs:date"/>
+			<xs:element name="DetailsAdministrativeAct" type="xs:string"/>
+			<xs:element name="Specialty" type="xs:string"/>
+			<xs:element name="FormFinancing" type="xs:string"/>
+			<xs:element name="FormStudy" type="xs:string"/>
+			<xs:element name="OrderDateDismissal" type="xs:date"/>
+			<xs:element name="NumberOrderDismissal" type="xs:string"/>
+			<xs:element name="OrderDate" type="xs:date"/>
+			<xs:element name="NumberOrder" type="xs:string"/>
+			<xs:element name="TypeOrder" type="xs:string"/>
+			<xs:element name="Phones" type="tns:Phones"/>
+			<xs:element name="AddressRegistrationPlaceOfStay" type="xs:string"/>
+			<xs:element name="AddressActualResidence" type="xs:string"/>
+			<xs:element name="InformationDifficultSituations" type="xs:string"/>
+			<xs:element name="Subjects" type="tns:Subjects"/>
+		</xs:choice>
+		<xs:attribute name="type" type="xs:int" use="required"/>
+		<xs:attribute name="ver" type="xs:int" use="required"/>
+		<xs:attribute name="vuz_id" type="tns:VuzIdAttribute"/>
+	</xs:complexType>
+	<xs:complexType name="ISVUZ">
+		<xs:sequence>
+			<xs:element name="Person" type="tns:Person" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Person">
+		<xs:sequence>
+			<xs:element name="Data" type="tns:Data"/>
+			<xs:element name="Docs" type="tns:Docs"/>
+		</xs:sequence>
+		<xs:attribute name="vuz_id" type="tns:VuzIdAttribute"/>
+	</xs:complexType>
+	<xs:complexType name="Phones">
+		<xs:sequence>
+			<xs:element name="PhonesCity" type="tns:PhonesCity"/>
+			<xs:element name="PhonesMobile" type="tns:PhonesMobile"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PhonesCity">
+		<xs:sequence>
+			<xs:element name="PhoneCity" type="xs:string" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PhonesMobile">
+		<xs:sequence>
+			<xs:element name="PhoneMobile" type="xs:string" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Subject">
+		<xs:sequence>
+			<xs:element name="SubjectName" type="xs:string"/>
+			<xs:element name="SubjectMark" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Subjects">
+		<xs:sequence>
+			<xs:element name="Subject" type="tns:Subject" maxOccurs="100"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="VuzIdAttribute">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="128"/>
+			<xs:pattern value="[A-Za-z\.\-/\\0-9]+"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

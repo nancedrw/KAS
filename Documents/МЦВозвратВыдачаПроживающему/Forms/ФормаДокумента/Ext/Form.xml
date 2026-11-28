@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="27"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="28"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="29"/>
+				</InputField>
+				<InputField name="ВидПриказа" id="24">
+					<DataPath>Объект.ВидПриказа</DataPath>
+					<ContextMenu name="ВидПриказаКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ВидПриказаРасширеннаяПодсказка" id="30"/>
+					<Events>
+						<Event name="OnChange">ВидПриказаПриИзменении</Event>
+						<Event name="StartChoice">ВидПриказаНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Организация" id="5">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="31"/>
+		</InputField>
+		<UsualGroup name="Группа1" id="23">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="32"/>
+			<ChildItems>
+				<InputField name="Проживающий" id="7">
+					<DataPath>Объект.Проживающий</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceForm>Catalog.is_Студенты.Form.ФормаВыбораПрож</ChoiceForm>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Дата</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.Date</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+						<xr:Link>
+							<xr:Name>Отбор.Организация</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="ПроживающийКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ПроживающийРасширеннаяПодсказка" id="33"/>
+					<Events>
+						<Event name="ChoiceProcessing">ПроживающийОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="Помещение" id="9">
+					<DataPath>Объект.Комната</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>2</Width>
+					<ContextMenu name="ПомещениеКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ПомещениеРасширеннаяПодсказка" id="34"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="МатериальныеЦенности" id="13">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.МатериальныеЦенности</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="МатериальныеЦенностиКонтекстноеМеню" id="14"/>
+			<AutoCommandBar name="МатериальныеЦенностиКоманднаяПанель" id="15">
+				<ChildItems>
+					<Button name="Заполнить" id="26">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаполнитьМатЦенности</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Заполнить</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ЗаполнитьРасширеннаяПодсказка" id="35"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="МатериальныеЦенностиРасширеннаяПодсказка" id="36"/>
+			<SearchStringAddition name="МатериальныеЦенностиСтрокаПоиска" id="37">
+				<AdditionSource>
+					<Item>МатериальныеЦенности</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="МатериальныеЦенностиСтрокаПоискаКонтекстноеМеню" id="38"/>
+				<ExtendedTooltip name="МатериальныеЦенностиСтрокаПоискаРасширеннаяПодсказка" id="39"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="МатериальныеЦенностиСостояниеПросмотра" id="40">
+				<AdditionSource>
+					<Item>МатериальныеЦенности</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="МатериальныеЦенностиСостояниеПросмотраКонтекстноеМеню" id="41"/>
+				<ExtendedTooltip name="МатериальныеЦенностиСостояниеПросмотраРасширеннаяПодсказка" id="42"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="МатериальныеЦенностиУправлениеПоиском" id="43">
+				<AdditionSource>
+					<Item>МатериальныеЦенности</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="МатериальныеЦенностиУправлениеПоискомКонтекстноеМеню" id="44"/>
+				<ExtendedTooltip name="МатериальныеЦенностиУправлениеПоискомРасширеннаяПодсказка" id="45"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">МатериальныеЦенностиПередНачаломДобавления</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="МатериальныеЦенностиНомерСтроки" id="16">
+					<DataPath>Объект.МатериальныеЦенности.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="МатериальныеЦенностиНомерСтрокиКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="МатериальныеЦенностиНомерСтрокиРасширеннаяПодсказка" id="46"/>
+				</LabelField>
+				<InputField name="МатериальныеЦенностиМатериальнаяЦенность" id="18">
+					<DataPath>Объект.МатериальныеЦенности.МатериальнаяЦенность</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="МатериальныеЦенностиМатериальнаяЦенностьКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="МатериальныеЦенностиМатериальнаяЦенностьРасширеннаяПодсказка" id="47"/>
+				</InputField>
+				<InputField name="МатериальныеЦенностиКоличество" id="20">
+					<DataPath>Объект.МатериальныеЦенности.Количество</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="МатериальныеЦенностиКоличествоКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="МатериальныеЦенностиКоличествоРасширеннаяПодсказка" id="48"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.МЦВозвратВыдачаПроживающему</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьМатЦенности" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить мат ценности</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить мат ценности</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьМатЦенности</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>AccumulationRegister.ОбщежитиеДвижениеМатериальныхЦенностей.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

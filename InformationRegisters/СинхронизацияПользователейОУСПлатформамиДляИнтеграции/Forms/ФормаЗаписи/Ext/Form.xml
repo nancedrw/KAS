@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ЗаписатьИЗакрыть" id="40">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.StandardCommand.WriteAndClose</CommandName>
+				<ExtendedTooltip name="ЗаписатьИЗакрытьРасширеннаяПодсказка" id="41"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="42">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="43"/>
+			</Button>
+			<Button name="ФормаПеречитать" id="44">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Reread</CommandName>
+				<ExtendedTooltip name="ФормаПеречитатьРасширеннаяПодсказка" id="45"/>
+			</Button>
+			<Button name="ФормаСкопировать" id="46">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Copy</CommandName>
+				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="47"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ВнешняяСистема" id="1">
+			<DataPath>Запись.ВнешняяСистема</DataPath>
+			<ContextMenu name="ВнешняяСистемаКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ВнешняяСистемаРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="СДО" id="48">
+			<DataPath>Запись.СДО</DataPath>
+			<ContextMenu name="СДОКонтекстноеМеню" id="49"/>
+			<ExtendedTooltip name="СДОРасширеннаяПодсказка" id="50"/>
+		</InputField>
+		<InputField name="ПользовательОУ" id="4">
+			<DataPath>Запись.ПользовательОУ</DataPath>
+			<DropListButton>false</DropListButton>
+			<ChoiceButton>true</ChoiceButton>
+			<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+			<ContextMenu name="ПользовательОУКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ПользовательОУРасширеннаяПодсказка" id="6"/>
+			<Events>
+				<Event name="OnChange">ПользовательОУПриИзменении</Event>
+				<Event name="StartChoice">ПользовательОУНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="UIDПользователяВнешнейПлатформы" id="7">
+			<DataPath>Запись.UIDПользователяВнешнейПлатформы</DataPath>
+			<ContextMenu name="UIDПользователяВнешнейПлатформыКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="UIDПользователяВнешнейПлатформыРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ФИО" id="10">
+			<DataPath>Запись.ФИО</DataPath>
+			<ContextMenu name="ФИОКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ФИОРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Email" id="13">
+			<DataPath>Запись.Email</DataPath>
+			<ContextMenu name="EmailКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="EmailРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="ДатаРождения" id="16">
+			<DataPath>Запись.ДатаРождения</DataPath>
+			<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ДатаРожденияРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="Организация" id="54">
+			<DataPath>Запись.Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="55"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="56"/>
+		</InputField>
+		<InputField name="МестоОбучения" id="57">
+			<DataPath>Запись.МестоОбучения</DataPath>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="58"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="59"/>
+		</InputField>
+		<CheckBoxField name="Синхронизировано" id="19">
+			<DataPath>Запись.Синхронизировано</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СинхронизированоКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="СинхронизированоРасширеннаяПодсказка" id="21"/>
+			<Events>
+				<Event name="OnChange">СинхронизированоПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<CheckBoxField name="ТребуетСинхронизации" id="22">
+			<DataPath>Запись.ТребуетСинхронизации</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ТребуетСинхронизацииКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ТребуетСинхронизацииРасширеннаяПодсказка" id="24"/>
+			<Events>
+				<Event name="OnChange">ТребуетСинхронизацииПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<CheckBoxField name="НеСинхронизировать" id="25">
+			<DataPath>Запись.НеСинхронизировать</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="НеСинхронизироватьКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="НеСинхронизироватьРасширеннаяПодсказка" id="27"/>
+			<Events>
+				<Event name="OnChange">НеСинхронизироватьПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<CheckBoxField name="ПотенциальноСинхронизированный" id="28">
+			<DataPath>Запись.ПотенциальноСинхронизированный</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ПотенциальноСинхронизированныйКонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="ПотенциальноСинхронизированныйРасширеннаяПодсказка" id="30"/>
+			<Events>
+				<Event name="OnChange">ПотенциальноСинхронизированныйПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<InputField name="ДатаПоследнейПроверки" id="51">
+			<DataPath>Запись.ДатаПоследнейПроверки</DataPath>
+			<ContextMenu name="ДатаПоследнейПроверкиКонтекстноеМеню" id="52"/>
+			<ExtendedTooltip name="ДатаПоследнейПроверкиРасширеннаяПодсказка" id="53"/>
+		</InputField>
+		<InputField name="ПериодСинхронизации" id="31">
+			<DataPath>Запись.ПериодСинхронизации</DataPath>
+			<ContextMenu name="ПериодСинхронизацииКонтекстноеМеню" id="32"/>
+			<ExtendedTooltip name="ПериодСинхронизацииРасширеннаяПодсказка" id="33"/>
+		</InputField>
+		<InputField name="JSONЗапрос" id="34">
+			<DataPath>Запись.JSONЗапрос</DataPath>
+			<ContextMenu name="JSONЗапросКонтекстноеМеню" id="35"/>
+			<ExtendedTooltip name="JSONЗапросРасширеннаяПодсказка" id="36"/>
+		</InputField>
+		<InputField name="JSONОтвет" id="37">
+			<DataPath>Запись.JSONОтвет</DataPath>
+			<ContextMenu name="JSONОтветКонтекстноеМеню" id="38"/>
+			<ExtendedTooltip name="JSONОтветРасширеннаяПодсказка" id="39"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.СинхронизацияПользователейОУСПлатформамиДляИнтеграции</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ДанныеПередЗаписью" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные перед записью</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+	</Attributes>
+</Form>

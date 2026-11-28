@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="Закрыть" id="69">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.Закрыть</CommandName>
+				<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="70"/>
+			</Button>
+			<Button name="ФормаОтправитьСсылкуНаОплату" id="53">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтправитьСсылкуНаОплату</CommandName>
+				<ExtendedTooltip name="ФормаОтправитьСсылкуНаОплатуРасширеннаяПодсказка" id="54"/>
+			</Button>
+			<Button name="ФормаСформироватьQR_кодНаОплату" id="55">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СформироватьQR_кодНаОплату</CommandName>
+				<ExtendedTooltip name="ФормаСформироватьQR_кодНаОплатуРасширеннаяПодсказка" id="56"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="ДекорацияНадписьПредупреждения" id="57">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextColor>style:SpecialTextColor</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Декорация надпись предупреждения</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияНадписьПредупрежденияКонтекстноеМеню" id="58"/>
+			<ExtendedTooltip name="ДекорацияНадписьПредупрежденияРасширеннаяПодсказка" id="59"/>
+		</LabelDecoration>
+		<UsualGroup name="Группа1" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа1</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="41"/>
+			<ChildItems>
+				<UsualGroup name="Группа4" id="46">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа4</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="47"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="Дата" id="4">
+							<DataPath>Объект.Date</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата создания</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа3" id="44">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа3</v8:content>
+						</v8:item>
+					</Title>
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="45"/>
+					<ChildItems>
+						<CheckBoxField name="Оплачено" id="28">
+							<DataPath>Объект.Оплачено</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОплаченоКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ОплаченоРасширеннаяПодсказка" id="30"/>
+						</CheckBoxField>
+						<InputField name="ДатаОплаты" id="31">
+							<DataPath>Объект.ДатаОплаты</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ДатаОплатыКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="ДатаОплатыРасширеннаяПодсказка" id="33"/>
+						</InputField>
+						<InputField name="СтатусОплаты" id="66">
+							<DataPath>Объект.СтатусОплаты</DataPath>
+							<ContextMenu name="СтатусОплатыКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="СтатусОплатыРасширеннаяПодсказка" id="68"/>
+							<Events>
+								<Event name="OnChange">СтатусОплатыПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="СтатусВЛК" id="37">
+							<DataPath>Объект.СтатусВЛК</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="СтатусВЛККонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="СтатусВЛКРасширеннаяПодсказка" id="39"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа5" id="48">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа5</v8:content>
+				</v8:item>
+			</Title>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="49"/>
+			<ChildItems>
+				<InputField name="Студент" id="7">
+					<DataPath>Объект.Студент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="9"/>
+				</InputField>
+				<InputField name="УслугаМФЦ" id="10">
+					<DataPath>Объект.УслугаМФЦ</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ChoiceParameters>
+						<app:item name="Отбор.ПлатнаяУслуга">
+							<app:value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:boolean">true</Value>
+							</app:value>
+						</app:item>
+						<app:item name="Отбор.Уровень">
+							<app:value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.УровниУслугМФЦ.EnumValue.Услуга</Value>
+							</app:value>
+						</app:item>
+					</ChoiceParameters>
+					<ContextMenu name="УслугаМФЦКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="УслугаМФЦРасширеннаяПодсказка" id="12"/>
+					<Events>
+						<Event name="OnChange">УслугаМФЦПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа2</v8:content>
+				</v8:item>
+			</Title>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="43"/>
+			<ChildItems>
+				<InputField name="КоличествоЭкземпляров" id="19">
+					<DataPath>Объект.КоличествоЭкземпляров</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="КоличествоЭкземпляровКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="КоличествоЭкземпляровРасширеннаяПодсказка" id="21"/>
+					<Events>
+						<Event name="OnChange">КоличествоЭкземпляровПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="СтоимостьУслуги" id="22">
+					<DataPath>Объект.СтоимостьУслуги</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="СтоимостьУслугиКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="СтоимостьУслугиРасширеннаяПодсказка" id="24"/>
+					<Events>
+						<Event name="OnChange">СтоимостьУслугиПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="СуммаОплаты" id="25">
+					<DataPath>Объект.СуммаОплаты</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="СуммаОплатыКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="СуммаОплатыРасширеннаяПодсказка" id="27"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Заявка" id="50">
+			<DataPath>Объект.Заявка</DataPath>
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ЗаявкаКонтекстноеМеню" id="51"/>
+			<ExtendedTooltip name="ЗаявкаРасширеннаяПодсказка" id="52"/>
+		</InputField>
+		<InputField name="КомментарийСотрудника" id="34">
+			<DataPath>Объект.КомментарийСотрудника</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="КомментарийСотрудникаКонтекстноеМеню" id="35"/>
+			<ExtendedTooltip name="КомментарийСотрудникаРасширеннаяПодсказка" id="36"/>
+		</InputField>
+		<LabelField name="ЧекОбОплате" id="63">
+			<DataPath>Объект.ЧекОбОплате</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Hiperlink>true</Hiperlink>
+			<ContextMenu name="ЧекОбОплатеКонтекстноеМеню" id="64"/>
+			<ExtendedTooltip name="ЧекОбОплатеРасширеннаяПодсказка" id="65"/>
+			<Events>
+				<Event name="Click">ЧекОбОплатеНажатие</Event>
+			</Events>
+		</LabelField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ОплатаУслугМФЦ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="АдресВременногоХранилища" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес временного хранилища</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФлагТест" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Флаг тест</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОтправитьСсылкуНаОплату" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить ссылку на оплату</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОтправитьСсылкуНаОплату</Action>
+		</Command>
+		<Command name="СформироватьQR_кодНаОплату" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать QR-код на оплату</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СформироватьQR_кодНаОплату</Action>
+		</Command>
+		<Command name="Закрыть" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗакрытьФормуДокумента</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,21 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.cbias.ru/GetIdentification.xsd" elementFormQualified="true" attributeFormQualified="false">
+	<objectType name="IDChoice" ordered="false" sequenced="true">
+		<property name="UID" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="36"/>
+		</property>
+		<property name="UIDEpgu" type="xs:integer" lowerBound="0"/>
+	</objectType>
+	<objectType name="IDEntrantChoice" ordered="false" sequenced="true">
+		<property name="GUID" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="36"/>
+		</property>
+		<property name="SNILS" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="Identification" ordered="false" sequenced="true">
+		<property name="IDEntrantChoice" type="xs:anyType"/>
+		<property name="IDChoice" type="xs:anyType"/>
+	</objectType>
+	<objectType name="PackageData">
+		<property name="Identification" type="xs:anyType" lowerBound="1" upperBound="-1"/>
+	</objectType>
+</package>

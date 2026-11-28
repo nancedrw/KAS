@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаОбъект" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа объект</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа объект</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОбъектРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="32"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Организация" id="5">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="33"/>
+		</InputField>
+		<InputField name="Студент" id="7">
+			<DataPath>Объект.Студент</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="СтудентКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="34"/>
+			<Events>
+				<Event name="OnChange">СтудентПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Специальность" id="28">
+			<DataPath>Объект.Специальность</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Направление/специальность</v8:content>
+				</v8:item>
+			</Title>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="СпециальностьКонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="СпециальностьРасширеннаяПодсказка" id="35"/>
+		</InputField>
+		<InputField name="НомерУдостоверения" id="9">
+			<DataPath>Объект.НомерУдостоверения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="НомерУдостоверенияКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="НомерУдостоверенияРасширеннаяПодсказка" id="36"/>
+		</InputField>
+		<Table name="Экзамены" id="11">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Экзамены</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ЭкзаменыКонтекстноеМеню" id="12"/>
+			<AutoCommandBar name="ЭкзаменыКоманднаяПанель" id="13">
+				<ChildItems>
+					<Button name="ЭкзаменыЗаполнитьЭкзамены" id="25">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаполнитьЭкзамены</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Заполнить</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ЭкзаменыЗаполнитьЭкзаменыРасширеннаяПодсказка" id="37"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ЭкзаменыРасширеннаяПодсказка" id="38"/>
+			<SearchStringAddition name="ЭкзаменыСтрокаПоиска" id="39">
+				<AdditionSource>
+					<Item>Экзамены</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭкзаменыСтрокаПоискаКонтекстноеМеню" id="40"/>
+				<ExtendedTooltip name="ЭкзаменыСтрокаПоискаРасширеннаяПодсказка" id="41"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЭкзаменыСостояниеПросмотра" id="42">
+				<AdditionSource>
+					<Item>Экзамены</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭкзаменыСостояниеПросмотраКонтекстноеМеню" id="43"/>
+				<ExtendedTooltip name="ЭкзаменыСостояниеПросмотраРасширеннаяПодсказка" id="44"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЭкзаменыУправлениеПоиском" id="45">
+				<AdditionSource>
+					<Item>Экзамены</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭкзаменыУправлениеПоискомКонтекстноеМеню" id="46"/>
+				<ExtendedTooltip name="ЭкзаменыУправлениеПоискомРасширеннаяПодсказка" id="47"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ЭкзаменыНомерСтроки" id="14">
+					<DataPath>Объект.Экзамены.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыНомерСтрокиКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ЭкзаменыНомерСтрокиРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<InputField name="ЭкзаменыДисциплина" id="16">
+					<DataPath>Объект.Экзамены.Дисциплина</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыДисциплинаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ЭкзаменыДисциплинаРасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<InputField name="ЭкзаменыДатаСдачи" id="18">
+					<DataPath>Объект.Экзамены.ДатаСдачи</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыДатаСдачиКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ЭкзаменыДатаСдачиРасширеннаяПодсказка" id="50"/>
+				</InputField>
+				<InputField name="ЭкзаменыОценка" id="22">
+					<DataPath>Объект.Экзамены.Оценка</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыОценкаКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ЭкзаменыОценкаРасширеннаяПодсказка" id="51"/>
+				</InputField>
+				<InputField name="ЭкзаменыКомиссия" id="20">
+					<DataPath>Объект.Экзамены.Комиссия</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыКомиссияКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ЭкзаменыКомиссияРасширеннаяПодсказка" id="52"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="26">
+			<DataPath>Объект.Ответственный</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="53"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.УдостоверениеАспиранта</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьЭкзамены" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить экзамены</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить экзамены</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьЭкзамены</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

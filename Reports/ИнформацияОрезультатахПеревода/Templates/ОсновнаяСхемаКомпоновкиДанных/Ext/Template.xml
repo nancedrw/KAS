@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаправлениеКод</dataPath>
+			<field>НаправлениеКод</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код, шифр </v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Направление</dataPath>
+			<field>Направление</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование профессии, специальности, направления подготовки, наименование группы научных специальностей</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КвалификацияУровеньПодготовки</dataPath>
+			<field>КвалификацияУровеньПодготовки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уровень образования</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормыОбучения</dataPath>
+			<field>ФормыОбучения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Отчислено</dataPath>
+			<field>Отчислено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Численность отчисленных обучающихся</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Восстановлены</dataPath>
+			<field>Восстановлены</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Численность восстановленных обучающихся</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПереведеныОтч</dataPath>
+			<field>ПереведеныОтч</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Численность обучающихся, переведенных в другие образовательные организации</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Зачислено</dataPath>
+			<field>Зачислено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Численность обучающихся, переведенных из других образовательных организаций</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	is_Студенты.Направление.Код КАК НаправлениеКод,
+	is_Студенты.Направление КАК Направление,
+	is_Студенты.Квалификация.УровеньПодготовки КАК КвалификацияУровеньПодготовки,
+	is_Студенты.ФормыОбучения КАК ФормыОбучения,
+	is_Студенты.Регистратор КАК Регистратор,
+	is_Студенты.Студент КАК Студент,
+	is_Студенты.МестоОбучения КАК МестоОбучения
+ПОМЕСТИТЬ ОсновныеДанные
+ИЗ
+	РегистрСведений.is_Студенты КАК is_Студенты
+ГДЕ
+	is_Студенты.Период МЕЖДУ &amp;От И &amp;До
+	И is_Студенты.Организация = &amp;Организация
+	И НЕ is_Студенты.Студент.ПометкаУдаления
+	И НЕ is_Студенты.Студент.Архивный
+	И is_Студенты.СтатусУчащегося В(&amp;СтатусУчащегося)
+	И is_Студенты.Квалификация.УровеньПодготовки &lt;&gt; ЗНАЧЕНИЕ(перечисление.УровеньПодготовки.Повышенный)
+	И is_Студенты.Квалификация.УровеньПодготовки &lt;&gt; ЗНАЧЕНИЕ(перечисление.УровеньПодготовки.ИсследовательПреподавательИсследователь)
+{ГДЕ
+	(is_Студенты.МестоОбучения = &amp;МестоОбучения)}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ОсновныеДанные.Студент) КАК Студент,
+	ОсновныеДанные.НаправлениеКод КАК НаправлениеКод,
+	ОсновныеДанные.ФормыОбучения КАК ФормыОбучения,
+	ОсновныеДанные.КвалификацияУровеньПодготовки КАК КвалификацияУровеньПодготовки
+ПОМЕСТИТЬ ПереведеныОтчисление
+ИЗ
+	ОсновныеДанные КАК ОсновныеДанные
+ГДЕ
+	ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ПереводВДругойВУЗ)
+
+СГРУППИРОВАТЬ ПО
+	ОсновныеДанные.НаправлениеКод,
+	ОсновныеДанные.ФормыОбучения,
+	ОсновныеДанные.КвалификацияУровеньПодготовки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ОсновныеДанные.Студент) КАК Студент,
+	ОсновныеДанные.НаправлениеКод КАК НаправлениеКод,
+	ОсновныеДанные.КвалификацияУровеньПодготовки КАК КвалификацияУровеньПодготовки,
+	ОсновныеДанные.ФормыОбучения КАК ФормыОбучения
+ПОМЕСТИТЬ ПереведеныЗачисление
+ИЗ
+	ОсновныеДанные КАК ОсновныеДанные
+ГДЕ
+	ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидОперацииПриказаОЗачислении.ЗачислениеВПорядкеПеревода)
+
+СГРУППИРОВАТЬ ПО
+	ОсновныеДанные.НаправлениеКод,
+	ОсновныеДанные.КвалификацияУровеньПодготовки,
+	ОсновныеДанные.ФормыОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ОсновныеДанные.Студент) КАК Студент,
+	ОсновныеДанные.НаправлениеКод КАК НаправлениеКод,
+	ОсновныеДанные.ФормыОбучения КАК ФормыОбучения,
+	ОсновныеДанные.КвалификацияУровеньПодготовки КАК КвалификацияУровеньПодготовки
+ПОМЕСТИТЬ Восстановлены
+ИЗ
+	ОсновныеДанные КАК ОсновныеДанные
+ГДЕ
+	ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказНаИзменение.Восстановление)
+
+СГРУППИРОВАТЬ ПО
+	ОсновныеДанные.НаправлениеКод,
+	ОсновныеДанные.ФормыОбучения,
+	ОсновныеДанные.КвалификацияУровеньПодготовки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ОсновныеДанные.Студент) КАК Студент,
+	ОсновныеДанные.НаправлениеКод КАК НаправлениеКод,
+	ОсновныеДанные.ФормыОбучения КАК ФормыОбучения,
+	ОсновныеДанные.КвалификацияУровеньПодготовки КАК КвалификацияУровеньПодготовки
+ПОМЕСТИТЬ Отчислено
+ИЗ
+	ОсновныеДанные КАК ОсновныеДанные
+ГДЕ
+	(НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ВыдачаУдостовБезВО)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ВыдачаУдостоверений)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ОтчислениеНеПрошедшихИтоговуюГосударственнуюАттестацию)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ЗавершенииОбученияАкадемМоб)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ОкончаниеСетевойРеализацииПрограммы)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ОтчислениеОшибочноЗачисленныхДПО)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ОсвоениеДисциплинВРамкахАкадемическойМобильности)
+				И НЕ ОсновныеДанные.Регистратор.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийПриказОбОтчислении.ПереводВДругойВУЗ)
+				И ТИПЗНАЧЕНИЯ(ОсновныеДанные.Регистратор) = ТИП(документ.ПриказОбОтчислении)
+			ИЛИ ТИПЗНАЧЕНИЯ(ОсновныеДанные.Регистратор) = ТИП(документ.ЦентрализованныйПриказ)
+				И ОсновныеДанные.Регистратор.ВидПриказа.Ссылка = ЗНАЧЕНИЕ(Справочник.ВидыИОснованияЦентрализованныхПриказов.Отчисление))
+
+СГРУППИРОВАТЬ ПО
+	ОсновныеДанные.НаправлениеКод,
+	ОсновныеДанные.ФормыОбучения,
+	ОсновныеДанные.КвалификацияУровеньПодготовки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ОсновныеДанные.НаправлениеКод КАК НаправлениеКод,
+	ОсновныеДанные.Направление КАК Направление,
+	ОсновныеДанные.КвалификацияУровеньПодготовки КАК КвалификацияУровеньПодготовки,
+	ОсновныеДанные.ФормыОбучения КАК ФормыОбучения
+ПОМЕСТИТЬ ТаблСортировки
+ИЗ
+	ОсновныеДанные КАК ОсновныеДанные
+
+СГРУППИРОВАТЬ ПО
+	ОсновныеДанные.НаправлениеКод,
+	ОсновныеДанные.Направление,
+	ОсновныеДанные.КвалификацияУровеньПодготовки,
+	ОсновныеДанные.ФормыОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТаблСортировки.НаправлениеКод КАК НаправлениеКод,
+	ТаблСортировки.Направление КАК Направление,
+	ТаблСортировки.КвалификацияУровеньПодготовки КАК КвалификацияУровеньПодготовки,
+	ТаблСортировки.ФормыОбучения КАК ФормыОбучения,
+	ПереведеныОтчисление.Студент КАК ПереведеныОтч,
+	//РАНХИГС Чебров Н.С. 07.09.2026 KONTINGENT-2295
+	ПереведеныЗачисление.Студент КАК Зачислено,
+	//-РАНХИГС Чебров Н.С. 07.09.2026 KONTINGENT-2295
+	Восстановлены.Студент КАК Восстановлены,
+	//РАНХИГС Чебров Н.С. 07.09.2026 KONTINGENT-2295
+	//Отчислено.Студент КАК Отчислено,
+	//ПереведеныЗачисление.Студент КАК Зачислено
+	Отчислено.Студент КАК Отчислено
+	//-РАНХИГС Чебров Н.С. 07.09.2026 KONTINGENT-2295
+ИЗ
+	ТаблСортировки КАК ТаблСортировки
+		ЛЕВОЕ СОЕДИНЕНИЕ ПереведеныОтчисление КАК ПереведеныОтчисление
+		ПО ТаблСортировки.НаправлениеКод = ПереведеныОтчисление.НаправлениеКод
+			И ТаблСортировки.КвалификацияУровеньПодготовки = ПереведеныОтчисление.КвалификацияУровеньПодготовки
+			И ТаблСортировки.ФормыОбучения = ПереведеныОтчисление.ФормыОбучения
+		ЛЕВОЕ СОЕДИНЕНИЕ ПереведеныЗачисление КАК ПереведеныЗачисление
+		ПО ТаблСортировки.НаправлениеКод = ПереведеныЗачисление.НаправлениеКод
+			И ТаблСортировки.КвалификацияУровеньПодготовки = ПереведеныЗачисление.КвалификацияУровеньПодготовки
+			И ТаблСортировки.ФормыОбучения = ПереведеныЗачисление.ФормыОбучения
+		ЛЕВОЕ СОЕДИНЕНИЕ Восстановлены КАК Восстановлены
+		ПО ТаблСортировки.НаправлениеКод = Восстановлены.НаправлениеКод
+			И ТаблСортировки.КвалификацияУровеньПодготовки = Восстановлены.КвалификацияУровеньПодготовки
+			И ТаблСортировки.ФормыОбучения = Восстановлены.ФормыОбучения
+		ЛЕВОЕ СОЕДИНЕНИЕ Отчислено КАК Отчислено
+		ПО ТаблСортировки.НаправлениеКод = Отчислено.НаправлениеКод
+			И ТаблСортировки.КвалификацияУровеньПодготовки = Отчислено.КвалификацияУровеньПодготовки
+			И ТаблСортировки.ФормыОбучения = Отчислено.ФормыОбучения
+
+УПОРЯДОЧИТЬ ПО
+	Направление</query>
+	</dataSet>
+	<parameter>
+		<name>До</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>До</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДатаСеанса()</expression>
+	</parameter>
+	<parameter>
+		<name>От</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>От</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>СтатусУчащегося</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статус учащегося</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СтатусыУчащихся</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+	</parameter>
+	<parameter>
+		<name>МестоОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Место обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.МестоОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НаправлениеКод</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Направление</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КвалификацияУровеньПодготовки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормыОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПереведеныОтч</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Зачислено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Восстановлены</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отчислено</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>От</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>c2d8e3d5-af85-4150-8a03-bbadc1a6c837</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>ba45d27f-8236-49f1-92b6-af256d525ab8</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>СтатусУчащегося</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>34dfca81-f5b4-4ed2-a1ed-a15f25e28ba6</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>МестоОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>51d84efa-82d4-4a2b-8488-69ea0f401d6a</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

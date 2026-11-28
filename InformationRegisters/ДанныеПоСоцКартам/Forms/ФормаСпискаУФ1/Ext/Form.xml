@@ -1,0 +1,1054 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Данные для соц. карт</v8:content>
+		</v8:item>
+	</Title>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ОбновитьДанныеПоСтудентам" id="179">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ОбновитьДанныеПоСтудентам</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.Refresh</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Обновить данные по выделенным студентам</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ОбновитьДанныеПоСтудентамРасширеннаяПодсказка" id="180"/>
+			</Button>
+			<Button name="ФормаОбновитьДанныеПоТекущемуОтбору" id="181">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ОбновитьДанныеПоТекущемуОтбору</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.Refresh</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Обновить данные по отбору</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаОбновитьДанныеПоТекущемуОтборуРасширеннаяПодсказка" id="182"/>
+			</Button>
+			<Button name="ФормаСформироватьОтчетСОшибками" id="192">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.СформироватьОтчетСОшибками</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.Период_Неделя</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаСформироватьОтчетСОшибкамиРасширеннаяПодсказка" id="193"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="Студент" id="14">
+					<DataPath>Список.Студент</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="16"/>
+				</LabelField>
+				<LabelField name="Фамилия" id="17">
+					<DataPath>Список.Фамилия</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ФамилияКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="ФамилияРасширеннаяПодсказка" id="19"/>
+				</LabelField>
+				<LabelField name="Имя" id="20">
+					<DataPath>Список.Имя</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ИмяКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ИмяРасширеннаяПодсказка" id="22"/>
+				</LabelField>
+				<LabelField name="Отчество" id="23">
+					<DataPath>Список.Отчество</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ОтчествоКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ОтчествоРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<LabelField name="ДатаВремяИзменения" id="197">
+					<DataPath>Список.ДатаВремяИзменения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата и время изменения</v8:content>
+						</v8:item>
+					</Title>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДЛФ=DT</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ДатаВремяИзмененияКонтекстноеМеню" id="198"/>
+					<ExtendedTooltip name="ДатаВремяИзмененияРасширеннаяПодсказка" id="199"/>
+				</LabelField>
+				<LabelField name="ДатаВремяВыгрузки" id="200">
+					<DataPath>Список.ДатаВремяВыгрузки</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата и время выгрузки</v8:content>
+						</v8:item>
+					</Title>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДЛФ=DT</v8:content>
+						</v8:item>
+					</Format>
+					<ContextMenu name="ДатаВремяВыгрузкиКонтекстноеМеню" id="201"/>
+					<ExtendedTooltip name="ДатаВремяВыгрузкиРасширеннаяПодсказка" id="202"/>
+				</LabelField>
+				<CheckBoxField name="ИзмененТребуетсяВыгрузка" id="203">
+					<DataPath>Список.ИзмененТребуетсяВыгрузка</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Изменен требуется выгрузка</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИзмененТребуетсяВыгрузкаКонтекстноеМеню" id="204"/>
+					<ExtendedTooltip name="ИзмененТребуетсяВыгрузкаРасширеннаяПодсказка" id="205"/>
+				</CheckBoxField>
+				<LabelField name="ДатаРождения" id="26">
+					<DataPath>Список.ДатаРождения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ДатаРожденияРасширеннаяПодсказка" id="28"/>
+				</LabelField>
+				<LabelField name="Пол" id="29">
+					<DataPath>Список.Пол</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ПолКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ПолРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<LabelField name="Гражданство" id="32">
+					<DataPath>Список.Гражданство</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ГражданствоКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ГражданствоРасширеннаяПодсказка" id="34"/>
+				</LabelField>
+				<LabelField name="ДокументВид" id="35">
+					<DataPath>Список.ДокументВид</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументВидКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ДокументВидРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<LabelField name="ДокументСерия" id="38">
+					<DataPath>Список.ДокументСерия</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументСерияКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ДокументСерияРасширеннаяПодсказка" id="40"/>
+				</LabelField>
+				<LabelField name="ДокументНомер" id="41">
+					<DataPath>Список.ДокументНомер</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументНомерКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ДокументНомерРасширеннаяПодсказка" id="43"/>
+				</LabelField>
+				<LabelField name="ДокументДатаВыдачи" id="44">
+					<DataPath>Список.ДокументДатаВыдачи</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументДатаВыдачиКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ДокументДатаВыдачиРасширеннаяПодсказка" id="46"/>
+				</LabelField>
+				<LabelField name="ДокументКемВыдан" id="47">
+					<DataPath>Список.ДокументКемВыдан</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументКемВыданКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ДокументКемВыданРасширеннаяПодсказка" id="49"/>
+				</LabelField>
+				<LabelField name="ДокументКодПодразделения" id="50">
+					<DataPath>Список.ДокументКодПодразделения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДокументКодПодразделенияКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ДокументКодПодразделенияРасширеннаяПодсказка" id="52"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииСтрокой" id="53">
+					<DataPath>Список.АдресРегистрацииСтрокой</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииСтрокойКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="АдресРегистрацииСтрокойРасширеннаяПодсказка" id="55"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииСтрана" id="56">
+					<DataPath>Список.АдресРегистрацииСтрана</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииСтранаКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="АдресРегистрацииСтранаРасширеннаяПодсказка" id="58"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииСубъект" id="59">
+					<DataPath>Список.АдресРегистрацииСубъект</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииСубъектКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="АдресРегистрацииСубъектРасширеннаяПодсказка" id="61"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииРайон" id="62">
+					<DataPath>Список.АдресРегистрацииРайон</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииРайонКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="АдресРегистрацииРайонРасширеннаяПодсказка" id="64"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииГород" id="65">
+					<DataPath>Список.АдресРегистрацииГород</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииГородКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="АдресРегистрацииГородРасширеннаяПодсказка" id="67"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииНаселенныйПункт" id="68">
+					<DataPath>Список.АдресРегистрацииНаселенныйПункт</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииНаселенныйПунктКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="АдресРегистрацииНаселенныйПунктРасширеннаяПодсказка" id="70"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииУлица" id="71">
+					<DataPath>Список.АдресРегистрацииУлица</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииУлицаКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="АдресРегистрацииУлицаРасширеннаяПодсказка" id="73"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииДополнительнаяТерритория" id="74">
+					<DataPath>Список.АдресРегистрацииДополнительнаяТерритория</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииДополнительнаяТерриторияКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="АдресРегистрацииДополнительнаяТерриторияРасширеннаяПодсказка" id="76"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииДополнительнаяТерриторияУлица" id="77">
+					<DataPath>Список.АдресРегистрацииДополнительнаяТерриторияУлица</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииДополнительнаяТерриторияУлицаКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="АдресРегистрацииДополнительнаяТерриторияУлицаРасширеннаяПодсказка" id="79"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииИндекс" id="80">
+					<DataPath>Список.АдресРегистрацииИндекс</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииИндексКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="АдресРегистрацииИндексРасширеннаяПодсказка" id="82"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииДом" id="83">
+					<DataPath>Список.АдресРегистрацииДом</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииДомКонтекстноеМеню" id="84"/>
+					<ExtendedTooltip name="АдресРегистрацииДомРасширеннаяПодсказка" id="85"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииСтроение" id="86">
+					<DataPath>Список.АдресРегистрацииСтроение</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииСтроениеКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="АдресРегистрацииСтроениеРасширеннаяПодсказка" id="88"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииКорпус" id="89">
+					<DataPath>Список.АдресРегистрацииКорпус</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииКорпусКонтекстноеМеню" id="90"/>
+					<ExtendedTooltip name="АдресРегистрацииКорпусРасширеннаяПодсказка" id="91"/>
+				</LabelField>
+				<LabelField name="АдресРегистрацииКвартира" id="92">
+					<DataPath>Список.АдресРегистрацииКвартира</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресРегистрацииКвартираКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="АдресРегистрацииКвартираРасширеннаяПодсказка" id="94"/>
+				</LabelField>
+				<LabelField name="АдресФактическийСтрокой" id="95">
+					<DataPath>Список.АдресФактическийСтрокой</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийСтрокойКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="АдресФактическийСтрокойРасширеннаяПодсказка" id="97"/>
+				</LabelField>
+				<LabelField name="АдресФактическийСтрана" id="98">
+					<DataPath>Список.АдресФактическийСтрана</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийСтранаКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="АдресФактическийСтранаРасширеннаяПодсказка" id="100"/>
+				</LabelField>
+				<LabelField name="АдресФактическийСубъект" id="101">
+					<DataPath>Список.АдресФактическийСубъект</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийСубъектКонтекстноеМеню" id="102"/>
+					<ExtendedTooltip name="АдресФактическийСубъектРасширеннаяПодсказка" id="103"/>
+				</LabelField>
+				<LabelField name="АдресФактическийРайон" id="104">
+					<DataPath>Список.АдресФактическийРайон</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийРайонКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="АдресФактическийРайонРасширеннаяПодсказка" id="106"/>
+				</LabelField>
+				<LabelField name="АдресФактическийГород" id="107">
+					<DataPath>Список.АдресФактическийГород</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийГородКонтекстноеМеню" id="108"/>
+					<ExtendedTooltip name="АдресФактическийГородРасширеннаяПодсказка" id="109"/>
+				</LabelField>
+				<LabelField name="АдресФактическийНаселенныйПункт" id="110">
+					<DataPath>Список.АдресФактическийНаселенныйПункт</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийНаселенныйПунктКонтекстноеМеню" id="111"/>
+					<ExtendedTooltip name="АдресФактическийНаселенныйПунктРасширеннаяПодсказка" id="112"/>
+				</LabelField>
+				<LabelField name="АдресФактическийУлица" id="113">
+					<DataPath>Список.АдресФактическийУлица</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийУлицаКонтекстноеМеню" id="114"/>
+					<ExtendedTooltip name="АдресФактическийУлицаРасширеннаяПодсказка" id="115"/>
+				</LabelField>
+				<LabelField name="АдресФактическийДополнительнаяТерритория" id="116">
+					<DataPath>Список.АдресФактическийДополнительнаяТерритория</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийДополнительнаяТерриторияКонтекстноеМеню" id="117"/>
+					<ExtendedTooltip name="АдресФактическийДополнительнаяТерриторияРасширеннаяПодсказка" id="118"/>
+				</LabelField>
+				<LabelField name="АдресФактическийДополнительнаяТерриторияУлица" id="119">
+					<DataPath>Список.АдресФактическийДополнительнаяТерриторияУлица</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийДополнительнаяТерриторияУлицаКонтекстноеМеню" id="120"/>
+					<ExtendedTooltip name="АдресФактическийДополнительнаяТерриторияУлицаРасширеннаяПодсказка" id="121"/>
+				</LabelField>
+				<LabelField name="АдресФактическийИндекс" id="122">
+					<DataPath>Список.АдресФактическийИндекс</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийИндексКонтекстноеМеню" id="123"/>
+					<ExtendedTooltip name="АдресФактическийИндексРасширеннаяПодсказка" id="124"/>
+				</LabelField>
+				<LabelField name="АдресФактическийДом" id="125">
+					<DataPath>Список.АдресФактическийДом</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийДомКонтекстноеМеню" id="126"/>
+					<ExtendedTooltip name="АдресФактическийДомРасширеннаяПодсказка" id="127"/>
+				</LabelField>
+				<LabelField name="АдресФактическийСтроение" id="128">
+					<DataPath>Список.АдресФактическийСтроение</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийСтроениеКонтекстноеМеню" id="129"/>
+					<ExtendedTooltip name="АдресФактическийСтроениеРасширеннаяПодсказка" id="130"/>
+				</LabelField>
+				<LabelField name="АдресФактическийКорпус" id="131">
+					<DataPath>Список.АдресФактическийКорпус</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийКорпусКонтекстноеМеню" id="132"/>
+					<ExtendedTooltip name="АдресФактическийКорпусРасширеннаяПодсказка" id="133"/>
+				</LabelField>
+				<LabelField name="АдресФактическийКвартира" id="134">
+					<DataPath>Список.АдресФактическийКвартира</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="АдресФактическийКвартираКонтекстноеМеню" id="135"/>
+					<ExtendedTooltip name="АдресФактическийКвартираРасширеннаяПодсказка" id="136"/>
+				</LabelField>
+				<LabelField name="ДомашнийТелефон" id="137">
+					<DataPath>Список.ДомашнийТелефон</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДомашнийТелефонКонтекстноеМеню" id="138"/>
+					<ExtendedTooltip name="ДомашнийТелефонРасширеннаяПодсказка" id="139"/>
+				</LabelField>
+				<LabelField name="МобильныйТелефон" id="140">
+					<DataPath>Список.МобильныйТелефон</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="МобильныйТелефонКонтекстноеМеню" id="141"/>
+					<ExtendedTooltip name="МобильныйТелефонРасширеннаяПодсказка" id="142"/>
+				</LabelField>
+				<LabelField name="ЭлектронныйАдрес" id="143">
+					<DataPath>Список.ЭлектронныйАдрес</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ЭлектронныйАдресКонтекстноеМеню" id="144"/>
+					<ExtendedTooltip name="ЭлектронныйАдресРасширеннаяПодсказка" id="145"/>
+				</LabelField>
+				<LabelField name="СНИЛС" id="146">
+					<DataPath>Список.СНИЛС</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="СНИЛСКонтекстноеМеню" id="147"/>
+					<ExtendedTooltip name="СНИЛСРасширеннаяПодсказка" id="148"/>
+				</LabelField>
+				<LabelField name="Организация" id="149">
+					<DataPath>Список.Организация</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="150"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="151"/>
+				</LabelField>
+				<LabelField name="МестоОбучения" id="152">
+					<DataPath>Список.МестоОбучения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="МестоОбученияКонтекстноеМеню" id="153"/>
+					<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="154"/>
+				</LabelField>
+				<LabelField name="Зачетка" id="155">
+					<DataPath>Список.Зачетка</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ЗачеткаКонтекстноеМеню" id="156"/>
+					<ExtendedTooltip name="ЗачеткаРасширеннаяПодсказка" id="157"/>
+				</LabelField>
+				<LabelField name="Статус" id="158">
+					<DataPath>Список.Статус</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="159"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="160"/>
+				</LabelField>
+				<LabelField name="СтатусДатаИзменения" id="161">
+					<DataPath>Список.СтатусДатаИзменения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="СтатусДатаИзмененияКонтекстноеМеню" id="162"/>
+					<ExtendedTooltip name="СтатусДатаИзмененияРасширеннаяПодсказка" id="163"/>
+				</LabelField>
+				<LabelField name="ДатаНачалаОбучения" id="164">
+					<DataPath>Список.ДатаНачалаОбучения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаНачалаОбученияКонтекстноеМеню" id="165"/>
+					<ExtendedTooltip name="ДатаНачалаОбученияРасширеннаяПодсказка" id="166"/>
+				</LabelField>
+				<LabelField name="ДатаОкончанияОбучения" id="189">
+					<DataPath>Список.ДатаОкончанияОбучения</DataPath>
+					<ContextMenu name="ДатаОкончанияОбученияКонтекстноеМеню" id="190"/>
+					<ExtendedTooltip name="ДатаОкончанияОбученияРасширеннаяПодсказка" id="191"/>
+				</LabelField>
+				<LabelField name="Курс" id="167">
+					<DataPath>Список.Курс</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="КурсКонтекстноеМеню" id="168"/>
+					<ExtendedTooltip name="КурсРасширеннаяПодсказка" id="169"/>
+				</LabelField>
+				<LabelField name="ФормыОбучения" id="170">
+					<DataPath>Список.ФормыОбучения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ФормыОбученияКонтекстноеМеню" id="171"/>
+					<ExtendedTooltip name="ФормыОбученияРасширеннаяПодсказка" id="172"/>
+				</LabelField>
+				<LabelField name="ПрограммаОбучения" id="173">
+					<DataPath>Список.ПрограммаОбучения</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ПрограммаОбученияКонтекстноеМеню" id="174"/>
+					<ExtendedTooltip name="ПрограммаОбученияРасширеннаяПодсказка" id="175"/>
+				</LabelField>
+				<LabelField name="Направление" id="194">
+					<DataPath>Список.Направление</DataPath>
+					<ContextMenu name="НаправлениеКонтекстноеМеню" id="195"/>
+					<ExtendedTooltip name="НаправлениеРасширеннаяПодсказка" id="196"/>
+				</LabelField>
+				<LabelField name="ПоследнийПриказПоСтуденту" id="176">
+					<DataPath>Список.ПоследнийПриказПоСтуденту</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ПоследнийПриказПоСтудентуКонтекстноеМеню" id="177"/>
+					<ExtendedTooltip name="ПоследнийПриказПоСтудентуРасширеннаяПодсказка" id="178"/>
+				</LabelField>
+				<LabelField name="Серия" id="186">
+					<DataPath>Список.Серия</DataPath>
+					<ContextMenu name="СерияКонтекстноеМеню" id="187"/>
+					<ExtendedTooltip name="СерияРасширеннаяПодсказка" id="188"/>
+				</LabelField>
+				<LabelField name="Номер" id="183">
+					<DataPath>Список.Номер</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="184"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="185"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрСведенийДанныеПоСоцКартам.Студент КАК Студент,
+	РегистрСведенийДанныеПоСоцКартам.Фамилия КАК Фамилия,
+	РегистрСведенийДанныеПоСоцКартам.Имя КАК Имя,
+	РегистрСведенийДанныеПоСоцКартам.Отчество КАК Отчество,
+	РегистрСведенийДанныеПоСоцКартам.ДатаРождения КАК ДатаРождения,
+	РегистрСведенийДанныеПоСоцКартам.Пол КАК Пол,
+	РегистрСведенийДанныеПоСоцКартам.Гражданство КАК Гражданство,
+	РегистрСведенийДанныеПоСоцКартам.ДокументВид КАК ДокументВид,
+	РегистрСведенийДанныеПоСоцКартам.ДокументСерия КАК ДокументСерия,
+	РегистрСведенийДанныеПоСоцКартам.ДокументНомер КАК ДокументНомер,
+	РегистрСведенийДанныеПоСоцКартам.ДокументДатаВыдачи КАК ДокументДатаВыдачи,
+	РегистрСведенийДанныеПоСоцКартам.ДокументКемВыдан КАК ДокументКемВыдан,
+	РегистрСведенийДанныеПоСоцКартам.ДокументКодПодразделения КАК ДокументКодПодразделения,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииСтрокой КАК АдресРегистрацииСтрокой,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииСтрана КАК АдресРегистрацииСтрана,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииСубъект КАК АдресРегистрацииСубъект,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииРайон КАК АдресРегистрацииРайон,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииГород КАК АдресРегистрацииГород,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииНаселенныйПункт КАК АдресРегистрацииНаселенныйПункт,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииУлица КАК АдресРегистрацииУлица,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииДополнительнаяТерритория КАК АдресРегистрацииДополнительнаяТерритория,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииДополнительнаяТерриторияУлица КАК АдресРегистрацииДополнительнаяТерриторияУлица,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииИндекс КАК АдресРегистрацииИндекс,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииДом КАК АдресРегистрацииДом,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииСтроение КАК АдресРегистрацииСтроение,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииКорпус КАК АдресРегистрацииКорпус,
+	РегистрСведенийДанныеПоСоцКартам.АдресРегистрацииКвартира КАК АдресРегистрацииКвартира,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийСтрокой КАК АдресФактическийСтрокой,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийСтрана КАК АдресФактическийСтрана,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийСубъект КАК АдресФактическийСубъект,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийРайон КАК АдресФактическийРайон,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийГород КАК АдресФактическийГород,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийНаселенныйПункт КАК АдресФактическийНаселенныйПункт,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийУлица КАК АдресФактическийУлица,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийДополнительнаяТерритория КАК АдресФактическийДополнительнаяТерритория,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийДополнительнаяТерриторияУлица КАК АдресФактическийДополнительнаяТерриторияУлица,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийИндекс КАК АдресФактическийИндекс,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийДом КАК АдресФактическийДом,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийСтроение КАК АдресФактическийСтроение,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийКорпус КАК АдресФактическийКорпус,
+	РегистрСведенийДанныеПоСоцКартам.АдресФактическийКвартира КАК АдресФактическийКвартира,
+	РегистрСведенийДанныеПоСоцКартам.ДомашнийТелефон КАК ДомашнийТелефон,
+	РегистрСведенийДанныеПоСоцКартам.МобильныйТелефон КАК МобильныйТелефон,
+	РегистрСведенийДанныеПоСоцКартам.ЭлектронныйАдрес КАК ЭлектронныйАдрес,
+	РегистрСведенийДанныеПоСоцКартам.СНИЛС КАК СНИЛС,
+	РегистрСведенийДанныеПоСоцКартам.Организация КАК Организация,
+	РегистрСведенийДанныеПоСоцКартам.МестоОбучения КАК МестоОбучения,
+	РегистрСведенийДанныеПоСоцКартам.Зачетка КАК Зачетка,
+	РегистрСведенийДанныеПоСоцКартам.Статус КАК Статус,
+	РегистрСведенийДанныеПоСоцКартам.СтатусДатаИзменения КАК СтатусДатаИзменения,
+	РегистрСведенийДанныеПоСоцКартам.ДатаВремяИзменения КАК ДатаВремяИзменения,
+	РегистрСведенийДанныеПоСоцКартам.ДатаВремяВыгрузки КАК ДатаВремяВыгрузки,
+	РегистрСведенийДанныеПоСоцКартам.ИзмененТребуетсяВыгрузка КАК ИзмененТребуетсяВыгрузка,
+	РегистрСведенийДанныеПоСоцКартам.ДатаНачалаОбучения КАК ДатаНачалаОбучения,
+	РегистрСведенийДанныеПоСоцКартам.Курс КАК Курс,
+	РегистрСведенийДанныеПоСоцКартам.ФормыОбучения КАК ФормыОбучения,
+	РегистрСведенийДанныеПоСоцКартам.ПрограммаОбучения КАК ПрограммаОбучения,
+	РегистрСведенийДанныеПоСоцКартам.ПоследнийПриказПоСтуденту КАК ПоследнийПриказПоСтуденту,
+	РегистрСведенийДанныеПоСоцКартам.ПредыдущаяОрганизация КАК ПредыдущаяОрганизация,
+	РегистрСведенийДанныеПоСоцКартам.ПредыдущаяМестоОбучения КАК ПредыдущаяМестоОбучения,
+	РегистрСведенийДанныеПоСоцКартам.ПредыдущаяСтатус КАК ПредыдущаяСтатус,
+	РегистрСведенийДанныеПоСоцКартам.ПредыдущаяКурс КАК ПредыдущаяКурс,
+	РегистрСведенийДанныеПоСоцКартам.ПредыдущаяФормыОбучения КАК ПредыдущаяФормыОбучения,
+	РегистрСведенийДанныеПоСоцКартам.ПредыдущаяПрограммаОбучения КАК ПредыдущаяПрограммаОбучения,
+	РегистрСведенийДанныеПоСоцКартам.ПравоНаКарту КАК ПравоНаКарту,
+	РегистрСведенийДанныеПоСоцКартам.Номер КАК Номер,
+	РегистрСведенийДанныеПоСоцКартам.Серия КАК Серия,
+	РегистрСведенийДанныеПоСоцКартам.ДатаОкончанияОбучения КАК ДатаОкончанияОбучения,
+	РегистрСведенийДанныеПоСоцКартам.Направление КАК Направление,
+	РегистрСведенийДанныеПоСоцКартам.Ошибки КАК Ошибки
+ИЗ
+	РегистрСведений.ДанныеПоСоцКартам КАК РегистрСведенийДанныеПоСоцКартам
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ДоступПоОрганизациямИФакультетам КАК ДоступПоОрганизациямИФакультетам
+		ПО (ДоступПоОрганизациямИФакультетам.Пользователь = &amp;ТекПользователь)
+			И (ВЫБОР
+				КОГДА ДоступПоОрганизациямИФакультетам.Организация = ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
+					ТОГДА ИСТИНА
+				ИНАЧЕ РегистрСведенийДанныеПоСоцКартам.Организация = ДоступПоОрганизациямИФакультетам.Организация
+			КОНЕЦ)
+			И (ВЫБОР
+				КОГДА ДоступПоОрганизациямИФакультетам.МестоОбучения = ЗНАЧЕНИЕ(Справочник.МестоОбучения.ПустаяСсылка)
+					ТОГДА ИСТИНА
+				ИНАЧЕ РегистрСведенийДанныеПоСоцКартам.МестоОбучения = ДоступПоОрганизациямИФакультетам.МестоОбучения
+			КОНЕЦ)
+ГДЕ
+	ДоступПоОрганизациямИФакультетам.Пользователь = &amp;ТекПользователь</QueryText>
+				<MainTable>InformationRegister.ДанныеПоСоцКартам</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Студент</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Студент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Фамилия</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Имя</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Отчество</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДатаРождения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Пол</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Гражданство</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументВид</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументСерия</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументНомер</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументДатаВыдачи</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументКемВыдан</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументКодПодразделения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСтрокой</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСтрана</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСубъект</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииРайон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииГород</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииНаселенныйПункт</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииДополнительнаяТерритория</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииДополнительнаяТерриторияУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииИндекс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииДом</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСтроение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииКорпус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииКвартира</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСтрокой</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСтрана</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСубъект</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийРайон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийГород</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийНаселенныйПункт</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийДополнительнаяТерритория</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийДополнительнаяТерриторияУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийИндекс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийДом</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСтроение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийКорпус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийКвартира</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДомашнийТелефон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>МобильныйТелефон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ЭлектронныйАдрес</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СНИЛС</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Организация</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>МестоОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Зачетка</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Статус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатусДатаИзменения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДатаНачалаОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Курс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ФормыОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПрограммаОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПоследнийПриказПоСтуденту</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.Номер</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Salmon</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Студент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Фамилия</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Имя</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Отчество</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДатаРождения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Пол</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Гражданство</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументВид</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументСерия</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументНомер</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументДатаВыдачи</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументКемВыдан</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументКодПодразделения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСтрокой</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСтрана</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСубъект</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииРайон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииГород</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииНаселенныйПункт</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииДополнительнаяТерритория</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииДополнительнаяТерриторияУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииИндекс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииДом</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииСтроение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииКорпус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресРегистрацииКвартира</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСтрокой</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСтрана</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСубъект</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийРайон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийГород</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийНаселенныйПункт</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийДополнительнаяТерритория</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийДополнительнаяТерриторияУлица</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийИндекс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийДом</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийСтроение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийКорпус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>АдресФактическийКвартира</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДомашнийТелефон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>МобильныйТелефон</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ЭлектронныйАдрес</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СНИЛС</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Организация</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>МестоОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Зачетка</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Статус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатусДатаИзменения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДатаНачалаОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Курс</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ФормыОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПрограммаОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПоследнийПриказПоСтуденту</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.Номер</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:PaleGreen</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьДанныеПоСтудентам" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные по студентам</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные по студентам</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДанныеПоВыделеннымСтудентам</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьДанныеПоТекущемуОтбору" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные по текущему отбору</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные по текущему отбору</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДанныеПоТекущемуОтбору</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СформироватьОтчетСОшибками" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчет с ошибками</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет с ошибками</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьОтчетСОшибками</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

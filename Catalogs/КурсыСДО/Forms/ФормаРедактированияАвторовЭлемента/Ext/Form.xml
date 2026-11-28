@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Авторы" id="1">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.Авторы</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="АвторыКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="АвторыКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="АвторыРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="АвторыСтрокаПоиска" id="5">
+				<Enabled>false</Enabled>
+				<AdditionSource>
+					<Item>Авторы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="АвторыСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="АвторыСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="АвторыСостояниеПросмотра" id="8">
+				<Enabled>false</Enabled>
+				<AdditionSource>
+					<Item>Авторы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="АвторыСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="АвторыСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="АвторыУправлениеПоиском" id="11">
+				<Enabled>false</Enabled>
+				<AdditionSource>
+					<Item>Авторы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="АвторыУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="АвторыУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnChange">АвторыПриИзменении</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="АвторыАвтор" id="14">
+					<DataPath>Объект.Авторы.Автор</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="АвторыАвторКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="АвторыАвторРасширеннаяПодсказка" id="16"/>
+					<Events>
+						<Event name="ChoiceProcessing">АвторыАвторОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="АвторыАвторSAMlogin" id="17">
+					<DataPath>Объект.Авторы.Автор.SAMlogin</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Логин</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="АвторыАвторSAMloginКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="АвторыАвторSAMloginРасширеннаяПодсказка" id="19"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КурсыСДО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.Авторы">
+					<Column name="АвторБезЛогина" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Автор без логина</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+	</Attributes>
+</Form>

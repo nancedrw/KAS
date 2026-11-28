@@ -1,0 +1,541 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаВыгрузитьВXML" id="80">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ВыгрузитьВXML</CommandName>
+				<ExtendedTooltip name="ФормаВыгрузитьВXMLРасширеннаяПодсказка" id="81"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnSaveDataInSettingsAtServer">ПриСохраненииДанныхВНастройкахНаСервере</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="OnLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="КаталогСохранения" id="1">
+			<DataPath>КаталогСохранения</DataPath>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="КаталогСохраненияКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КаталогСохраненияРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="StartChoice">КаталогСохраненияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ИмяФайлаXML" id="4">
+			<DataPath>ИмяФайлаXML</DataPath>
+			<ContextMenu name="ИмяФайлаXMLКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ИмяФайлаXMLРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Период" id="7">
+			<DataPath>Период</DataPath>
+			<ContextMenu name="ПериодКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="OnChange">ПериодПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаНастройки" id="85">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="86"/>
+			<ChildItems>
+				<CheckBoxField name="ПроверитьПаспорт" id="106">
+					<DataPath>ПроверитьПаспорт</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроверитьПаспортКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="ПроверитьПаспортРасширеннаяПодсказка" id="108"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПроверитьСНИЛС" id="112">
+					<DataPath>ПроверитьСНИЛС</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроверитьСНИЛСКонтекстноеМеню" id="113"/>
+					<ExtendedTooltip name="ПроверитьСНИЛСРасширеннаяПодсказка" id="114"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПроверитьПриказ" id="109">
+					<DataPath>ПроверитьПриказ</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроверитьПриказКонтекстноеМеню" id="110"/>
+					<ExtendedTooltip name="ПроверитьПриказРасширеннаяПодсказка" id="111"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗаменятьПустыеЗначенияПробелом" id="90">
+					<DataPath>ЗаменятьПустыеЗначенияПробелом</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаменятьПустыеЗначенияПробеломКонтекстноеМеню" id="91"/>
+					<ExtendedTooltip name="ЗаменятьПустыеЗначенияПробеломРасширеннаяПодсказка" id="92"/>
+				</CheckBoxField>
+				<InputField name="КоличествоОшибок" id="125">
+					<DataPath>КоличествоОшибок</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Если указано 0, то будут выводиться все ошибки.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="КоличествоОшибокКонтекстноеМеню" id="126"/>
+					<ExtendedTooltip name="КоличествоОшибокРасширеннаяПодсказка" id="127"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОтбор" id="78">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа отбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ГруппаОтборРасширеннаяПодсказка" id="79"/>
+			<ChildItems>
+				<Table name="СтудентыОтбор" id="65">
+					<Representation>Tree</Representation>
+					<Autofill>true</Autofill>
+					<Width>60</Width>
+					<InitialTreeView>ExpandAllLevels</InitialTreeView>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>Студенты.Filter</DataPath>
+					<ViewMode>All</ViewMode>
+					<SettingsNamedItemDetailedRepresentation>false</SettingsNamedItemDetailedRepresentation>
+					<ContextMenu name="СтудентыОтборКонтекстноеМеню" id="66"/>
+					<AutoCommandBar name="СтудентыОтборКоманднаяПанель" id="67"/>
+					<ExtendedTooltip name="СтудентыОтборРасширеннаяПодсказка" id="68"/>
+					<SearchStringAddition name="СтудентыОтборСтрокаПоиска" id="69">
+						<AdditionSource>
+							<Item>СтудентыОтбор</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СтудентыОтборСтрокаПоискаКонтекстноеМеню" id="70"/>
+						<ExtendedTooltip name="СтудентыОтборСтрокаПоискаРасширеннаяПодсказка" id="71"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СтудентыОтборСостояниеПросмотра" id="72">
+						<AdditionSource>
+							<Item>СтудентыОтбор</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СтудентыОтборСостояниеПросмотраКонтекстноеМеню" id="73"/>
+						<ExtendedTooltip name="СтудентыОтборСостояниеПросмотраРасширеннаяПодсказка" id="74"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СтудентыОтборУправлениеПоиском" id="75">
+						<AdditionSource>
+							<Item>СтудентыОтбор</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СтудентыОтборУправлениеПоискомКонтекстноеМеню" id="76"/>
+						<ExtendedTooltip name="СтудентыОтборУправлениеПоискомРасширеннаяПодсказка" id="77"/>
+					</SearchControlAddition>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Студенты" id="10">
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Студенты</DataPath>
+			<RowPictureDataPath>~Студенты.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СтудентыКонтекстноеМеню" id="11"/>
+			<AutoCommandBar name="СтудентыКоманднаяПанель" id="12"/>
+			<ExtendedTooltip name="СтудентыРасширеннаяПодсказка" id="13"/>
+			<SearchStringAddition name="СтудентыСтрокаПоиска" id="14">
+				<AdditionSource>
+					<Item>Студенты</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СтудентыСтрокаПоискаКонтекстноеМеню" id="15"/>
+				<ExtendedTooltip name="СтудентыСтрокаПоискаРасширеннаяПодсказка" id="16"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СтудентыСостояниеПросмотра" id="17">
+				<AdditionSource>
+					<Item>Студенты</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СтудентыСостояниеПросмотраКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="СтудентыСостояниеПросмотраРасширеннаяПодсказка" id="19"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СтудентыУправлениеПоиском" id="20">
+				<AdditionSource>
+					<Item>Студенты</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СтудентыУправлениеПоискомКонтекстноеМеню" id="21"/>
+				<ExtendedTooltip name="СтудентыУправлениеПоискомРасширеннаяПодсказка" id="22"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СтудентыВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СтудентыСтудент" id="53">
+					<DataPath>Студенты.Студент</DataPath>
+					<ContextMenu name="СтудентыСтудентКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="СтудентыСтудентРасширеннаяПодсказка" id="55"/>
+				</LabelField>
+				<ColumnGroup name="СтудентыГруппа1" id="115">
+					<ExtendedTooltip name="СтудентыГруппа1РасширеннаяПодсказка" id="116"/>
+					<ChildItems>
+						<LabelField name="СтудентыОрганизация" id="38">
+							<DataPath>Студенты.Организация</DataPath>
+							<ContextMenu name="СтудентыОрганизацияКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="СтудентыОрганизацияРасширеннаяПодсказка" id="40"/>
+						</LabelField>
+						<LabelField name="СтудентыМестоОбучения" id="32">
+							<DataPath>Студенты.МестоОбучения</DataPath>
+							<ContextMenu name="СтудентыМестоОбученияКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="СтудентыМестоОбученияРасширеннаяПодсказка" id="34"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СтудентыГруппа2" id="117">
+					<ExtendedTooltip name="СтудентыГруппа2РасширеннаяПодсказка" id="118"/>
+					<ChildItems>
+						<LabelField name="СтудентыУчебныйГод" id="56">
+							<DataPath>Студенты.УчебныйГод</DataPath>
+							<ContextMenu name="СтудентыУчебныйГодКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="СтудентыУчебныйГодРасширеннаяПодсказка" id="58"/>
+						</LabelField>
+						<LabelField name="СтудентыКурс" id="29">
+							<DataPath>Студенты.Курс</DataPath>
+							<ContextMenu name="СтудентыКурсКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="СтудентыКурсРасширеннаяПодсказка" id="31"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="СтудентыАкадемическаяГруппа" id="23">
+					<DataPath>Студенты.АкадемическаяГруппа</DataPath>
+					<ContextMenu name="СтудентыАкадемическаяГруппаКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="СтудентыАкадемическаяГруппаРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<ColumnGroup name="СтудентыГруппа3" id="119">
+					<ExtendedTooltip name="СтудентыГруппа3РасширеннаяПодсказка" id="120"/>
+					<ChildItems>
+						<LabelField name="СтудентыКвалификация" id="26">
+							<DataPath>Студенты.Квалификация</DataPath>
+							<ContextMenu name="СтудентыКвалификацияКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="СтудентыКвалификацияРасширеннаяПодсказка" id="28"/>
+						</LabelField>
+						<LabelField name="СтудентыПрограммаОбучения" id="44">
+							<DataPath>Студенты.ПрограммаОбучения</DataPath>
+							<ContextMenu name="СтудентыПрограммаОбученияКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="СтудентыПрограммаОбученияРасширеннаяПодсказка" id="46"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СтудентыГруппа4" id="121">
+					<ExtendedTooltip name="СтудентыГруппа4РасширеннаяПодсказка" id="122"/>
+					<ChildItems>
+						<LabelField name="СтудентыОсновыОбучения" id="41">
+							<DataPath>Студенты.ОсновыОбучения</DataPath>
+							<ContextMenu name="СтудентыОсновыОбученияКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="СтудентыОсновыОбученияРасширеннаяПодсказка" id="43"/>
+						</LabelField>
+						<LabelField name="СтудентыФормыОбучения" id="59">
+							<DataPath>Студенты.ФормыОбучения</DataPath>
+							<ContextMenu name="СтудентыФормыОбученияКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="СтудентыФормыОбученияРасширеннаяПодсказка" id="61"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="СтудентыГруппа5" id="123">
+					<ExtendedTooltip name="СтудентыГруппа5РасширеннаяПодсказка" id="124"/>
+					<ChildItems>
+						<LabelField name="СтудентыНаправление" id="35">
+							<DataPath>Студенты.Направление</DataPath>
+							<ContextMenu name="СтудентыНаправлениеКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="СтудентыНаправлениеРасширеннаяПодсказка" id="37"/>
+						</LabelField>
+						<LabelField name="СтудентыСпециализация" id="47">
+							<DataPath>Студенты.Специализация</DataPath>
+							<ContextMenu name="СтудентыСпециализацияКонтекстноеМеню" id="48"/>
+							<ExtendedTooltip name="СтудентыСпециализацияРасширеннаяПодсказка" id="49"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="СтудентыСтатусУчащегося" id="50">
+					<DataPath>Студенты.СтатусУчащегося</DataPath>
+					<ContextMenu name="СтудентыСтатусУчащегосяКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="СтудентыСтатусУчащегосяРасширеннаяПодсказка" id="52"/>
+				</LabelField>
+				<CheckBoxField name="СтудентыИнвалид" id="82">
+					<DataPath>Студенты.Инвалид</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СтудентыИнвалидКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="СтудентыИнвалидРасширеннаяПодсказка" id="84"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ВыгрузкаВГИСКонтингент</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Студенты" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Студенты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>Студенты.ФизЛицо</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	is_СтудентыСрезПоследних.Организация КАК Организация,
+	is_СтудентыСрезПоследних.Студент КАК Студент,
+	Студенты.ФизЛицо КАК ФизЛицо,
+	is_СтудентыСрезПоследних.СтатусУчащегося КАК СтатусУчащегося,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа КАК АкадемическаяГруппа,
+	is_СтудентыСрезПоследних.ФормыОбучения КАК ФормыОбучения,
+	is_СтудентыСрезПоследних.ОсновыОбучения КАК ОсновыОбучения,
+	is_СтудентыСрезПоследних.Направление КАК Направление,
+	is_СтудентыСрезПоследних.Специализация КАК Специализация,
+	is_СтудентыСрезПоследних.Квалификация КАК Квалификация,
+	is_СтудентыСрезПоследних.Курс КАК Курс,
+	is_СтудентыСрезПоследних.УчебныйГод КАК УчебныйГод,
+	is_СтудентыСрезПоследних.МестоОбучения КАК МестоОбучения,
+	is_СтудентыСрезПоследних.ПрограммаОбучения КАК ПрограммаОбучения,
+	ЛьготыСтудентов.КатегорияЛьготы = &amp;КатегорияИнвалид КАК Инвалид
+ИЗ
+	РегистрСведений.is_Студенты.СрезПоследних(&amp;Период, ) КАК is_СтудентыСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.is_Студенты КАК Студенты
+		ПО is_СтудентыСрезПоследних.Студент = Студенты.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЛьготыФизЛица.СрезПоследних КАК ЛьготыФизЛицаСрезПоследних
+		ПО (Студенты.ФизЛицо = ЛьготыФизЛицаСрезПоследних.ФизЛицо)
+			И (ЛьготыФизЛицаСрезПоследних.ДатаОкончания &gt;= &amp;ПериодПо)
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ЛьготыСтудентов КАК ЛьготыСтудентов
+		ПО (ЛьготыФизЛицаСрезПоследних.Льгота = ЛьготыСтудентов.Ссылка)</QueryText>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">МестоОбучения</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">УчебныйГод</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Курс</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Квалификация</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="Период" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИмяФайлаXML" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя файла XML</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КаталогСохранения" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каталог сохранения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<Save>
+				<Field>КаталогСохранения</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроверитьПриказ" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не выгружать в файл приказ, если не заполнены реквизиты (канцелярский номер и дата)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ПроверитьПриказ</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроверитьСНИЛС" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не выгружать без СНИЛС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ПроверитьСНИЛС</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроверитьПаспорт" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не выгружать без паспортных данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ПроверитьПаспорт</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ЗаменятьПустыеЗначенияПробелом" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заменять пустые строковые значения пробелом</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ЗаменятьПустыеЗначенияПробелом</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="КоличествоОшибок" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество выводимых ошибок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыгрузитьВXML" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить в XML</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить ВXML</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыгрузитьВXML</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

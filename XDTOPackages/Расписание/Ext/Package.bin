@@ -1,0 +1,520 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.rasp-package.org">
+	<objectType name="СписокУчебныхГодов">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="УчебныеГоды" type="d3p1:ЭлементУчебногоГода" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+	<objectType name="ЭлементУчебногоГода" sequenced="false">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="ДатаПервыйГод" type="xs:dateTime"/>
+		<property name="ДатаВторойГод" type="xs:dateTime"/>
+	</objectType>
+	<objectType name="СписокОрганизаций">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Организации" type="d3p1:ЭлементОрганизации" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+	<objectType name="ЭлементОрганизации" sequenced="false">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокФакультетов">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Факультеты" type="d3p1:ЭлементФакультета" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементФакультета">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокКафедр">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Кафедры" type="d3p1:ЭлементКафедры" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементКафедры">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокФормОбучения">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ФормыОбучения" type="d3p1:ЭлементФормыОбучения" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементФормыОбучения">
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокУровнейПодготовки">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="УровниПодготовки" type="d3p1:ЭлементУровняПодготовки" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементУровняПодготовки">
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокДисциплин">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Дисциплины" type="d3p1:ЭлементДисциплины" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементДисциплины">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="Вид" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокВидовЗанятий">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ВидыЗанятий" type="d3p1:ЭлементВидаЗанятия" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементВидаЗанятия">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="Аттестация" type="xs:boolean"/>
+	</objectType>
+	<objectType name="ДанныеОрганизации">
+		<property name="ЗанятияТолькоПарами" type="xs:boolean"/>
+		<property name="Недель" type="xs:unsignedByte"/>
+		<property name="Дней" type="xs:unsignedByte"/>
+		<property name="Занятий" type="xs:unsignedByte"/>
+		<property name="Модулей" type="xs:unsignedByte"/>
+	</objectType>
+	<objectType name="СписокУчебныхПланов">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="УчебныеПланы" type="d3p1:ЭлементУчебногоПлана" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементУчебногоПлана">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="График" type="d3p1:ЗаписьГрафикаУчебногоПлана" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="План" type="d3p1:ЗаписьПланаУчебногоПлана" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property name="НаправлениеПодготовки" type="xs:string"/>
+		<property name="Профиль" type="xs:string"/>
+		<property name="Квалификация" type="xs:string"/>
+		<property name="ГодПоступления" type="xs:string"/>
+		<property name="ОбразовательнаяПрограмма" type="xs:string" nillable="true"/>
+		<property name="КодОбразовательнойПрограммы" type="xs:string" nillable="true"/>
+	</objectType>
+	<objectType name="ЗаписьГрафикаУчебногоПлана">
+		<property name="Семестр" type="xs:unsignedByte"/>
+		<property name="ДатаНачала" type="xs:date"/>
+		<property name="ДатаОкончания" type="xs:date"/>
+		<property name="Аттестация" type="xs:boolean"/>
+	</objectType>
+	<objectType name="ЗаписьПланаУчебногоПлана">
+		<property name="Семестр" type="xs:unsignedByte"/>
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="ВидЗанятия" type="xs:string"/>
+		<property name="Объем" type="xs:double"/>
+		<property name="Кафедра" type="xs:string" nillable="true"/>
+		<property name="ЦиклДисциплин" type="xs:string"/>
+		<property name="ТипКомпонента" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Компонент" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ДисциплинаБазового" type="xs:string"/>
+		<property name="ОбобщающаяДисциплина" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокПреподавателей">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Преподаватели" type="d3p1:ЭлементПреподавателя" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементПреподавателя">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ФизЛицо" type="d3p1:ЭлементФизЛица"/>
+		<property name="МаксЗанятийВДень" type="xs:unsignedInt"/>
+		<property name="ВнештатныйСотрудник" type="xs:boolean"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Доступность" type="d3p1:ЗаписьДоступностиПреподавателя" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Кафедры" type="d3p1:СписокКафедр" lowerBound="0" nillable="true"/>
+		<property name="Должность" type="xs:string" nillable="true"/>
+		<property name="SAMlogin" type="xs:string"/>
+		<property name="ЭлПочта" type="xs:string"/>
+		<property name="UID_ФизЛицаЗКГУ" type="xs:string"/>
+	</objectType>
+	<objectType name="ЗаписьДоступностиПреподавателя">
+		<property name="Неделя" type="xs:unsignedInt"/>
+		<property name="День" type="xs:unsignedInt"/>
+		<property name="Занятие" type="xs:unsignedInt"/>
+		<property name="Модуль" type="xs:unsignedInt"/>
+	</objectType>
+	<objectType name="ЭлементФизЛица">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокАкадемическихГрупп">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="АкадемическиеГруппы" type="d3p1:ЭлементАкадемическойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементАкадемическойГруппы">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="ВидГруппы" type="xs:unsignedInt"/>
+		<property name="УчебныйПлан" type="xs:string"/>
+		<property name="Семестр" type="xs:unsignedByte"/>
+		<property name="Факультет" type="xs:string"/>
+		<property name="УровеньПодготовки" type="xs:string"/>
+		<property name="Количество" type="xs:unsignedInt"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ЗависимыеГруппы" type="d3p1:ЗаписьАкадемическойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="АкадемическиеГруппы" type="d3p1:ЗаписьАкадемическойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Старосты" type="d3p1:СтаростаАкадемическойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЗаписьАкадемическойГруппы">
+		<property name="Группа" type="xs:string"/>
+		<property name="Количество" type="xs:unsignedInt"/>
+	</objectType>
+	<objectType name="СтаростаАкадемическойГруппы">
+		<property name="АкадемическойГруппы" type="xs:string"/>
+		<property name="Студент" type="xs:string"/>
+		<property name="Заместитель" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокУчебныхГрупп">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="УчебныеГруппы" type="d3p1:ЭлементУчебнойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементУчебнойГруппы">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УчебныйГод" type="xs:string"/>
+		<property name="Факультет" type="xs:string"/>
+		<property name="ФормаОбучения" type="xs:string"/>
+		<property name="УровеньПодготовки" type="xs:string"/>
+		<property name="ЧетныйСеместр" type="xs:boolean"/>
+		<property name="Модуль" type="xs:unsignedByte"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="УчебныеНазначения" type="d3p1:ЗаписьУчебногоНазначения" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Группы" type="d3p1:ЗаписьАкадемическойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ПараллельныеУГ" type="d3p1:ЗаписьУчебнойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЗаписьУчебногоНазначения">
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="ВидЗанятия" type="xs:string"/>
+		<property name="Преподаватель" type="xs:string"/>
+		<property name="Кафедра" type="xs:string"/>
+		<property name="ОбъемВНеделю" type="xs:unsignedInt"/>
+		<property name="Объем" type="xs:unsignedInt"/>
+	</objectType>
+	<objectType name="ЗаписьУчебнойГруппы">
+		<property name="Группа" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокДатДисциплин">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ДатыДисциплин" type="d3p1:ЗаписьДатДисциплин" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЗаписьДатДисциплин">
+		<property name="Курс" type="xs:unsignedByte"/>
+		<property name="Семестр" type="xs:unsignedByte"/>
+		<property name="ТипГруппы" type="xs:unsignedByte"/>
+		<property name="АкадемическаяГруппа" type="xs:string"/>
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="ВидЗанятия" type="xs:string"/>
+		<property name="Аттестация" type="xs:boolean"/>
+		<property name="Преподаватель" type="xs:string"/>
+		<property name="ВнештатныйСотрудник" type="xs:boolean"/>
+		<property name="Дата" type="xs:date"/>
+	</objectType>
+	<objectType name="СписокФактическойНагрузки">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ФактическаяНагрузка" type="d3p1:ЭлементФактическойНагрузки" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементФактическойНагрузки">
+		<property name="УчебнаяГруппа" type="xs:string"/>
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="ВидЗанятия" type="xs:string"/>
+		<property name="Аттестация" type="xs:boolean"/>
+		<property name="Преподаватель" type="xs:string"/>
+		<property name="ВнештатныйСотрудник" type="xs:boolean"/>
+		<property name="Кафедра" type="xs:string"/>
+		<property name="ОбъемЗанятий" type="xs:unsignedInt"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Группы" type="d3p1:ЗаписьАкадемическойГруппы" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property name="ДатаПроведения" type="xs:dateTime"/>
+		<property name="СовместныйКурс" type="xs:boolean"/>
+		<property name="Аудитория" type="xs:string" lowerBound="1" upperBound="1" nillable="true"/>
+		<property name="ВремяНачалаЗанятия" type="xs:dateTime"/>
+		<property name="ВремяОкончанияЗанятия" type="xs:dateTime"/>
+		<property name="МестоОбучения" type="xs:string"/>
+	</objectType>
+	<objectType name="МестаОбученияСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="МестаОбучения" type="d3p1:МестоОбученияЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="МестоОбученияЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="ЭтоГруппа" type="xs:boolean"/>
+		<property name="Родитель" type="xs:string" nillable="true"/>
+		<property name="ГоловноеПодразделение" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="КодМестаОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ВидМестаОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="УчащиесяСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Учащиеся" type="d3p1:УчащиесяЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="УчащиесяЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="МестоОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="АкадемическаяГруппа" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="УчебныйПлан" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ФормаОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="УровеньПодготовки" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="УчебныйГод" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НомерКурса" type="xs:byte" nillable="true"/>
+		<property name="СтатусУчащегося" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Направление" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Профиль" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Квалификация" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="НаправленияПодготовкиСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="НаправленияПодготовки" type="d3p1:НаправленияПодготовкиЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="НаправленияПодготовкиЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="ПрофилиИСпециализацииСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ПрофилиИСпециализации" type="d3p1:ПрофилиИСпециализацииЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ПрофилиИСпециализацииЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="Направление" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="ЦиклыДисциплинСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ЦиклыДисциплин" type="d3p1:ЦиклыДисциплинЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЦиклыДисциплинЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+	</objectType>
+	<objectType name="КомпонентыОбразовательнойПрограммыСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="КомпонентыОбразовательнойПрограммы" type="d3p1:КомпонентыОбразовательнойПрограммыЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="КомпонентыОбразовательнойПрограммыЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="Префикс" type="xs:string"/>
+		<property name="ИтоговыйКомпонент" type="xs:string"/>
+		<property name="Порядок" type="xs:unsignedInt"/>
+		<property name="ПризнакПредопределенности" type="xs:string"/>
+		<property name="Профиль" type="xs:string"/>
+	</objectType>
+	<objectType name="ПериодыПланированияСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ПериодыПланирования" type="d3p1:ПериодыПланированияЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ПериодыПланированияЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УчебныйГод" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ЧетныйСеместр" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="ДатаНачала" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="ДатаНачалаСессии" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="ДатаОкончания" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="НачальнаяНеделя" type="xs:byte" lowerBound="0" nillable="true"/>
+		<property name="ПорядокНачальнойНедели" type="xs:byte" nillable="true"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ЦиклУП" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НомерЦиклаУП" type="xs:byte" lowerBound="0" nillable="true"/>
+		<property name="УИДОрганизации" type="xs:string"/>
+	</objectType>
+	<objectType name="ПланируемыеПотокиСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ПланируемыеПотоки" type="d3p1:ПланируемыеПотокиЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ПланируемыеПотокиЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="АкадемическаяГруппа" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Количество" type="xs:int" lowerBound="0" nillable="true"/>
+		<property name="МестоОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Организация" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ПериодПланирования" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Семестр" type="xs:byte" lowerBound="0" nillable="true"/>
+		<property name="УровеньПодготовки" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="УчебныйПлан" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ФормаОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="СоставУчебнойГруппыЭлемент">
+		<property name="ТипСостава" type="xs:string"/>
+		<property name="Студент" type="xs:string" nillable="true"/>
+		<property name="ПланируемыйПоток" type="xs:string" nillable="true"/>
+		<property name="Количество" type="xs:int"/>
+	</objectType>
+	<objectType name="ЗависимостиУчебнойГруппыЭлемент">
+		<property name="ЗависимаяГруппаРасписания" type="xs:string"/>
+		<property name="ГруппаРасписания" type="xs:string"/>
+	</objectType>
+	<objectType name="УчебныеГруппыСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="УчебныеГруппы" type="d3p1:УчебныеГруппыЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="УчебныеГруппыЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="ПериодПланирования" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="МестоОбучения" type="xs:string"/>
+		<property name="ФормаОбучения" type="xs:string"/>
+		<property name="УровеньПодготовки" type="xs:string"/>
+		<property name="УчебныйГод" type="xs:string"/>
+		<property name="ЧетныйСеместр" type="xs:boolean"/>
+		<property name="Модуль" type="xs:unsignedByte" nillable="false"/>
+		<property name="Комментарий" type="xs:string"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Состав" type="d3p1:СоставУчебнойГруппыЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Зависимости" type="d3p1:ЗависимостиУчебнойГруппыЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property name="АттестационнаяВедомость" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="НагрузкаСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Нагрузка" type="d3p1:НагрузкаЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="НагрузкаЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Владелец" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="МестоОбучения" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Кафедра" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ПериодПланирования" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Дисциплина" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ВидЗанятия" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Нагрузка" type="xs:float"/>
+		<property name="НагрузкаПоНормам" type="xs:float" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="НагрузкаПреподавателей" type="d3p1:НагрузкаПреподавателейСписок" lowerBound="0" nillable="true"/>
+		<property name="УИДРасчетНагрузки" type="xs:string" nillable="true"/>
+	</objectType>
+	<objectType name="НагрузкаПреподавателейСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="НагрузкаПреподавателей" type="d3p1:НагрузкаПреподавателейЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="НагрузкаПреподавателейЭлемент">
+		<property name="Преподаватель" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Нагрузка" type="xs:float"/>
+		<property name="НагрузкаПоНормам" type="xs:float" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="КвалификацииСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Квалификации" type="d3p1:КвалификацияЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="КвалификацияЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="ЭтоДПО" type="xs:boolean"/>
+		<property name="УровеньОбразования" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="УровеньПодготовки" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="СписокАттестационныхВедомостей">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="АттестационныеВедомости" type="d3p1:ЭлементАттестационнойВедомости" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементАттестационнойВедомости">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="АкадемическаяГруппа" type="xs:string"/>
+		<property name="УчебнаяГруппа" type="xs:string"/>
+		<property name="МестоОбучения" type="xs:string"/>
+		<property name="ГодОбучения" type="xs:string"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Оценки" type="d3p1:ОценкиПересдачСписок" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ОценкиПересдачСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Оценки" type="d3p1:ОценкиПересдачЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ОценкиПересдачЭлемент">
+		<property name="Студент" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НомерЗачетки" type="xs:string"/>
+		<property name="Оценка" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ТерриторияЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="КраткоеНаименование" type="xs:string" nillable="true"/>
+		<property name="Владелец" type="xs:string" nillable="false"/>
+		<property name="Комментарий" type="xs:string" nillable="true"/>
+		<property name="ВнешняяТерритория" type="xs:boolean"/>
+		<property name="ВидВладенияОбъектом" type="xs:string" nillable="true"/>
+		<property name="ВидДокументаПравНаОбъект" type="xs:string" nillable="true"/>
+		<property name="ВидДокументаПравНаОбъектНаименование" type="xs:string" nillable="true"/>
+		<property name="КадастровыйИлиУсловныйНомерОбъектаНедвижимости" type="xs:string" nillable="true"/>
+		<property name="НомерЗаписиРегистрацииВЕГРН" type="xs:string" nillable="true"/>
+		<property name="СЭЗНомер" type="xs:string" nillable="true"/>
+		<property name="СЭЗДата" type="xs:dateTime" nillable="true"/>
+		<property name="СЭЗКемВыдано" type="xs:string" nillable="true"/>
+		<property name="ЗОСТПБНомер" type="xs:string" nillable="true"/>
+		<property name="ЗОСТПБДата" type="xs:dateTime" nillable="true"/>
+		<property name="ЗОСТПБКемВыдано" type="xs:string" nillable="true"/>
+		<property name="Адрес" type="xs:string" nillable="true"/>
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Характеристики" type="d3p1:ХарактеристикаЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ТерриторииСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Территории" type="d3p1:ТерриторияЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="АудиторияЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="КраткоеНаименование" type="xs:string" nillable="true"/>
+		<property name="Владелец" type="xs:string" nillable="false"/>
+		<property name="Комментарий" type="xs:string" nillable="true"/>
+		<property name="НеИспользуется" type="xs:boolean"/>
+		<property name="Вместимость" type="xs:unsignedInt" lowerBound="0" nillable="true"/>
+		<property name="ТолькоЗаданныеСпециализации" type="xs:boolean"/>
+		<property name="Категория" type="xs:string" nillable="true"/>
+		<property name="КатегорияНаименование" type="xs:string" nillable="true"/>
+		<property name="КатегорияИмяПредопределенныхДанных" type="xs:string" nillable="true"/>
+		<property name="СпецКатегория" type="xs:string" nillable="true"/>
+		<property name="СпецКатегорияНаименование" type="xs:string" nillable="true"/>
+		<property name="КатегорияСК" type="xs:string" nillable="true"/>
+		<property name="КатегорияСКНаименование" type="xs:string" nillable="true"/>
+		<property name="КатегорияСКИмяПредопределенныхДанных" type="xs:string" nillable="true"/>
+		<property name="Подкатегория" type="xs:string" nillable="true"/>
+		<property name="ПодкатегорияНаименование" type="xs:string" nillable="true"/>
+		<property name="ПодкатегорияОт" type="xs:unsignedInt" lowerBound="0" nillable="true"/>
+		<property name="ПодкатегорияДо" type="xs:unsignedInt" lowerBound="0" nillable="true"/>
+		<property name="Этаж" type="xs:unsignedInt" lowerBound="0" nillable="true"/>
+		<property name="НомерПоПлану" type="xs:unsignedInt" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="АудиторииСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="Аудитории" type="d3p1:АудиторияЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ХарактеристикаЭлемент">
+		<property name="Характеристика" type="xs:string"/>
+		<property name="Значение" type="xs:string"/>
+	</objectType>
+	<objectType name="ОбразовательнаяПрограммаЭлемент">
+		<property name="УИД" type="xs:string"/>
+		<property name="Код" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="Ответственный" type="xs:string" nillable="false"/>
+		<property name="Организация" type="xs:string" nillable="true"/>
+		<property name="МестоОбучения" type="xs:string" nillable="true"/>
+		<property name="ФормаОбучения" type="xs:string" nillable="true"/>
+		<property name="Квалификация" type="xs:string" nillable="true"/>
+		<property name="УровеньПодготовки" type="xs:string" nillable="true"/>
+		<property name="Профиль" type="xs:string" nillable="true"/>
+		<property name="Доверенные" type="xs:string" nillable="true"/>
+	</objectType>
+	<objectType name="ОбразовательныеПрограммыСписок">
+		<property xmlns:d3p1="http://www.rasp-package.org" name="ОбразовательныеПрограммы" type="d3p1:ОбразовательнаяПрограммаЭлемент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+</package>

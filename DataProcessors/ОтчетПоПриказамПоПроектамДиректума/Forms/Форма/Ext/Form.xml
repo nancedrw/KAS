@@ -1,0 +1,585 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаВывестиСписок" id="44">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.Результат.StandardCommand.OutputList</CommandName>
+				<ExtendedTooltip name="ФормаВывестиСписокРасширеннаяПодсказка" id="45"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<InputField name="ВидПриказа" id="46">
+			<DataPath>ВидПриказа</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Приказ о зачислении</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Приказ об отчислении</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Приказ на изменения</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Приказ произвольный</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Приказ о допуске к ГИА и ИА ДПО</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Приказ о назначении тем курсовых/выпускных работ</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:string">Изменение ФИО</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ВидПриказаКонтекстноеМеню" id="47"/>
+			<ExtendedTooltip name="ВидПриказаРасширеннаяПодсказка" id="48"/>
+		</InputField>
+		<InputField name="Проект" id="57">
+			<DataPath>Проект</DataPath>
+			<ContextMenu name="ПроектКонтекстноеМеню" id="58"/>
+			<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="59"/>
+		</InputField>
+		<Button name="Сформировать" id="49">
+			<Type>UsualButton</Type>
+			<DefaultButton>true</DefaultButton>
+			<CommandName>Form.Command.Сформировать</CommandName>
+			<TextColor>#FFFFFF</TextColor>
+			<BackColor>#8D1E1F</BackColor>
+			<ExtendedTooltip name="СформироватьРасширеннаяПодсказка" id="50"/>
+		</Button>
+		<Table name="Результат" id="1">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Результат</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="РезультатКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="РезультатКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="РезультатРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="РезультатСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Результат</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РезультатСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="РезультатСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="РезультатСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>Результат</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РезультатСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="РезультатСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="РезультатУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>Результат</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="РезультатУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="РезультатУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="РезультатУчебныйГод" id="14">
+					<DataPath>Результат.УчебныйГод</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатУчебныйГодКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="РезультатУчебныйГодРасширеннаяПодсказка" id="16"/>
+				</InputField>
+				<InputField name="РезультатОрганизация" id="17">
+					<DataPath>Результат.Организация</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатОрганизацияКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="РезультатОрганизацияРасширеннаяПодсказка" id="19"/>
+				</InputField>
+				<InputField name="РезультатМестоОбучения" id="20">
+					<DataPath>Результат.МестоОбучения</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатМестоОбученияКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="РезультатМестоОбученияРасширеннаяПодсказка" id="22"/>
+				</InputField>
+				<InputField name="РезультатСсылка" id="51">
+					<DataPath>Результат.Ссылка</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приказ</v8:content>
+						</v8:item>
+					</Title>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатСсылкаКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="РезультатСсылкаРасширеннаяПодсказка" id="53"/>
+				</InputField>
+				<InputField name="РезультатВидПриказа" id="23">
+					<DataPath>Результат.ВидПриказа</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатВидПриказаКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="РезультатВидПриказаРасширеннаяПодсказка" id="25"/>
+				</InputField>
+				<InputField name="РезультатВидОперации" id="26">
+					<DataPath>Результат.ВидОперации</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатВидОперацииКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="РезультатВидОперацииРасширеннаяПодсказка" id="28"/>
+				</InputField>
+				<InputField name="РезультатНомер" id="29">
+					<DataPath>Результат.Номер</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатНомерКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="РезультатНомерРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<InputField name="РезультатРегистрационныйНомер" id="32">
+					<DataPath>Результат.РегистрационныйНомер</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатРегистрационныйНомерКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="РезультатРегистрационныйНомерРасширеннаяПодсказка" id="34"/>
+				</InputField>
+				<InputField name="РезультатДатаОт" id="35">
+					<DataPath>Результат.ДатаОт</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатДатаОтКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="РезультатДатаОтРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="РезультатСтатусДО" id="38">
+					<DataPath>Результат.СтатусДО</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатСтатусДОКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="РезультатСтатусДОРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="РезультатПроведен" id="54">
+					<DataPath>Результат.Проведен</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатПроведенКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="РезультатПроведенРасширеннаяПодсказка" id="56"/>
+				</InputField>
+				<InputField name="РезультатКоличествоОбучающихся" id="60">
+					<DataPath>Результат.КоличествоОбучающихся</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатКоличествоОбучающихсяКонтекстноеМеню" id="61"/>
+					<ExtendedTooltip name="РезультатКоличествоОбучающихсяРасширеннаяПодсказка" id="62"/>
+				</InputField>
+				<InputField name="РезультатСоглашение" id="69">
+					<DataPath>Результат.Соглашение</DataPath>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатСоглашениеКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="РезультатСоглашениеРасширеннаяПодсказка" id="71"/>
+				</InputField>
+				<InputField name="РезультатВидПрограммы" id="72">
+					<DataPath>Результат.ВидПрограммы</DataPath>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатВидПрограммыКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="РезультатВидПрограммыРасширеннаяПодсказка" id="74"/>
+				</InputField>
+				<InputField name="РезультатНачалоОбучения" id="63">
+					<DataPath>Результат.НачалоОбучения</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатНачалоОбученияКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="РезультатНачалоОбученияРасширеннаяПодсказка" id="65"/>
+				</InputField>
+				<InputField name="РезультатОкончаниеОбучения" id="66">
+					<DataPath>Результат.ОкончаниеОбучения</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатОкончаниеОбученияКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="РезультатОкончаниеОбученияРасширеннаяПодсказка" id="68"/>
+				</InputField>
+				<InputField name="РезультатСсылкаНаДиректум" id="41">
+					<DataPath>Результат.СсылкаНаДиректум</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleTextColor>#FFFFFF</TitleTextColor>
+					<TitleBackColor>#8D1E1F</TitleBackColor>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатСсылкаНаДиректумКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="РезультатСсылкаНаДиректумРасширеннаяПодсказка" id="43"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ОтчетПоПриказамПоПроектамДиректума</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Результат" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="УчебныйГод" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Учебный год</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.is_ГодОбучения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Организация" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+					</Type>
+				</Column>
+				<Column name="МестоОбучения" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Место обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.МестоОбучения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидПриказа" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид приказа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидОперации" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид операции</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Номер" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="РегистрационныйНомер" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Регистрационный номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОт" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата от</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="СтатусДО" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус ДО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СсылкаНаДиректум" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка на директум</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Ссылка" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ПриказОбОтчислении</v8:Type>
+						<v8:Type>cfg:DocumentRef.ПриказОЗачислении</v8:Type>
+						<v8:Type>cfg:DocumentRef.is_ПриказОНазначенииТемКурсовыхРабот</v8:Type>
+						<v8:Type>cfg:DocumentRef.ПриказНаИзменениеИПеревод</v8:Type>
+						<v8:Type>cfg:DocumentRef.ИзменениеФИО</v8:Type>
+						<v8:Type>cfg:DocumentRef.ПриказПроизвольный</v8:Type>
+						<v8:Type>cfg:DocumentRef.ПриказОДопускеИГА</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Проведен" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проведен</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоОбучающихся" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество обучающихся</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="НачалоОбучения" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Начало обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОкончаниеОбучения" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Окончание обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Соглашение" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Соглашение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СоглашенияПоГосударственнымПроектам</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидПрограммы" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид программы</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПрограммыОбучения</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ВидПриказа" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид приказа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Проект" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проект</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.rh_Проекты</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Сформировать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сформировать</Action>
+		</Command>
+	</Commands>
+</Form>

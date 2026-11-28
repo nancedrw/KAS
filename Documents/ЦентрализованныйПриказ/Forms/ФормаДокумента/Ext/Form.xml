@@ -1,0 +1,733 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="Печать" id="162">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="163"/>
+				<ChildItems>
+					<Button name="ФормаПечатьЦентрализованныйПриказ" id="164">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПечатьЦентрализованныйПриказ</CommandName>
+						<ExtendedTooltip name="ФормаПечатьЦентрализованныйПриказРасширеннаяПодсказка" id="165"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаИстории" id="189">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа истории</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа истории</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаИсторииРасширеннаяПодсказка" id="190"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаЗаголовок" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа заголовок</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа заголовок</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаЗаголовокРасширеннаяПодсказка" id="8"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="Дата" id="4">
+							<DataPath>Объект.Date</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата создания</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Left</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<Width>10</Width>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+						</InputField>
+						<InputField name="НомерПриказа" id="9">
+							<DataPath>Объект.НомерПриказа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>№ приказа</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Left</TitleLocation>
+							<Width>13</Width>
+							<ContextMenu name="НомерПриказаКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="НомерПриказаРасширеннаяПодсказка" id="11"/>
+						</InputField>
+						<InputField name="ДатаОТ" id="12">
+							<DataPath>Объект.ДатаОТ</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>от</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Left</TitleLocation>
+							<Width>9</Width>
+							<ContextMenu name="ДатаОТКонтекстноеМеню" id="13"/>
+							<ExtendedTooltip name="ДатаОТРасширеннаяПодсказка" id="14"/>
+						</InputField>
+						<InputField name="ВидПриказа" id="15">
+							<DataPath>Объект.ВидПриказа</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<DropListButton>false</DropListButton>
+							<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+							<ClearButton>true</ClearButton>
+							<OpenButton>false</OpenButton>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="ВидПриказаКонтекстноеМеню" id="16"/>
+							<ExtendedTooltip name="ВидПриказаРасширеннаяПодсказка" id="17"/>
+							<Events>
+								<Event name="OnChange">ВидПриказаПриИзменении</Event>
+								<Event name="StartChoice">ПолеСОтборомНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаПараметры" id="154">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Параметры</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа параметры</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<ExtendedTooltip name="ГруппаПараметрыРасширеннаяПодсказка" id="155"/>
+					<ChildItems>
+						<InputField name="УчебныйГод" id="21">
+							<DataPath>Объект.УчебныйГод</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<ContextMenu name="УчебныйГодКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="23"/>
+							<Events>
+								<Event name="OnChange">УчебныйГодПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Организация" id="24">
+							<DataPath>Объект.Организация</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="26"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Квалификация" id="180">
+							<DataPath>Квалификация</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="КвалификацияКонтекстноеМеню" id="181"/>
+							<ExtendedTooltip name="КвалификацияРасширеннаяПодсказка" id="182"/>
+							<Events>
+								<Event name="OnChange">КвалификацияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ИностранныеСтуденты" id="202">
+							<DataPath>Объект.ИностранныеСтуденты</DataPath>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Используйте для формирования приказа на иностранных студентов</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ИностранныеСтудентыКонтекстноеМеню" id="203"/>
+							<ExtendedTooltip name="ИностранныеСтудентыРасширеннаяПодсказка" id="204"/>
+							<Events>
+								<Event name="OnChange">ИностранныеСтудентыПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаЗаявкиНаЦентрализованныйПриказ" id="149">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявки на централизованный приказ</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа заявки на централизованный приказ</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаЗаявкиНаЦентрализованныйПриказРасширеннаяПодсказка" id="150"/>
+					<ChildItems>
+						<Table name="ЗаявкиНаЦентрализованныйПриказ" id="62">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ</DataPath>
+							<CommandSet>
+								<ExcludedCommand>Add</ExcludedCommand>
+								<ExcludedCommand>Change</ExcludedCommand>
+								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>EndEdit</ExcludedCommand>
+							</CommandSet>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ЗаявкиНаЦентрализованныйПриказКонтекстноеМеню" id="63"/>
+							<AutoCommandBar name="ЗаявкиНаЦентрализованныйПриказКоманднаяПанель" id="64">
+								<ChildItems>
+									<Button name="ЗаявкиНаЦентрализованныйПриказДобавитьСтрокуТЧ" id="120">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ДобавитьСтрокуТЧ</CommandName>
+										<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказДобавитьСтрокуТЧРасширеннаяПодсказка" id="121"/>
+									</Button>
+									<Button name="ЗаявкиНаЦентрализованныйПриказЗаполнитьСтрокиТЧ" id="122">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьСтрокиТЧ</CommandName>
+										<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказЗаполнитьСтрокиТЧРасширеннаяПодсказка" id="123"/>
+									</Button>
+									<Button name="ЗаявкиНаЦентрализованныйПриказОбновитьДанныеИзЗаявок" id="200">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОбновитьДанныеИзЗаявок</CommandName>
+										<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказОбновитьДанныеИзЗаявокРасширеннаяПодсказка" id="201"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказРасширеннаяПодсказка" id="65"/>
+							<SearchStringAddition name="ЗаявкиНаЦентрализованныйПриказСтрокаПоиска" id="66">
+								<AdditionSource>
+									<Item>ЗаявкиНаЦентрализованныйПриказ</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЗаявкиНаЦентрализованныйПриказСтрокаПоискаКонтекстноеМеню" id="67"/>
+								<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказСтрокаПоискаРасширеннаяПодсказка" id="68"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ЗаявкиНаЦентрализованныйПриказСостояниеПросмотра" id="69">
+								<AdditionSource>
+									<Item>ЗаявкиНаЦентрализованныйПриказ</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЗаявкиНаЦентрализованныйПриказСостояниеПросмотраКонтекстноеМеню" id="70"/>
+								<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказСостояниеПросмотраРасширеннаяПодсказка" id="71"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ЗаявкиНаЦентрализованныйПриказУправлениеПоиском" id="72">
+								<AdditionSource>
+									<Item>ЗаявкиНаЦентрализованныйПриказ</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ЗаявкиНаЦентрализованныйПриказУправлениеПоискомКонтекстноеМеню" id="73"/>
+								<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказУправлениеПоискомРасширеннаяПодсказка" id="74"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ЗаявкиНаЦентрализованныйПриказВыбор</Event>
+								<Event name="BeforeAddRow">ЗаявкиНаЦентрализованныйПриказПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">ЗаявкиНаЦентрализованныйПриказПередУдалением</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ЗаявкиНаЦентрализованныйПриказНомерСтроки" id="75">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.LineNumber</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказНомерСтрокиКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказНомерСтрокиРасширеннаяПодсказка" id="77"/>
+								</LabelField>
+								<LabelField name="ЗаявкиНаЦентрализованныйПриказЗаявка" id="78">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Заявка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<Hiperlink>true</Hiperlink>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказЗаявкаКонтекстноеМеню" id="79"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказЗаявкаРасширеннаяПодсказка" id="80"/>
+								</LabelField>
+								<LabelField name="ЗаявкиНаЦентрализованныйПриказОбучающийся" id="81">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Обучающийся</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<Hiperlink>true</Hiperlink>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказОбучающийсяКонтекстноеМеню" id="82"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказОбучающийсяРасширеннаяПодсказка" id="83"/>
+									<Events>
+										<Event name="OnChange">ЗаявкиНаЦентрализованныйПриказОбучающийсяПриИзменении</Event>
+									</Events>
+								</LabelField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказМестоОбучения" id="84">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.МестоОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказМестоОбученияКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказМестоОбученияРасширеннаяПодсказка" id="86"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказКвалификация" id="168">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Квалификация</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказКвалификацияКонтекстноеМеню" id="169"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказКвалификацияРасширеннаяПодсказка" id="170"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказis_НаправлениеКод" id="90">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.is_Направление.Code</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Шифр</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказis_НаправлениеКодКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказis_НаправлениеКодРасширеннаяПодсказка" id="92"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказis_Направление" id="117">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.is_Направление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Направление подготовки/Специальность</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказis_НаправлениеКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказis_НаправлениеРасширеннаяПодсказка" id="119"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказОбразовательнаяПрограмма" id="171">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.ОбразовательнаяПрограмма</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказОбразовательнаяПрограммаКонтекстноеМеню" id="172"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказОбразовательнаяПрограммаРасширеннаяПодсказка" id="173"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказФормаОбучения" id="102">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.ФормаОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказФормаОбученияКонтекстноеМеню" id="103"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказФормаОбученияРасширеннаяПодсказка" id="104"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказis_ОсновыОбучения" id="87">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.ОсноваОбучения</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказis_ОсновыОбученияКонтекстноеМеню" id="88"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказis_ОсновыОбученияРасширеннаяПодсказка" id="89"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказКурс" id="174">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Курс</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказКурсКонтекстноеМеню" id="175"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказКурсРасширеннаяПодсказка" id="176"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказОснование" id="183">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Основание</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказОснованиеКонтекстноеМеню" id="184"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказОснованиеРасширеннаяПодсказка" id="185"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказПричина" id="177">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Причина</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказПричинаКонтекстноеМеню" id="178"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказПричинаРасширеннаяПодсказка" id="179"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказЖелаемаяДатаВступления" id="191">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.ЖелаемаяДатаВступления</DataPath>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказЖелаемаяДатаВступленияКонтекстноеМеню" id="192"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказЖелаемаяДатаВступленияРасширеннаяПодсказка" id="193"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказГруппа" id="194">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Группа</DataPath>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказГруппаКонтекстноеМеню" id="195"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказГруппаРасширеннаяПодсказка" id="196"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказДоговор" id="197">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Договор</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказДоговорКонтекстноеМеню" id="198"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказДоговорРасширеннаяПодсказка" id="199"/>
+								</InputField>
+								<InputField name="ЗаявкиНаЦентрализованныйПриказГражданство" id="205">
+									<DataPath>Объект.ЗаявкиНаЦентрализованныйПриказ.Гражданство.НаименованиеПолное</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Гражданство</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ЗаявкиНаЦентрализованныйПриказГражданствоКонтекстноеМеню" id="206"/>
+									<ExtendedTooltip name="ЗаявкиНаЦентрализованныйПриказГражданствоРасширеннаяПодсказка" id="207"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Комментарий" id="186">
+					<DataPath>Объект.Комментарий</DataPath>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="187"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="188"/>
+				</InputField>
+				<UsualGroup name="Группа1" id="166">
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="167"/>
+					<ChildItems>
+						<InputField name="Подписант" id="124">
+							<DataPath>Объект.Подписант</DataPath>
+							<ContextMenu name="ПодписантКонтекстноеМеню" id="125"/>
+							<ExtendedTooltip name="ПодписантРасширеннаяПодсказка" id="126"/>
+							<Events>
+								<Event name="StartChoice">ПодписантНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<LabelField name="Ответственный" id="127">
+							<DataPath>Объект.Ответственный</DataPath>
+							<ContextMenu name="ОтветственныйКонтекстноеМеню" id="128"/>
+							<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="129"/>
+						</LabelField>
+						<InputField name="СпособСоздания" id="159">
+							<DataPath>Объект.СпособСоздания</DataPath>
+							<ContextMenu name="СпособСозданияКонтекстноеМеню" id="160"/>
+							<ExtendedTooltip name="СпособСозданияРасширеннаяПодсказка" id="161"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаУтвержденные" id="130">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа утвержденные</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа утвержденные</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаУтвержденныеРасширеннаяПодсказка" id="131"/>
+					<ChildItems>
+						<LabelField name="DIRECTUMHyperlink" id="135">
+							<DataPath>Объект.DIRECTUMHyperlink</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Directum</v8:content>
+								</v8:item>
+							</Title>
+							<Hiperlink>true</Hiperlink>
+							<ContextMenu name="DIRECTUMHyperlinkКонтекстноеМеню" id="136"/>
+							<ExtendedTooltip name="DIRECTUMHyperlinkРасширеннаяПодсказка" id="137"/>
+							<Events>
+								<Event name="Click">DIRECTUMHyperlinkНажатие</Event>
+							</Events>
+						</LabelField>
+						<InputField name="МаршрутСогласованияДиректум" id="138">
+							<DataPath>Объект.МаршрутСогласованияДиректум</DataPath>
+							<Enabled>false</Enabled>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="МаршрутСогласованияДиректумКонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="МаршрутСогласованияДиректумРасширеннаяПодсказка" id="140"/>
+						</InputField>
+						<InputField name="СтатусДО" id="132">
+							<DataPath>Объект.СтатусДО</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="СтатусДОКонтекстноеМеню" id="133"/>
+							<ExtendedTooltip name="СтатусДОРасширеннаяПодсказка" id="134"/>
+						</InputField>
+						<Button name="ПредварительныйПросмотр" id="141">
+							<Type>UsualButton</Type>
+							<Visible>false</Visible>
+							<Representation>Picture</Representation>
+							<CommandName>Form.Command.ПредварительныйПросмотр</CommandName>
+							<Picture>
+								<xr:Ref>StdPicture.SearchControl</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<ExtendedTooltip name="ПредварительныйПросмотрРасширеннаяПодсказка" id="142"/>
+						</Button>
+						<Button name="УстановитьНачальныйСтатусДО" id="143">
+							<Type>UsualButton</Type>
+							<Visible>false</Visible>
+							<Representation>Picture</Representation>
+							<CommandName>Form.Command.УстановитьНачальныйСтатусДО</CommandName>
+							<Picture>
+								<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<ExtendedTooltip name="УстановитьНачальныйСтатусДОРасширеннаяПодсказка" id="144"/>
+						</Button>
+						<Button name="ОтменитьСтатусДО" id="145">
+							<Type>UsualButton</Type>
+							<Visible>false</Visible>
+							<Representation>Picture</Representation>
+							<CommandName>Form.Command.ОтменитьСтатусДО</CommandName>
+							<Picture>
+								<xr:Ref>StdPicture.Stop</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<ExtendedTooltip name="ОтменитьСтатусДОРасширеннаяПодсказка" id="146"/>
+						</Button>
+						<Button name="RX_Выгрузить" id="147">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.RX_Выгрузить</CommandName>
+							<ExtendedTooltip name="RX_ВыгрузитьРасширеннаяПодсказка" id="148"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ЦентрализованныйПриказ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.ЗаявкиНаЦентрализованныйПриказ">
+					<Column name="Гражданство" id="4">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Гражданство</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>cfg:CatalogRef.КлассификаторСтранМира</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="Квалификация" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Квалификация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.КлассификаторКвалификаций</v8:Type>
+			</Settings>
+		</Attribute>
+		<Attribute name="ЕстьРольПолныеПрава" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть роль полные права</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПравоНаПроведениеЦентрализованныхПриказовБезПроверок" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Право на проведение централизованных приказов без проверок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ФормаТолькоПросмотр" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма только просмотр</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ДобавитьСтрокуТЧ" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить строку ТЧ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьСтрокуТЧ</Action>
+		</Command>
+		<Command name="ЗаполнитьСтрокиТЧ" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить строки ТЧ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьСтрокиТЧ</Action>
+		</Command>
+		<Command name="ПредварительныйПросмотр" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предварительный просмотр</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предварительный просмотр</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПредварительныйПросмотр</Action>
+		</Command>
+		<Command name="УстановитьНачальныйСтатусДО" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить начальный статус ДО</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить начальный статус ДО</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьНачальныйСтатусДО</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОтменитьСтатусДО" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить статус ДО</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить статус ДО</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтменитьСтатусДО</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="RX_Выгрузить" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>RX</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить в directum RX</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.RX_ОбщаяКартинка</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<Action>RX_Выгрузить</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ПечатьЦентрализованныйПриказ" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Централизованный приказ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать централизованный приказ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПечатьЦентрализованныйПриказ</Action>
+		</Command>
+		<Command name="ОбновитьДанныеИзЗаявок" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные из заявок</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбновитьДанныеИзЗаявок</Action>
+		</Command>
+	</Commands>
+</Form>

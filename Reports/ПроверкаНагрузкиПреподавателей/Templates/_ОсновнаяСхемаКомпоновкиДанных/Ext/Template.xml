@@ -1,0 +1,353 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Преподаватель</dataPath>
+			<field>Преподаватель</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВсегоЗанятий</dataPath>
+			<field>ВсегоЗанятий</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДоступенЗанятий</dataPath>
+			<field>ДоступенЗанятий</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗанятийНагрузки</dataPath>
+			<field>ЗанятийНагрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗанятияТолькоПарами</dataPath>
+			<field>ЗанятияТолькоПарами</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Превышение</dataPath>
+			<field>Превышение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	Преподаватели.Ссылка КАК Преподаватель,
+	Преподаватели.Организация КАК Организация,
+	Преподаватели.Организация.РасписаниеЗанятияТолькоПарами КАК ЗанятияТолькоПарами,
+	Преподаватели.Организация.РасписаниеНедель КАК Недель,
+	Преподаватели.Организация.РасписаниеНедель * Преподаватели.Организация.РасписаниеДней * Преподаватели.Организация.РасписаниеЗанятий КАК ВсегоЗанятий
+ПОМЕСТИТЬ втПреподаватели
+ИЗ
+	Справочник.Преподаватели КАК Преподаватели
+ГДЕ
+	Преподаватели.Организация = &amp;Организация
+{ГДЕ
+	Преподаватели.Ссылка.* КАК Преподаватель}
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВнештатныеСотрудники.Ссылка,
+	ВнештатныеСотрудники.Организация,
+	ВнештатныеСотрудники.Организация.РасписаниеЗанятияТолькоПарами,
+	ВнештатныеСотрудники.Организация.РасписаниеНедель,
+	ВнештатныеСотрудники.Организация.РасписаниеНедель * ВнештатныеСотрудники.Организация.РасписаниеДней * ВнештатныеСотрудники.Организация.РасписаниеЗанятий
+ИЗ
+	Справочник.ВнештатныеСотрудники КАК ВнештатныеСотрудники
+ГДЕ
+	ВнештатныеСотрудники.Организация = &amp;Организация
+{ГДЕ
+	ВнештатныеСотрудники.Ссылка.* КАК Преподаватель}
+
+ИНДЕКСИРОВАТЬ ПО
+	Преподаватель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	1 КАК Неделя
+ПОМЕСТИТЬ втНедели
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	1 КАК День
+ПОМЕСТИТЬ втДни
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	1 КАК Занятие
+ПОМЕСТИТЬ втЗанятия
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	РасписаниеДоступностьПреподавателей.Преподаватель КАК Преподаватель,
+	втНедели.Неделя,
+	втДни.День,
+	втЗанятия.Занятие
+ПОМЕСТИТЬ втПолнаяДоступность
+ИЗ
+	втПреподаватели КАК втПреподаватели
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ втНедели КАК втНедели
+		ПО (ИСТИНА)
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ втДни КАК втДни
+		ПО (ИСТИНА)
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ втЗанятия КАК втЗанятия
+		ПО (ИСТИНА)
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеДоступностьПреподавателей КАК РасписаниеДоступностьПреподавателей
+		ПО втПреподаватели.Преподаватель = РасписаниеДоступностьПреподавателей.Преподаватель
+			И (втНедели.Неделя = РасписаниеДоступностьПреподавателей.Неделя
+				ИЛИ РасписаниеДоступностьПреподавателей.Неделя = 0)
+			И (втДни.День = РасписаниеДоступностьПреподавателей.День
+				ИЛИ РасписаниеДоступностьПреподавателей.День = 0)
+			И (втЗанятия.Занятие = РасписаниеДоступностьПреподавателей.Занятие
+				ИЛИ РасписаниеДоступностьПреподавателей.Занятие = 0)
+
+ИНДЕКСИРОВАТЬ ПО
+	Преподаватель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	втПолнаяДоступность.Преподаватель КАК Преподаватель,
+	СУММА(0) КАК ДоступенЗанятий
+ПОМЕСТИТЬ втДоступность
+ИЗ
+	втПолнаяДоступность КАК втПолнаяДоступность
+
+СГРУППИРОВАТЬ ПО
+	втПолнаяДоступность.Преподаватель
+
+ИНДЕКСИРОВАТЬ ПО
+	Преподаватель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	втПреподаватели.Преподаватель КАК Преподаватель,
+	ВЫРАЗИТЬ(СУММА(НагрузкаПотоки.ЧасовВНеделю) * МАКСИМУМ(втПреподаватели.Недель) / ВЫБОР
+			КОГДА МАКСИМУМ(втПреподаватели.ЗанятияТолькоПарами) = ИСТИНА
+				ТОГДА 2
+			ИНАЧЕ 1
+		КОНЕЦ КАК ЧИСЛО(3, 0)) КАК ЗанятийНагрузки
+ПОМЕСТИТЬ втНагрузка
+ИЗ
+	втПреподаватели КАК втПреподаватели
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасчетНагрузки.СрезПоследних(
+				,
+				УчебнаяГруппа.УчебныйГод = &amp;УчебныйГод
+					И УчебнаяГруппа.ЧетныйСеместр = &amp;ЧетныйСеместр
+					И ВидЗанятия ССЫЛКА Справочник.ВидыОбучения) КАК РасчетНагрузкиСрезПоследних
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.НагрузкаПотоки КАК НагрузкаПотоки
+			ПО РасчетНагрузкиСрезПоследних.УчебнаяГруппа = НагрузкаПотоки.УчебнаяГруппа
+				И РасчетНагрузкиСрезПоследних.Дисциплина = НагрузкаПотоки.Дисциплина
+				И РасчетНагрузкиСрезПоследних.ВидЗанятия = НагрузкаПотоки.ВидЗанятия
+		ПО втПреподаватели.Преподаватель = РасчетНагрузкиСрезПоследних.Преподаватель
+
+СГРУППИРОВАТЬ ПО
+	втПреподаватели.Преподаватель
+
+ИНДЕКСИРОВАТЬ ПО
+	Преподаватель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	втПреподаватели.Преподаватель КАК Преподаватель,
+	втПреподаватели.Организация КАК Организация,
+	втПреподаватели.ЗанятияТолькоПарами КАК ЗанятияТолькоПарами,
+	втПреподаватели.ВсегоЗанятий КАК ВсегоЗанятий,
+	ЕСТЬNULL(втДоступность.ДоступенЗанятий, втПреподаватели.ВсегоЗанятий) КАК ДоступенЗанятий,
+	ЕСТЬNULL(втНагрузка.ЗанятийНагрузки, 0) КАК ЗанятийНагрузки,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(втНагрузка.ЗанятийНагрузки, 0) &gt; ЕСТЬNULL(втДоступность.ДоступенЗанятий, втПреподаватели.ВсегоЗанятий)
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК Превышение
+{ВЫБРАТЬ
+	Преподаватель.*,
+	Организация.*,
+	ЗанятияТолькоПарами,
+	ВсегоЗанятий,
+	ДоступенЗанятий,
+	ЗанятийНагрузки,
+	Превышение}
+ИЗ
+	втПреподаватели КАК втПреподаватели
+		ЛЕВОЕ СОЕДИНЕНИЕ втДоступность КАК втДоступность
+		ПО втПреподаватели.Преподаватель = втДоступность.Преподаватель
+		ЛЕВОЕ СОЕДИНЕНИЕ втНагрузка КАК втНагрузка
+		ПО втПреподаватели.Преподаватель = втНагрузка.Преподаватель
+{ГДЕ
+	втПреподаватели.Преподаватель.*,
+	втПреподаватели.ЗанятияТолькоПарами,
+	втПреподаватели.ВсегоЗанятий,
+	(ЕСТЬNULL(втДоступность.ДоступенЗанятий, втПреподаватели.ВсегоЗанятий)) КАК ДоступенЗанятий,
+	(ЕСТЬNULL(втНагрузка.ЗанятийНагрузки, 0)) КАК ЗанятийНагрузки,
+	(ВЫБОР
+			КОГДА ЕСТЬNULL(втНагрузка.ЗанятийНагрузки, 0) &gt; ЕСТЬNULL(втДоступность.ДоступенЗанятий, втПреподаватели.ВсегоЗанятий)
+				ТОГДА ИСТИНА
+			ИНАЧЕ ЛОЖЬ
+		КОНЕЦ) КАК Превышение}</query>
+		<autoFillFields>false</autoFillFields>
+	</dataSet>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.is_ГодОбучения.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ЧетныйСеместр</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Четный семестр</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Преподаватель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗанятияТолькоПарами</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВсегоЗанятий</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДоступенЗанятий</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗанятийНагрузки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Превышение</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Преподаватель</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>a4eb0346-5594-4818-98a4-831d5ed9d27d</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ДоступенЗанятий</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					<dcsset:userSettingID>f3b41619-7daa-4cf6-ae3f-349da4877e0b</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ЗанятийНагрузки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					<dcsset:userSettingID>98172033-40f0-4321-8e33-f66a3387158a</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Превышение</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:userSettingID>f1a16c6e-50b8-4af0-b2da-8587dc124d97</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.is_ГодОбучения.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>6db064df-92e5-49c5-8a10-36ab29f9b5ba</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ЧетныйСеместр</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					<dcsset:userSettingID>d3592295-4c51-4899-9570-040a5ddd7451</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>7a8cba5f-1720-4ae1-b971-2246791d70e5</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Преподаватель</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ВсегоЗанятий</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ЗанятияТолькоПарами</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

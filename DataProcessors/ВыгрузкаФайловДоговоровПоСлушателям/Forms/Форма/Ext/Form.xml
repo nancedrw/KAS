@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Выгрузка файлов договоров по слушателям</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="КаталогВыгрузки" id="1">
+			<DataPath>КаталогВыгрузки</DataPath>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="КаталогВыгрузкиКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КаталогВыгрузкиExtendedTooltip" id="3"/>
+			<Events>
+				<Event name="StartChoice">КаталогВыгрузкиНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Номенклатура" id="4">
+			<DataPath>Номенклатура</DataPath>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="НоменклатураКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НоменклатураExtendedTooltip" id="6"/>
+			<Events>
+				<Event name="OnChange">НоменклатураПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="АкадемическаяГруппа" id="7">
+			<DataPath>АкадемическаяГруппа</DataPath>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="АкадемическаяГруппаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="АкадемическаяГруппаExtendedTooltip" id="9"/>
+			<Events>
+				<Event name="OnChange">АкадемическаяГруппаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаКоманд" id="10">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКомандExtendedTooltip" id="11"/>
+			<ChildItems>
+				<Button name="Заполнить" id="12">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.Заполнить</CommandName>
+					<ExtendedTooltip name="ЗаполнитьExtendedTooltip" id="13"/>
+				</Button>
+				<Button name="ВыгрузитьДанные" id="14">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.ВыгрузитьДанные</CommandName>
+					<ExtendedTooltip name="ВыгрузитьДанныеExtendedTooltip" id="15"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Табл" id="16">
+			<Representation>List</Representation>
+			<DataPath>Табл</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ТаблКонтекстноеМеню" id="17"/>
+			<AutoCommandBar name="ТаблКоманднаяПанель" id="18">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ТаблExtendedTooltip" id="19"/>
+			<SearchStringAddition name="ТаблСтрокаПоиска" id="20">
+				<AdditionSource>
+					<Item>Табл</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТаблСтрокаПоискаКонтекстноеМеню" id="21"/>
+				<ExtendedTooltip name="ТаблСтрокаПоискаExtendedTooltip" id="22"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ТаблСостояниеПросмотра" id="23">
+				<AdditionSource>
+					<Item>Табл</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТаблСостояниеПросмотраКонтекстноеМеню" id="24"/>
+				<ExtendedTooltip name="ТаблСостояниеПросмотраExtendedTooltip" id="25"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ТаблУправлениеПоиском" id="26">
+				<AdditionSource>
+					<Item>Табл</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ТаблУправлениеПоискомКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="ТаблУправлениеПоискомExtendedTooltip" id="28"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="ТаблФИО" id="29">
+					<DataPath>Табл.ФИО</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблФИОКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ТаблФИОExtendedTooltip" id="31"/>
+				</InputField>
+				<InputField name="ТаблНомерДоговора" id="32">
+					<DataPath>Табл.НомерДоговора</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблНомерДоговораКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ТаблНомерДоговораExtendedTooltip" id="34"/>
+				</InputField>
+				<InputField name="ТаблДатаДоговора" id="35">
+					<DataPath>Табл.ДатаДоговора</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблДатаДоговораКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ТаблДатаДоговораExtendedTooltip" id="37"/>
+				</InputField>
+				<InputField name="ТаблНоменклатура" id="38">
+					<DataPath>Табл.Номенклатура</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблНоменклатураКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ТаблНоменклатураExtendedTooltip" id="40"/>
+				</InputField>
+				<InputField name="ТаблАкадемическаяГруппа" id="41">
+					<DataPath>Табл.АкадемическаяГруппа</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблАкадемическаяГруппаКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ТаблАкадемическаяГруппаExtendedTooltip" id="43"/>
+				</InputField>
+				<InputField name="ТаблИмяФайла" id="44">
+					<DataPath>Табл.ИмяФайла</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблИмяФайлаКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ТаблИмяФайлаExtendedTooltip" id="46"/>
+				</InputField>
+				<InputField name="ТаблДоговор" id="47">
+					<DataPath>Табл.Договор</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТаблДоговорКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ТаблДоговорExtendedTooltip" id="49"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ВыгрузкаФайловДоговоровПоСлушателям</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="КаталогВыгрузки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каталог выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Номенклатура" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номенклатура</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.НоменклатураНаОбучение</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АкадемическаяГруппа" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Академическая группа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.АкадемическаяГруппа</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Табл" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ФИО" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФизЛицо" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физ. лицо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Договор" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДоговорыСтудентов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерДоговора" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер договора</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаДоговора" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата договора</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Номенклатура" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номенклатура</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.НоменклатураНаОбучение</v8:Type>
+					</Type>
+				</Column>
+				<Column name="АкадемическаяГруппа" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Академическая группа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.АкадемическаяГруппа</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СсылкаИдентификатор" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка идентификатор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ИмяФайла" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя файла</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+		</Command>
+		<Command name="ВыгрузитьДанные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыгрузитьДанные</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>ДанныеДляОтчета</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Вид_аттестации</dataPath>
+			<field>Вид_аттестации</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина_не_по_учебному_плану</dataPath>
+			<field>Дисциплина_не_по_учебному_плану</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина_плана</dataPath>
+			<field>Дисциплина_плана</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФИО_Студента</dataPath>
+			<field>ФИО_Студента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АкадемическаяГруппа</dataPath>
+			<field>АкадемическаяГруппа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормыОбучения</dataPath>
+			<field>ФормыОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ведомость_регистратор</dataPath>
+			<field>Ведомость_регистратор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентНаименование</dataPath>
+			<field>СтудентНаименование</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курс</dataPath>
+			<field>Курс</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СеместрДисциплины</dataPath>
+			<field>СеместрДисциплины</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДисциплинаКод</dataPath>
+			<field>ДисциплинаКод</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МестоОбучения</dataPath>
+			<field>МестоОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Результат</dataPath>
+			<field>Результат</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатусСтудента</dataPath>
+			<field>СтатусСтудента</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	is_СтудентыСрезПоследних.Организация,
+	is_СтудентыСрезПоследних.Студент,
+	is_СтудентыСрезПоследних.Направление,
+	is_СтудентыСрезПоследних.Квалификация,
+	is_СтудентыСрезПоследних.ФормыОбучения,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа,
+	is_СтудентыСрезПоследних.СтатусУчащегося,
+	is_СтудентыСрезПоследних.Курс,
+	is_СтудентыСрезПоследних.МестоОбучения
+ПОМЕСТИТЬ СписокСтудентов
+ИЗ
+	РегистрСведений.is_Студенты.СрезПоследних(, Организация = &amp;Организация) КАК is_СтудентыСрезПоследних
+ГДЕ
+	is_СтудентыСрезПоследних.МестоОбучения = &amp;МестоОбучения
+	И is_СтудентыСрезПоследних.СтатусУчащегося В (ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.Студент), ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.Слушатель), ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.АкадемическийОтпуск), ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.АкадемическаяМобильность))
+	И is_СтудентыСрезПоследних.ФормыОбучения.ФормаОбучения &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ФормыОбучения.Экстернат)
+	И is_СтудентыСрезПоследних.Студент.Архивный = ЛОЖЬ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	СписокСтудентов.Организация,
+	СписокСтудентов.Студент,
+	СписокСтудентов.Направление,
+	СписокСтудентов.Квалификация,
+	РабочиеУчебныеПланы.Дисциплина,
+	РабочиеУчебныеПланы.Курс,
+	РабочиеУчебныеПланы.Семестр,
+	СписокСтудентов.СтатусУчащегося,
+	РабочиеУчебныеПланы.ВидОбучения,
+	СписокСтудентов.ФормыОбучения,
+	СписокСтудентов.АкадемическаяГруппа,
+	СписокСтудентов.МестоОбучения
+ПОМЕСТИТЬ ДисциплиныСтудента
+ИЗ
+	РегистрСведений.НазначениеБазовогоПлана.СрезПоследних(
+			,
+			Организация = &amp;Организация
+				И Студент В
+					(ВЫБРАТЬ
+						СписокСтудентов.Студент
+					ИЗ
+						СписокСтудентов)) КАК НазначениеБазовогоПланаСрезПоследних
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РабочиеУчебныеПланы КАК РабочиеУчебныеПланы
+		ПО НазначениеБазовогоПланаСрезПоследних.БазовыйПлан = РабочиеУчебныеПланы.БазовыйУчебныйПлан
+			И (РабочиеУчебныеПланы.ВидОбучения ССЫЛКА Справочник.ВидыАттестации)
+			И (РабочиеУчебныеПланы.ВидОбучения &lt;&gt; ЗНАЧЕНИЕ(Справочник.ВидыАттестации.Практика))
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ СписокСтудентов КАК СписокСтудентов
+		ПО (СписокСтудентов.Студент = НазначениеБазовогоПланаСрезПоследних.Студент)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	УспеваемостьСрезПоследних.Организация,
+	УспеваемостьСрезПоследних.Студент,
+	УспеваемостьСрезПоследних.Дисциплина,
+	УспеваемостьСрезПоследних.ВидАттестации,
+	УспеваемостьСрезПоследних.Регистратор,
+	УспеваемостьСрезПоследних.Направление,
+	УспеваемостьСрезПоследних.Квалификация,
+	УспеваемостьСрезПоследних.Курс,
+	УспеваемостьСрезПоследних.Семестр,
+	СписокСтудентов.СтатусУчащегося,
+	УспеваемостьСрезПоследних.ВидАттестации КАК ВидАттестации1,
+	СписокСтудентов.ФормыОбучения,
+	СписокСтудентов.АкадемическаяГруппа,
+	СписокСтудентов.Курс КАК Курс1,
+	СписокСтудентов.МестоОбучения,
+	УспеваемостьСрезПоследних.Результат
+ПОМЕСТИТЬ УспеваемостьСтудента
+ИЗ
+	РегистрСведений.Успеваемость.СрезПоследних(
+			,
+			Организация = &amp;Организация
+				И Студент В
+					(ВЫБРАТЬ
+						СписокСтудентов.Студент
+					ИЗ
+						СписокСтудентов)
+				И ВидАттестации &lt;&gt; ЗНАЧЕНИЕ(Справочник.ВидыАттестации.Практика)) КАК УспеваемостьСрезПоследних
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ СписокСтудентов КАК СписокСтудентов
+		ПО (СписокСтудентов.Студент = УспеваемостьСрезПоследних.Студент)
+			И УспеваемостьСрезПоследних.Направление = СписокСтудентов.Направление
+			И УспеваемостьСрезПоследних.Квалификация = СписокСтудентов.Квалификация
+			И УспеваемостьСрезПоследних.ФормыОбучения = СписокСтудентов.ФормыОбучения
+ГДЕ
+	УспеваемостьСрезПоследних.Результат.Баллы &gt; 0
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ЕСТЬNULL(ДисциплиныСтудента.Организация, УспеваемостьСрезПоследних.Организация) КАК Организация,
+	ЕСТЬNULL(ДисциплиныСтудента.Студент, УспеваемостьСрезПоследних.Студент) КАК ФИО_Студента,
+	ДисциплиныСтудента.Дисциплина КАК Дисциплина_плана,
+	УспеваемостьСрезПоследних.Дисциплина КАК Дисциплина_не_по_учебному_плану,
+	УспеваемостьСрезПоследних.Дисциплина.Код,
+	ЕСТЬNULL(ДисциплиныСтудента.ВидОбучения, УспеваемостьСрезПоследних.ВидАттестации) КАК Вид_аттестации,
+	УспеваемостьСрезПоследних.Регистратор КАК Ведомость_регистратор,
+	ЕСТЬNULL(ДисциплиныСтудента.СтатусУчащегося, УспеваемостьСрезПоследних.СтатусУчащегося) КАК СтатусСтудента,
+	УспеваемостьСрезПоследних.Студент.Наименование КАК СтудентНаименование,
+	УспеваемостьСрезПоследних.Курс1 КАК Курс,
+	УспеваемостьСрезПоследних.АкадемическаяГруппа,
+	УспеваемостьСрезПоследних.ФормыОбучения КАК ФормыОбучения,
+	УспеваемостьСрезПоследних.Семестр КАК СеместрДисциплины,
+	УспеваемостьСрезПоследних.МестоОбучения,
+	УспеваемостьСрезПоследних.Результат
+ИЗ
+	УспеваемостьСтудента КАК УспеваемостьСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ ДисциплиныСтудента КАК ДисциплиныСтудента
+		ПО (ДисциплиныСтудента.Организация = УспеваемостьСрезПоследних.Организация)
+			И (ДисциплиныСтудента.Студент = УспеваемостьСрезПоследних.Студент)
+			И (ДисциплиныСтудента.Направление = УспеваемостьСрезПоследних.Направление)
+			И (ДисциплиныСтудента.Квалификация = УспеваемостьСрезПоследних.Квалификация)
+			И (ДисциплиныСтудента.Курс = УспеваемостьСрезПоследних.Курс)
+			И (ДисциплиныСтудента.Семестр = УспеваемостьСрезПоследних.Семестр)
+			И (ДисциплиныСтудента.ВидОбучения = УспеваемостьСрезПоследних.ВидАттестации)
+			И (ДисциплиныСтудента.Дисциплина = УспеваемостьСрезПоследних.Дисциплина
+				ИЛИ ДисциплиныСтудента.Дисциплина = УспеваемостьСрезПоследних.Дисциплина.ОбобщеннаяДисциплина)
+ГДЕ
+	ДисциплиныСтудента.Дисциплина ЕСТЬ NULL 
+
+УПОРЯДОЧИТЬ ПО
+	Организация,
+	СтудентНаименование,
+	Дисциплина_плана</query>
+	</dataSet>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>МестоОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Место обучения</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<inputParameters>
+			<dcscor:item>
+				<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+				<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+					<dcscor:item>
+						<dcscor:choiceParameter>Отбор.Подразделение</dcscor:choiceParameter>
+						<dcscor:value>Организация</dcscor:value>
+						<dcscor:mode xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d7p1:LinkedValueChangeMode">Clear</dcscor:mode>
+					</dcscor:item>
+				</dcscor:value>
+			</dcscor:item>
+			<dcscor:item>
+				<dcscor:use>false</dcscor:use>
+				<dcscor:parameter>СвязьПоТипу</dcscor:parameter>
+				<dcscor:value xsi:type="dcscor:TypeLink">
+					<dcscor:field>Организация</dcscor:field>
+				</dcscor:value>
+			</dcscor:item>
+		</inputParameters>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФИО_Студента</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МестоОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормыОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Дисциплина_не_по_учебному_плану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДисциплинаКод</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Вид_аттестации</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Результат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Ведомость_регистратор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СеместрДисциплины</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АкадемическаяГруппа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтатусСтудента</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">ФормыОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>376acc2c-6f1e-4b01-aed4-ddb690f66bd7</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">АкадемическаяГруппа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>f4d89ab8-2a37-4197-ac1b-775a75fb7592</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">Курс</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>2de51195-d5f8-4c2e-90f4-e58ef282fdcf</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>81d81db8-23d9-47d8-8d50-a395cacb1f42</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="xs:string">Организация</dcsset:userSettingPresentation>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МестоОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>1a5031e0-80e2-46b8-9e22-c9643d7d4904</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="xs:string">Место обучения</dcsset:userSettingPresentation>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>d03bd7da-06cc-4463-b74a-3513c3a80c46</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФИО_Студента</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Дисциплина_не_по_учебному_плану</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>АкадемическаяГруппа</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemTable">
+					<dcsset:row>
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ФИО_Студента</dcsset:field>
+								<dcsset:groupType>Hierarchy</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+						</dcsset:item>
+					</dcsset:row>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

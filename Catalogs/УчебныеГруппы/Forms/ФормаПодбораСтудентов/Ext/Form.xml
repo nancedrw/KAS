@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Подбор студентов</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Студенты" id="1">
+			<Representation>List</Representation>
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Студенты</DataPath>
+			<CommandSet>
+				<ExcludedCommand>Add</ExcludedCommand>
+				<ExcludedCommand>Change</ExcludedCommand>
+				<ExcludedCommand>Copy</ExcludedCommand>
+				<ExcludedCommand>Delete</ExcludedCommand>
+			</CommandSet>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СтудентыКонтекстноеМеню" id="32"/>
+			<AutoCommandBar name="СтудентыКоманднаяПанель" id="17">
+				<ChildItems>
+					<Button name="СтудентыДобавить" id="18">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Добавить</CommandName>
+						<ExtendedTooltip name="СтудентыДобавитьРасширеннаяПодсказка" id="19"/>
+					</Button>
+					<Button name="СтудентыВыбратьВсех" id="20">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Command.ВыбратьВсех</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.CheckAll</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="СтудентыВыбратьВсехРасширеннаяПодсказка" id="21"/>
+					</Button>
+					<Button name="СтудентыУбратьВсех" id="33">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Command.УбратьВсех</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.GrayedAll</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="СтудентыУбратьВсехРасширеннаяПодсказка" id="34"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СтудентыРасширеннаяПодсказка" id="31"/>
+			<SearchStringAddition name="СтудентыСтрокаПоиска" id="22">
+				<AdditionSource>
+					<Item>Студенты</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СтудентыСтрокаПоискаКонтекстноеМеню" id="24"/>
+				<ExtendedTooltip name="СтудентыСтрокаПоискаРасширеннаяПодсказка" id="23"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СтудентыСостояниеПросмотра" id="25">
+				<AdditionSource>
+					<Item>Студенты</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СтудентыСостояниеПросмотраКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="СтудентыСостояниеПросмотраРасширеннаяПодсказка" id="26"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СтудентыУправлениеПоиском" id="28">
+				<AdditionSource>
+					<Item>Студенты</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СтудентыУправлениеПоискомКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="СтудентыУправлениеПоискомРасширеннаяПодсказка" id="29"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СтудентыСтудент" id="2">
+					<DataPath>Студенты.Студент</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="СтудентыСтудентКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="СтудентыСтудентРасширеннаяПодсказка" id="3"/>
+				</LabelField>
+				<LabelField name="СтудентыФИО" id="5">
+					<DataPath>Студенты.ФИО</DataPath>
+					<ContextMenu name="СтудентыФИОКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="СтудентыФИОРасширеннаяПодсказка" id="6"/>
+				</LabelField>
+				<LabelField name="СтудентыАкадемическаяГруппа" id="8">
+					<DataPath>Студенты.АкадемическаяГруппа</DataPath>
+					<ContextMenu name="СтудентыАкадемическаяГруппаКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="СтудентыАкадемическаяГруппаРасширеннаяПодсказка" id="9"/>
+				</LabelField>
+				<CheckBoxField name="СтудентыВыбрано" id="11">
+					<DataPath>Студенты.Выбрано</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СтудентыВыбраноКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СтудентыВыбраноРасширеннаяПодсказка" id="12"/>
+					<Events>
+						<Event name="OnChange">СтудентыВыбраноПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<CheckBoxField name="СтудентыУжеВСоставе" id="14">
+					<DataPath>Студенты.УжеВСоставе</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уже в составе</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СтудентыУжеВСоставеКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="СтудентыУжеВСоставеРасширеннаяПодсказка" id="15"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Студенты" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Студенты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Студент" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Студент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.is_Студенты</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФИО" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="АкадемическаяГруппа" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Академическая группа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.АкадемическаяГруппа</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Выбрано" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбрано</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="УжеВСоставе" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уже в составе</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+					<Edit>
+						<xr:Common>false</xr:Common>
+					</Edit>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Добавить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить выбранных студентов в состав группы расписания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Добавить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+			<AssociatedTableElementId xsi:type="xs:string">Студенты</AssociatedTableElementId>
+		</Command>
+		<Command name="ВыбратьВсех" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать всех</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить всех студентов, которых ещё нет в составе</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыбратьВсех</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+			<AssociatedTableElementId xsi:type="xs:string">Студенты</AssociatedTableElementId>
+		</Command>
+		<Command name="УбратьВсех" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Убрать всех</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Убрать всех</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УбратьВсех</Action>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="УчебнаяГруппа">
+			<Type>
+				<v8:Type>cfg:CatalogRef.УчебныеГруппы</v8:Type>
+			</Type>
+		</Parameter>
+	</Parameters>
+</Form>

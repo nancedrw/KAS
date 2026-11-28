@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="34">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="40"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="41"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="42"/>
+				</InputField>
+				<InputField name="ЭтапПланирования" id="15">
+					<DataPath>Объект.ЭтапПланирования</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭтапПланированияКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ЭтапПланированияРасширеннаяПодсказка" id="43"/>
+					<Events>
+						<Event name="OnChange">ЭтапПланированияПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Организация" id="5">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="44"/>
+		</InputField>
+		<InputField name="МестоОбучения" id="7">
+			<DataPath>Объект.МестоОбучения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="45"/>
+		</InputField>
+		<InputField name="Кафедра" id="9">
+			<DataPath>Объект.Кафедра</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КафедраКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="46"/>
+		</InputField>
+		<InputField name="Преподаватель" id="11">
+			<DataPath>Объект.Преподаватель</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextEdit>false</TextEdit>
+			<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+			<ContextMenu name="ПреподавательКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="ПреподавательРасширеннаяПодсказка" id="47"/>
+		</InputField>
+		<InputField name="УчебныйГод" id="13">
+			<DataPath>Объект.УчебныйГод</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="48"/>
+		</InputField>
+		<Table name="УМР" id="17">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.УМР</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="УМРКонтекстноеМеню" id="18"/>
+			<AutoCommandBar name="УМРКоманднаяПанель" id="19">
+				<ChildItems>
+					<Button name="УМРЗаполнить" id="39">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.Заполнить</CommandName>
+						<ExtendedTooltip name="УМРЗаполнитьРасширеннаяПодсказка" id="49"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="УМРРасширеннаяПодсказка" id="50"/>
+			<SearchStringAddition name="УМРСтрокаПоиска" id="51">
+				<AdditionSource>
+					<Item>УМР</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="УМРСтрокаПоискаКонтекстноеМеню" id="52"/>
+				<ExtendedTooltip name="УМРСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="УМРСостояниеПросмотра" id="54">
+				<AdditionSource>
+					<Item>УМР</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="УМРСостояниеПросмотраКонтекстноеМеню" id="55"/>
+				<ExtendedTooltip name="УМРСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="УМРУправлениеПоиском" id="57">
+				<AdditionSource>
+					<Item>УМР</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="УМРУправлениеПоискомКонтекстноеМеню" id="58"/>
+				<ExtendedTooltip name="УМРУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="УМРНомерСтроки" id="20">
+					<DataPath>Объект.УМР.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРНомерСтрокиКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="УМРНомерСтрокиРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<InputField name="УМРНазвание" id="22">
+					<DataPath>Объект.УМР.Название</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРНазваниеКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="УМРНазваниеРасширеннаяПодсказка" id="61"/>
+				</InputField>
+				<InputField name="УМРВидИздания" id="24">
+					<DataPath>Объект.УМР.ВидИздания</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРВидИзданияКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="УМРВидИзданияРасширеннаяПодсказка" id="62"/>
+				</InputField>
+				<InputField name="УМРВидРезультатаУМР" id="26">
+					<DataPath>Объект.УМР.ВидРезультатаУМР</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРВидРезультатаУМРКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="УМРВидРезультатаУМРРасширеннаяПодсказка" id="63"/>
+				</InputField>
+				<InputField name="УМРТипИздания" id="28">
+					<DataPath>Объект.УМР.ТипИздания</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРТипИзданияКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="УМРТипИзданияРасширеннаяПодсказка" id="64"/>
+				</InputField>
+				<InputField name="УМРЧасовПлан" id="35">
+					<DataPath>Объект.УМР.ЧасовПлан</DataPath>
+					<Visible>false</Visible>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРЧасовПланКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="УМРЧасовПланРасширеннаяПодсказка" id="65"/>
+				</InputField>
+				<InputField name="УМРДатаПлан" id="37">
+					<DataPath>Объект.УМР.ДатаПлан</DataPath>
+					<Visible>false</Visible>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРДатаПланКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="УМРДатаПланРасширеннаяПодсказка" id="66"/>
+				</InputField>
+				<InputField name="УМРЧасов" id="30">
+					<DataPath>Объект.УМР.Часов</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРЧасовКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="УМРЧасовРасширеннаяПодсказка" id="67"/>
+				</InputField>
+				<InputField name="УМРДата" id="32">
+					<DataPath>Объект.УМР.Дата</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="УМРДатаКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="УМРДатаРасширеннаяПодсказка" id="68"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПреподавательУчебноМетодическаяРабота</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.УМР">
+					<Column name="ЧасовПлан" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Часов план</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>5</v8:Digits>
+								<v8:FractionDigits>1</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+					<Column name="ДатаПлан" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Дата план</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:dateTime</v8:Type>
+							<v8:DateQualifiers>
+								<v8:DateFractions>Date</v8:DateFractions>
+							</v8:DateQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

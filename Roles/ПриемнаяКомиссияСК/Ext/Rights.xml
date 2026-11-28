@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Rights xmlns="http://v8.1c.ru/8.2/roles" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Rights" version="2.20">
+	<setForNewObjects>false</setForNewObjects>
+	<setForAttributesByDefault>true</setForAttributesByDefault>
+	<independentRightsOfChildObjects>false</independentRightsOfChildObjects>
+	<object>
+		<name>Configuration.УправлениеОбразовательнымУчреждением_Редакция_3_0</name>
+		<right>
+			<name>ThinClient</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>WebClient</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MobileClient</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeNormal</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeEmbeddedWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeFullscreenWorkplace</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>MainWindowModeKiosk</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>AnalyticsSystemClient</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>SaveUserData</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Output</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonCommand.Вебинары</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Subsystem.Помощь</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonCommand.Инструкции</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonCommand.ТехническаяПоддержка</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Document.ЗаявлениеНаПоступлениеНаПервыйКурс</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+			<restrictionByCondition>
+				<condition>ТекущаяТаблица ИЗ Документ.ЗаявлениеНаПоступлениеНаПервыйКурс КАК ТекущаяТаблица
+	ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ДоступПоОрганизациямИФакультетам КАК ДоступПоОрганизациямИФакультетам
+	ПО (ДоступПоОрганизациямИФакультетам.Пользователь = &amp;ТекущийПользователь)
+		И (ТекущаяТаблица.ВидПриемнойКампании = ДоступПоОрганизациямИФакультетам.ВидПриемнойКампании
+			// нач Антошкин Н.Е. 07.06.2020 INFOSUITE-464 ПК по месту обучения и филиалы не должны видеть заявления, где не выбран вид ПК
+			//ИЛИ ТекущаяТаблица.ВидПриемнойКампании = ЗНАЧЕНИЕ(Справочник.ВидПриемнойКампании.ПустаяСсылка))
+			)
+			// кон Антошкин Н.Е. 07.06.2020
+			// нач Антошкин Н.Е. 10.06.2020 INFOSUITE-462 Формирование экзаменационного листа в ЛКА (печать в общем комплекте документов заявления)
+			И (ВЫБОР
+				КОГДА ТекущаяТаблица.ТипПрограммы = ЗНАЧЕНИЕ(Перечисление.ТипПрограммы.Бакалавриат_специалитет)
+					// нач Антошкин Н.Е. 19.06.2020 INFOSUITE-462 Формирование экзаменационного листа в ЛКА (печать в общем комплекте документов заявления)
+					И ГОД(ТекущаяТаблица.УчебныйГод.ДатаПервыйГод) &gt; 2019
+					// кон Антошкин Н.Е. 19.06.2020
+						ТОГДА ВЫБОР
+								// нач Антошкин Н.Е. 26.06.2020 INFOSUITE-576 Не видно заявлений в статусе "Редактируется"
+								КОГДА НЕ ТекущаяТаблица.Проведен
+										И НЕ ТекущаяТаблица.ИностраннаяКвота
+										// нач Антошкин Н.Е. 21.07.2021 PK2021-922 Регистрация заявления по приоритетному месту обучения
+										//И ТекущаяТаблица.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.ПустаяСсылка)
+										И НЕ ТекущаяТаблица.ТипПодачиЗаявления В (ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.СмсПодтверждениеПакетаДокументов), ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.ЭлектроннаяФормаСЭЦП), ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.ПодписанныеСканКопии))
+										И НЕ ТекущаяТаблица.СтатусЗаявленияАбитуриента В (ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Редактируется), ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Отклонено), ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Подано))
+										// кон Антошкин Н.Е. 21.07.2021
+									ТОГДА ИСТИНА
+								// кон Антошкин Н.Е. 26.06.2020
+								КОГДА НЕ ТекущаяТаблица.ПриоритетБюджет
+										И ТекущаяТаблица.ПриоритетДоговор
+										// нач Антошкин Н.Е. 30.06.2020 INFOSUITE-592 Ошибка в правах
+										//И ТекущаяТаблица.ПриоритетМестоОбученияДоговор = Значение(Справочник.МестоОбучения.ПустаяСсылка)
+										// кон Антошкин Н.Е. 30.06.2020
+										// нач Антошкин Н.Е. 21.07.2021 PK2021-922 Регистрация заявления по приоритетному месту обучения
+										//И (ТекущаяТаблица.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.НаПроверке)
+										//	ИЛИ ТекущаяТаблица.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.Отклонены)
+										//	ИЛИ ТекущаяТаблица.СтатусПроверкиДокументов = ЗНАЧЕНИЕ(Перечисление.СтатусыПроверкиДокументов.Возврат))
+										И ТекущаяТаблица.ТипПодачиЗаявления В (ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.СмсПодтверждениеПакетаДокументов), ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.ЭлектроннаяФормаСЭЦП), ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.ПодписанныеСканКопии))
+										И ТекущаяТаблица.СтатусЗаявленияАбитуриента В (ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Редактируется), ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Отклонено), ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявленийНаПоступление.Подано))
+										// кон Антошкин Н.Е. 21.07.2021
+									// нач Антошкин Н.Е. 04.08.2021 PK2021-1042 Доступ к договорным заявлениям по месту обучения ЭМИТ
+									//ТОГДА ТекущаяТаблица.ПриоритетМестоОбученияДоговор = ДоступПоОрганизациямИФакультетам.МестоОбучения
+									ТОГДА ТекущаяТаблица.ПриоритетМестоОбученияДоговор В (ДоступПоОрганизациямИФакультетам.МестоОбучения, Значение(Справочник.МестоОбучения.ПустаяСсылка))
+									// кон Антошкин Н.Е. 04.08.2021
+								// нач Антошкин Н.Е. 30.06.2020 INFOSUITE-592 Ошибка в правах
+								//ИНАЧЕ НЕ ТекущаяТаблица.ПриоритетБюджет
+								//		И ТекущаяТаблица.ПриоритетДоговор
+								ИНАЧЕ Истина
+								// кон Антошкин Н.Е. 30.06.2020
+							КОНЕЦ
+					ИНАЧЕ ИСТИНА
+				КОНЕЦ)
+			// кон Антошкин Н.Е. 10.06.2020
+
+
+ГДЕ ВЫБОР
+			КОГДА ТекущаяТаблица.ВидПриемнойКампании = ЗНАЧЕНИЕ(Справочник.ВидПриемнойКампании.ОбщийНабор)
+					И ТекущаяТаблица.ТипПрограммы = ЗНАЧЕНИЕ(Перечисление.ТипПрограммы.Бакалавриат_специалитет)
+				ТОГДА ТекущаяТаблица.РегистрационныйНомер ПОДОБНО "%Д/%"
+						ИЛИ ТекущаяТаблица.РегистрационныйНомер = ""
+						ИЛИ НЕ ТекущаяТаблица.РегистрационныйНомер ПОДОБНО "%/%"
+							И ТекущаяТаблица.РегистрационныйНомер ПОДОБНО "%Д%"
+			ИНАЧЕ ИСТИНА
+		КОНЕЦ
+</condition>
+			</restrictionByCondition>
+			<restrictionByCondition>
+				<field>Date</field>
+				<field>DeletionMark</field>
+				<field>Number</field>
+				<field>Posted</field>
+				<field>Ref</field>
+				<condition/>
+			</restrictionByCondition>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Posting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>UndoPosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveInsert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveSetDeletionMark</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveClearDeletionMark</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractivePosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractivePostingRegular</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveUndoPosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveChangeOfPosted</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.ФизическиеЛицаКАС</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Report.ТекущиеРолиПользователя</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.СпециальныеКвоты</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonForm.ТехническаяПоддержка</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>CommonForm.ЧатАссистента</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Catalog.ОснованияПриемаПоСпециальнойКвоте</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.ЗашифрованныеПоступающие</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
+</Rights>

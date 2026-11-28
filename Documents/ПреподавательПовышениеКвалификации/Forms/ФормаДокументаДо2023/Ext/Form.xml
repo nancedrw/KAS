@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="30">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="34"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="35"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="36"/>
+				</InputField>
+				<InputField name="ЭтапПланирования" id="15">
+					<DataPath>Объект.ЭтапПланирования</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭтапПланированияКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ЭтапПланированияРасширеннаяПодсказка" id="37"/>
+					<Events>
+						<Event name="OnChange">ЭтапПланированияПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Организация" id="5">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="38"/>
+		</InputField>
+		<InputField name="МестоОбучения" id="7">
+			<DataPath>Объект.МестоОбучения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="39"/>
+		</InputField>
+		<InputField name="Кафедра" id="9">
+			<DataPath>Объект.Кафедра</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КафедраКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="40"/>
+		</InputField>
+		<InputField name="Преподаватель" id="11">
+			<DataPath>Объект.Преподаватель</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextEdit>false</TextEdit>
+			<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+			<ContextMenu name="ПреподавательКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="ПреподавательРасширеннаяПодсказка" id="41"/>
+		</InputField>
+		<InputField name="УчебныйГод" id="13">
+			<DataPath>Объект.УчебныйГод</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="42"/>
+		</InputField>
+		<Table name="ПовышениеКвалификации" id="17">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ПовышениеКвалификации</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПовышениеКвалификацииКонтекстноеМеню" id="18"/>
+			<AutoCommandBar name="ПовышениеКвалификацииКоманднаяПанель" id="19">
+				<ChildItems>
+					<Button name="ПовышениеКвалификацииЗаполнить" id="33">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.Заполнить</CommandName>
+						<ExtendedTooltip name="ПовышениеКвалификацииЗаполнитьРасширеннаяПодсказка" id="43"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ПовышениеКвалификацииРасширеннаяПодсказка" id="44"/>
+			<SearchStringAddition name="ПовышениеКвалификацииСтрокаПоиска" id="45">
+				<AdditionSource>
+					<Item>ПовышениеКвалификации</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПовышениеКвалификацииСтрокаПоискаКонтекстноеМеню" id="46"/>
+				<ExtendedTooltip name="ПовышениеКвалификацииСтрокаПоискаРасширеннаяПодсказка" id="47"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПовышениеКвалификацииСостояниеПросмотра" id="48">
+				<AdditionSource>
+					<Item>ПовышениеКвалификации</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПовышениеКвалификацииСостояниеПросмотраКонтекстноеМеню" id="49"/>
+				<ExtendedTooltip name="ПовышениеКвалификацииСостояниеПросмотраРасширеннаяПодсказка" id="50"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПовышениеКвалификацииУправлениеПоиском" id="51">
+				<AdditionSource>
+					<Item>ПовышениеКвалификации</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПовышениеКвалификацииУправлениеПоискомКонтекстноеМеню" id="52"/>
+				<ExtendedTooltip name="ПовышениеКвалификацииУправлениеПоискомРасширеннаяПодсказка" id="53"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ПовышениеКвалификацииНомерСтроки" id="20">
+					<DataPath>Объект.ПовышениеКвалификации.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПовышениеКвалификацииНомерСтрокиКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ПовышениеКвалификацииНомерСтрокиРасширеннаяПодсказка" id="54"/>
+				</LabelField>
+				<InputField name="ПовышениеКвалификацииВидПК" id="22">
+					<DataPath>Объект.ПовышениеКвалификации.ВидПК</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПовышениеКвалификацииВидПККонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ПовышениеКвалификацииВидПКРасширеннаяПодсказка" id="55"/>
+				</InputField>
+				<InputField name="ПовышениеКвалификацииЧасовПлан" id="31">
+					<DataPath>Объект.ПовышениеКвалификации.ЧасовПлан</DataPath>
+					<Visible>false</Visible>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПовышениеКвалификацииЧасовПланКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ПовышениеКвалификацииЧасовПланРасширеннаяПодсказка" id="56"/>
+				</InputField>
+				<InputField name="ПовышениеКвалификацииЧасов" id="24">
+					<DataPath>Объект.ПовышениеКвалификации.КоличествоЧасов</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Часов</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПовышениеКвалификацииЧасовКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ПовышениеКвалификацииЧасовРасширеннаяПодсказка" id="57"/>
+				</InputField>
+				<InputField name="ПовышениеКвалификацииПредприятие" id="26">
+					<DataPath>Объект.ПовышениеКвалификации.Предприятие</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПовышениеКвалификацииПредприятиеКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ПовышениеКвалификацииПредприятиеРасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<CheckBoxField name="ПовышениеКвалификацииВыполнено" id="28">
+					<DataPath>Объект.ПовышениеКвалификации.Выполнено</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПовышениеКвалификацииВыполненоКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ПовышениеКвалификацииВыполненоРасширеннаяПодсказка" id="59"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПреподавательПовышениеКвалификации</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.ПовышениеКвалификации">
+					<Column name="ЧасовПлан" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Часов план</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>5</v8:Digits>
+								<v8:FractionDigits>1</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

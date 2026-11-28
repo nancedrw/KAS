@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентФизЛицоНаименование</dataPath>
+			<field>СтудентФизЛицоНаименование</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ФИО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбразовательнаяПрограммаДПО</dataPath>
+			<field>ОбразовательнаяПрограммаДПО</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Образовательная программа ДПО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатусУчащегосяДПО</dataPath>
+			<field>СтатусУчащегосяДПО</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус учащегося ДПО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Квалификация</dataPath>
+			<field>Квалификация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатусУчащегося</dataPath>
+			<field>СтатусУчащегося</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курс</dataPath>
+			<field>Курс</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МестоОбучения</dataPath>
+			<field>МестоОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбразовательнаяПрограмма</dataPath>
+			<field>ОбразовательнаяПрограмма</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистраторВидОперации</dataPath>
+			<field>РегистраторВидОперации</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормыОбучения</dataPath>
+			<field>ФормыОбучения</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	rnhgs_ОбразовательныеПрограммы.Ссылка КАК Ссылка
+ПОМЕСТИТЬ Обрпрограммы
+ИЗ
+	Справочник.rnhgs_ОбразовательныеПрограммы КАК rnhgs_ОбразовательныеПрограммы
+ГДЕ
+	//РАНХИГС Чебров Н.С. 02.05.2025 HDK-6747
+//rnhgs_ОбразовательныеПрограммы.Код В(&amp;Код)
+rnhgs_ОбразовательныеПрограммы.СтарыйКод В(&amp;Код)
+//-РАНХИГС Чебров Н.С. 02.05.2025 HDK-6747
+//РАНХИГС Чебров Н.С. 06.10.2025 KONTINGENT-1634
+и rnhgs_ОбразовательныеПрограммы.Ссылка В(&amp;ОбразовательныеПрограммы)
+//-РАНХИГС Чебров Н.С. 06.10.2025 KONTINGENT-1634
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	is_СтудентыСрезПоследних.Студент.ФизЛицо.Наименование КАК СтудентФизЛицоНаименование,
+	is_СтудентыСрезПоследних.ОбразовательнаяПрограмма КАК ОбразовательнаяПрограммаДПО,
+	is_СтудентыСрезПоследних.СтатусУчащегося КАК СтатусУчащегосяДПО,
+	is_СтудентыСрезПоследних.Студент.ФизЛицо КАК СтудентФизЛицо
+ПОМЕСТИТЬ ФизЛицаЦК
+ИЗ
+	Обрпрограммы КАК Обрпрограммы
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО Обрпрограммы.Ссылка = is_СтудентыСрезПоследних.ОбразовательнаяПрограмма
+ГДЕ
+	is_СтудентыСрезПоследних.СтатусУчащегося = &amp;СтатусУчащегося
+{ГДЕ
+	(ВЫБОР
+			КОГДА is_СтудентыСрезПоследних.СтатусУчащегося = ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.Отчислен)
+				ТОГДА is_СтудентыСрезПоследних.Регистратор.ВидОперации = &amp;ВидОперации
+			ИНАЧЕ ИСТИНА
+		КОНЕЦ)}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ФизЛицаЦК.СтудентФизЛицоНаименование КАК СтудентФизЛицоНаименование,
+	ФизЛицаЦК.ОбразовательнаяПрограммаДПО КАК ОбразовательнаяПрограммаДПО,
+	ФизЛицаЦК.СтатусУчащегосяДПО КАК СтатусУчащегосяДПО,
+	is_СтудентыСрезПоследних.Квалификация КАК Квалификация,
+	is_СтудентыСрезПоследних.Курс КАК Курс,
+	is_СтудентыСрезПоследних.СтатусУчащегося КАК СтатусУчащегося,
+	is_СтудентыСрезПоследних.Организация КАК Организация,
+	is_СтудентыСрезПоследних.МестоОбучения КАК МестоОбучения,
+	is_СтудентыСрезПоследних.ОбразовательнаяПрограмма КАК ОбразовательнаяПрограмма,
+	is_СтудентыСрезПоследних.Регистратор КАК Регистратор,
+	is_СтудентыСрезПоследних.Регистратор.ВидОперации КАК РегистраторВидОперации,
+	is_СтудентыСрезПоследних.ФормыОбучения КАК ФормыОбучения
+ИЗ
+	РегистрСведений.is_Студенты.СрезПоследних(
+			,
+			Студент.ФизЛицо В
+					(ВЫБРАТЬ
+						ФизЛицаЦК.СтудентФизЛицо
+					ИЗ
+						ФизЛицаЦК)
+				И Квалификация &lt;&gt; &amp;Слушатель) КАК is_СтудентыСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ ФизЛицаЦК КАК ФизЛицаЦК
+		ПО is_СтудентыСрезПоследних.Студент.ФизЛицо = ФизЛицаЦК.СтудентФизЛицо
+ГДЕ
+	is_СтудентыСрезПоследних.Квалификация &lt;&gt; &amp;Слушатель
+	И is_СтудентыСрезПоследних.Квалификация &lt;&gt; ЗНАЧЕНИЕ(Справочник.КлассификаторКвалификаций.ПустаяСсылка)
+
+УПОРЯДОЧИТЬ ПО
+	СтудентФизЛицоНаименование</query>
+	</dataSet>
+	<parameter>
+		<name>Код</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Код</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>6</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string">235950</value>
+		<value xsi:type="xs:string">238675</value>
+		<value xsi:type="xs:string">238670</value>
+		<value xsi:type="xs:string">238672</value>
+		<value xsi:type="xs:string">238671</value>
+		<value xsi:type="xs:string">238673</value>
+		<useRestriction>true</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Слушатель</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Слушатель</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.КлассификаторКвалификаций</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Справочники.КлассификаторКвалификаций.найтиПоКоду("100")</expression>
+	</parameter>
+	<parameter>
+		<name>СтатусУчащегося</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статус учащегося</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СтатусыУчащихся</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ВидОперации</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вид операции</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийРаспределениеПоОбразовательнымПрограммам</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидОперацииПриказаОЗачислении</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидОперацийНазначениеЗачеток</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидОперацийПриказаПоГруппам</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыПриказовВКР</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийПриказОбОтчислении</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ВидыПроизвольныхПриказов</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыПриказаОбАкадемМоб</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийПриказНаИзменение</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<inputParameters>
+			<dcscor:item>
+				<dcscor:use>false</dcscor:use>
+				<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+				<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+					<dcscor:item>
+						<dcscor:choiceParameter>ВидОперации</dcscor:choiceParameter>
+						<dcscor:value>ПараметрыДанных.СтатусУчащегося</dcscor:value>
+						<dcscor:mode xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d7p1:LinkedValueChangeMode">Clear</dcscor:mode>
+					</dcscor:item>
+				</dcscor:value>
+			</dcscor:item>
+		</inputParameters>
+	</parameter>
+	<parameter>
+		<name>ОбразовательныеПрограммы</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Образовательные программы</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.rnhgs_ОбразовательныеПрограммы</v8:Type>
+		</valueType>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтудентФизЛицоНаименование</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбразовательнаяПрограммаДПО</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтатусУчащегосяДПО</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Курс</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтатусУчащегося</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Организация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МестоОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбразовательнаяПрограмма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормыОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Регистратор</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>СтатусУчащегося</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>2f821c81-9e62-4c9e-951a-ced3769ac6b9</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ВидОперации</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>58a1b2b3-46f2-46ca-a49e-9da6628afb82</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ОбразовательныеПрограммы</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>5548c269-e44a-4898-8f58-9416ca50ee99</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

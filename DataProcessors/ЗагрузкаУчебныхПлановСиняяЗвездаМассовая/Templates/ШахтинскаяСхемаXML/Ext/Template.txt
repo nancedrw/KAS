@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="windows-1251"?>
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="Документ">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="План">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Титул">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="АтрибутыЦикловНов">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Цикл">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Абревиатура" type="xs:string" use="required" />
+                                                            <xs:attribute name="Название" type="xs:string" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="АтрибутыЦиклов">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Цикл">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Абревиатура" type="xs:string" use="required" />
+                                                            <xs:attribute name="Название" type="xs:string" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Утверждение">
+                                            <xs:complexType>
+                                                <xs:attribute name="Дата" type="xs:string" use="required" />
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Разработчики">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Разработчик">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="ФИО" type="xs:string" use="required" />
+                                                            <xs:attribute name="Должность" type="xs:string" use="required" />
+                                                            <xs:attribute name="Активный" type="xs:string" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Квалификации">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="Квалификация">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Название" type="xs:string" use="required" />
+                                                            <xs:attribute name="СрокОбучения" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Специальности">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Специальность">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Название" type="xs:string" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="ГрафикУчПроцесса">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Курс">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="НедОсень" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="НедВесна" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Студентов" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Групп" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="График" type="xs:string" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                    <xs:attribute name="ИмяПлана" type="xs:string" use="required" />
+                                    <xs:attribute name="НомерПользователя" type="xs:unsignedShort" use="required" />
+                                    <xs:attribute name="Пользователь" type="xs:string" use="required" />
+                                    <xs:attribute name="ПолноеИмяПлана" type="xs:string" use="required" />
+                                    <xs:attribute name="Головная" type="xs:string" use="required" />
+                                    <xs:attribute name="ПоследнийШифр" type="xs:unsignedShort" use="required" />
+                                    <xs:attribute name="ДатаГОСа" type="xs:string" use="required" />
+                                    <xs:attribute name="ДатаСертификатаИМЦА" type="xs:string" use="required" />
+                                    <xs:attribute name="ВидПлана" type="xs:unsignedByte" use="required" />
+                                    <xs:attribute name="КодКафедры" type="xs:unsignedByte" use="required" />
+                                    <xs:attribute name="Факультет" type="xs:string" use="required" />
+                                    <xs:attribute name="ИмяВуза" type="xs:string" use="required" />
+                                    <xs:attribute name="Приложение" type="xs:string" use="required" />
+                                    <xs:attribute name="ДатаПриложения" type="xs:string" use="required" />
+                                    <xs:attribute name="ВерсияПриложения" type="xs:unsignedShort" use="required" />
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="НазванияВыборныхБлоков" />
+                            <xs:element name="СтрокиПлана">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element minOccurs="0" maxOccurs="unbounded" name="Строка">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="КредитовПоКурсам">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element maxOccurs="unbounded" name="Курс">
+                                                                    <xs:complexType>
+                                                                        <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                                        <xs:attribute name="CrECTS" type="xs:string" use="required" />
+                                                                        <xs:attribute name="ЗЕТ" type="xs:string" use="required" />
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <xs:element minOccurs="0" maxOccurs="unbounded" name="Сем">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Пр" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="КСР" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="СРС" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="ЧасЭкз" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Лек" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Лаб" type="xs:unsignedByte" use="optional" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                                <xs:attribute name="Дис" type="xs:string" use="required" />
+                                                <xs:attribute name="Цикл" type="xs:string" use="required" />
+                                                <xs:attribute name="ИдетификаторВидаПлана" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="ГОС" type="xs:unsignedShort" use="required" />
+                                                <xs:attribute name="СР" type="xs:unsignedShort" use="optional" />
+                                                <xs:attribute name="СемЭкз" type="xs:unsignedByte" use="optional" />
+                                                <xs:attribute name="СемЗач" type="xs:unsignedByte" use="optional" />
+                                                <xs:attribute name="Кафедра" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="Ку" type="xs:string" use="required" />
+                                                <xs:attribute name="ПодлежитИзучению" type="xs:unsignedShort" use="required" />
+                                                <xs:attribute name="ИдетификаторДисциплины" type="xs:string" use="required" />
+                                                <xs:attribute name="НеСчитатьКонтроль" type="xs:unsignedByte" use="optional" />
+                                                <xs:attribute name="СемКР" type="xs:unsignedByte" use="optional" />
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="СпецВидыРабот">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="ВыпускныеЭкзамены" />
+                                        <xs:element name="УчебПрактики">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="УчебПрактика">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Сем" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="ВидНорматива" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Часов" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Нед" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Кафедра" type="xs:unsignedByte" use="optional" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="ПрочиеПрактики">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="ПрочаяПрактика">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Вид" type="xs:string" use="optional" />
+                                                            <xs:attribute name="Сем" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Нед" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Кафедра" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Часов" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="ВидНорматива" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="ПреддипломныеПрактики">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="ПрочаяПрактика">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Вид" type="xs:string" use="optional" />
+                                                            <xs:attribute name="Сем" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Нед" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Кафедра" type="xs:unsignedByte" use="optional" />
+                                                            <xs:attribute name="Часов" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="ВидНорматива" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Диплом">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="Консультации">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element maxOccurs="unbounded" name="Консультация">
+                                                                    <xs:complexType>
+                                                                        <xs:attribute name="Название" type="xs:string" use="required" />
+                                                                        <xs:attribute name="Часов" type="xs:unsignedByte" use="required" />
+                                                                        <xs:attribute name="Кафедра" type="xs:unsignedByte" use="required" />
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <xs:element name="ГАК">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element maxOccurs="unbounded" name="ЧленГАК">
+                                                                    <xs:complexType>
+                                                                        <xs:attribute name="Кафедра" type="xs:unsignedByte" use="required" />
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                            </xs:sequence>
+                                                            <xs:attribute name="ПредседательКаф" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                                <xs:attribute name="РуководствоЧасов" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="РуководствоКаф" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="РецензированиеЧасов" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="РецензированиеКаф" type="xs:unsignedByte" use="required" />
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="ИтоговыйЭкзамен">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="ЧленГЭК">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Кафедра" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                                <xs:attribute name="ПредседательКаф" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="ЛекцииКаф" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="Дежурство1" type="xs:unsignedByte" use="required" />
+                                                <xs:attribute name="Дежурство2" type="xs:unsignedByte" use="required" />
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="ИтоговыйЭкзамен2" />
+                                        <xs:element name="Диссертация">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="Консультации" />
+                                                    <xs:element name="ГАК" />
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Нормы">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="ЧасыПоГОС">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Цикл">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Часов" type="xs:unsignedShort" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="НеделиПоГОС">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="ВидРаботы">
+                                                        <xs:complexType>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                            <xs:attribute name="Недель" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Недели">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element maxOccurs="unbounded" name="Курс">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element maxOccurs="unbounded" name="Семестр">
+                                                                    <xs:complexType>
+                                                                        <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                                        <xs:attribute name="НомПервойНед" type="xs:unsignedByte" use="required" />
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                            </xs:sequence>
+                                                            <xs:attribute name="Ном" type="xs:unsignedByte" use="required" />
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="ПодТип" type="xs:string" use="required" />
+                        <xs:attribute name="Шифр" type="xs:string" use="required" />
+                        <xs:attribute name="ОбразовательнаяПрограмма" type="xs:string" use="required" />
+                        <xs:attribute name="ФормаОбучения" type="xs:string" use="required" />
+                        <xs:attribute name="УровеньОбразования" type="xs:string" use="required" />
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="Тип" type="xs:string" use="required" />
+            <xs:attribute name="КонтрольнаяСумма" type="xs:unsignedInt" use="required" />
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

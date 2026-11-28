@@ -1,0 +1,1048 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаОрганизация" id="111">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа организация</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа организация</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="112"/>
+			<ChildItems>
+				<InputField name="Организация" id="103">
+					<DataPath>Организация</DataPath>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="105"/>
+				</InputField>
+				<InputField name="МестоОбучения" id="106">
+					<DataPath>МестоОбучения</DataPath>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Подразделение</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Организация</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="МестоОбученияКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="108"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницы" id="58">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="59"/>
+			<ChildItems>
+				<Page name="ГруппаПроверкаНаличияПереводов" id="62">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверка наличия доп. соглашений на перевод</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа проверка наличия переводов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПроверкаНаличияПереводовРасширеннаяПодсказка" id="63"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация3" id="218">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Не хватает доп. соглашений на перевод (По регистру Студенты студент переводился, а доп. соглашения нет)</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация3КонтекстноеМеню" id="219"/>
+							<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="220"/>
+						</LabelDecoration>
+						<Button name="СформироватьНаличиеПереводов" id="109">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СформироватьНаличиеПереводов</CommandName>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сформировать</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="СформироватьНаличиеПереводовРасширеннаяПодсказка" id="110"/>
+						</Button>
+						<UsualGroup name="ГруппаПользовательскиеНастройки1" id="64">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользовательские настройки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользовательские настройки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПользовательскиеНастройки1РасширеннаяПодсказка" id="65"/>
+						</UsualGroup>
+						<Table name="НаличиеПереводов" id="66">
+							<ReadOnly>true</ReadOnly>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<HeaderHeight>3</HeaderHeight>
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<InitialListView>End</InitialListView>
+							<EnableStartDrag>true</EnableStartDrag>
+							<DataPath>НаличиеПереводов</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="НаличиеПереводовКонтекстноеМеню" id="67"/>
+							<AutoCommandBar name="НаличиеПереводовКоманднаяПанель" id="68"/>
+							<ExtendedTooltip name="НаличиеПереводовРасширеннаяПодсказка" id="69"/>
+							<SearchStringAddition name="НаличиеПереводовСтрокаПоиска" id="70">
+								<AdditionSource>
+									<Item>НаличиеПереводов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="НаличиеПереводовСтрокаПоискаКонтекстноеМеню" id="71"/>
+								<ExtendedTooltip name="НаличиеПереводовСтрокаПоискаРасширеннаяПодсказка" id="72"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="НаличиеПереводовСостояниеПросмотра" id="73">
+								<AdditionSource>
+									<Item>НаличиеПереводов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="НаличиеПереводовСостояниеПросмотраКонтекстноеМеню" id="74"/>
+								<ExtendedTooltip name="НаличиеПереводовСостояниеПросмотраРасширеннаяПодсказка" id="75"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="НаличиеПереводовУправлениеПоиском" id="76">
+								<AdditionSource>
+									<Item>НаличиеПереводов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="НаличиеПереводовУправлениеПоискомКонтекстноеМеню" id="77"/>
+								<ExtendedTooltip name="НаличиеПереводовУправлениеПоискомРасширеннаяПодсказка" id="78"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">Выбор</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="НаличиеПереводовДоговор" id="79">
+									<DataPath>НаличиеПереводов.Договор</DataPath>
+									<ContextMenu name="НаличиеПереводовДоговорКонтекстноеМеню" id="80"/>
+									<ExtendedTooltip name="НаличиеПереводовДоговорРасширеннаяПодсказка" id="81"/>
+								</LabelField>
+								<LabelField name="НаличиеПереводовДоговорНомер" id="82">
+									<DataPath>НаличиеПереводов.ДоговорНомер</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Номер</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>20</MaxWidth>
+									<ContextMenu name="НаличиеПереводовДоговорНомерКонтекстноеМеню" id="83"/>
+									<ExtendedTooltip name="НаличиеПереводовДоговорНомерРасширеннаяПодсказка" id="84"/>
+								</LabelField>
+								<LabelField name="НаличиеПереводовФизЛицо" id="91">
+									<DataPath>НаличиеПереводов.ФизЛицо</DataPath>
+									<ContextMenu name="НаличиеПереводовФизЛицоКонтекстноеМеню" id="92"/>
+									<ExtendedTooltip name="НаличиеПереводовФизЛицоРасширеннаяПодсказка" id="93"/>
+								</LabelField>
+								<LabelField name="НаличиеПереводовФизЛицоКод" id="94">
+									<DataPath>НаличиеПереводов.ФизЛицоКод</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Код</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НаличиеПереводовФизЛицоКодКонтекстноеМеню" id="95"/>
+									<ExtendedTooltip name="НаличиеПереводовФизЛицоКодРасширеннаяПодсказка" id="96"/>
+								</LabelField>
+								<LabelField name="НаличиеПереводовКоличествоПереводов" id="100">
+									<ContextMenu name="НаличиеПереводовКоличествоПереводовКонтекстноеМеню" id="101"/>
+									<ExtendedTooltip name="НаличиеПереводовКоличествоПереводовРасширеннаяПодсказка" id="102"/>
+								</LabelField>
+								<LabelField name="НаличиеПереводовКоличествоПереводовПоРегиструСтуденты" id="88">
+									<DataPath>НаличиеПереводов.КоличествоПереводовПоРегиструСтуденты</DataPath>
+									<ContextMenu name="НаличиеПереводовКоличествоПереводовПоРегиструСтудентыКонтекстноеМеню" id="89"/>
+									<ExtendedTooltip name="НаличиеПереводовКоличествоПереводовПоРегиструСтудентыРасширеннаяПодсказка" id="90"/>
+								</LabelField>
+								<LabelField name="НаличиеПереводовКоличествоПереводовПоДопСоглашениям" id="85">
+									<DataPath>НаличиеПереводов.КоличествоПереводовПоДопСоглашениям</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Кол-во проведенных доп. соглашений на перевод (изменение номенклатуры)</v8:content>
+										</v8:item>
+									</Title>
+									<Width>30</Width>
+									<MaxWidth>50</MaxWidth>
+									<ContextMenu name="НаличиеПереводовКоличествоПереводовПоДопСоглашениямКонтекстноеМеню" id="86"/>
+									<ExtendedTooltip name="НаличиеПереводовКоличествоПереводовПоДопСоглашениямРасширеннаяПодсказка" id="87"/>
+								</LabelField>
+								<InputField name="НаличиеПереводовОписаниеОшибки" id="113">
+									<DataPath>НаличиеПереводов.ОписаниеОшибки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<ContextMenu name="НаличиеПереводовОписаниеОшибкиКонтекстноеМеню" id="114"/>
+									<ExtendedTooltip name="НаличиеПереводовОписаниеОшибкиРасширеннаяПодсказка" id="115"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПроверкаОплат" id="120">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверка оплат</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа проверка оплат</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПроверкаОплатРасширеннаяПодсказка" id="121"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация2" id="215">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выбран помеченный на удаление договор - исправьте на верный договор; Выбран контрагент не фигурирующий в договоре (возможно совпадает лишь по наименованию)</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация2КонтекстноеМеню" id="216"/>
+							<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="217"/>
+						</LabelDecoration>
+						<Button name="СформироватьОплаты" id="230">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СформироватьОплаты</CommandName>
+							<ExtendedTooltip name="СформироватьОплатыРасширеннаяПодсказка" id="231"/>
+						</Button>
+						<UsualGroup name="ГруппаПользовательскиеНастройки2" id="213">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользовательские настройки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользовательские настройки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПользовательскиеНастройки2РасширеннаяПодсказка" id="214"/>
+						</UsualGroup>
+						<Table name="Оплаты" id="122">
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<InitialListView>End</InitialListView>
+							<EnableStartDrag>true</EnableStartDrag>
+							<DataPath>Оплаты</DataPath>
+							<RowPictureDataPath>Оплаты.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<UserSettingsGroup>ГруппаПользовательскиеНастройки2</UserSettingsGroup>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="ОплатыКонтекстноеМеню" id="123"/>
+							<AutoCommandBar name="ОплатыКоманднаяПанель" id="124"/>
+							<ExtendedTooltip name="ОплатыРасширеннаяПодсказка" id="125"/>
+							<SearchStringAddition name="ОплатыСтрокаПоиска" id="126">
+								<AdditionSource>
+									<Item>Оплаты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОплатыСтрокаПоискаКонтекстноеМеню" id="127"/>
+								<ExtendedTooltip name="ОплатыСтрокаПоискаРасширеннаяПодсказка" id="128"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ОплатыСостояниеПросмотра" id="129">
+								<AdditionSource>
+									<Item>Оплаты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОплатыСостояниеПросмотраКонтекстноеМеню" id="130"/>
+								<ExtendedTooltip name="ОплатыСостояниеПросмотраРасширеннаяПодсказка" id="131"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ОплатыУправлениеПоиском" id="132">
+								<AdditionSource>
+									<Item>Оплаты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ОплатыУправлениеПоискомКонтекстноеМеню" id="133"/>
+								<ExtendedTooltip name="ОплатыУправлениеПоискомРасширеннаяПодсказка" id="134"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ОплатыДата" id="135">
+									<DataPath>Оплаты.Дата</DataPath>
+									<ContextMenu name="ОплатыДатаКонтекстноеМеню" id="136"/>
+									<ExtendedTooltip name="ОплатыДатаРасширеннаяПодсказка" id="137"/>
+								</LabelField>
+								<LabelField name="ОплатыНомер" id="138">
+									<DataPath>Оплаты.Номер</DataPath>
+									<ContextMenu name="ОплатыНомерКонтекстноеМеню" id="139"/>
+									<ExtendedTooltip name="ОплатыНомерРасширеннаяПодсказка" id="140"/>
+								</LabelField>
+								<LabelField name="ОплатыВидОперации" id="147">
+									<DataPath>Оплаты.ВидОперации</DataPath>
+									<ContextMenu name="ОплатыВидОперацииКонтекстноеМеню" id="148"/>
+									<ExtendedTooltip name="ОплатыВидОперацииРасширеннаяПодсказка" id="149"/>
+								</LabelField>
+								<LabelField name="ОплатыДоговорКонтрагента" id="221">
+									<DataPath>Оплаты.ДоговорКонтрагента</DataPath>
+									<ContextMenu name="ОплатыДоговорКонтрагентаКонтекстноеМеню" id="222"/>
+									<ExtendedTooltip name="ОплатыДоговорКонтрагентаРасширеннаяПодсказка" id="223"/>
+								</LabelField>
+								<LabelField name="ОплатыПлательщик" id="224">
+									<DataPath>Оплаты.Плательщик</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контрагент</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОплатыПлательщикКонтекстноеМеню" id="225"/>
+									<ExtendedTooltip name="ОплатыПлательщикРасширеннаяПодсказка" id="226"/>
+								</LabelField>
+								<LabelField name="ОплатыОрганизация" id="189">
+									<DataPath>Оплаты.Организация</DataPath>
+									<ContextMenu name="ОплатыОрганизацияКонтекстноеМеню" id="190"/>
+									<ExtendedTooltip name="ОплатыОрганизацияРасширеннаяПодсказка" id="191"/>
+								</LabelField>
+								<LabelField name="ОплатыМестоОбучения" id="174">
+									<DataPath>Оплаты.МестоОбучения</DataPath>
+									<ContextMenu name="ОплатыМестоОбученияКонтекстноеМеню" id="175"/>
+									<ExtendedTooltip name="ОплатыМестоОбученияРасширеннаяПодсказка" id="176"/>
+								</LabelField>
+								<LabelField name="ОплатыНоменклатура" id="180">
+									<DataPath>~Оплаты.Номенклатура</DataPath>
+									<ContextMenu name="ОплатыНоменклатураКонтекстноеМеню" id="181"/>
+									<ExtendedTooltip name="ОплатыНоменклатураРасширеннаяПодсказка" id="182"/>
+								</LabelField>
+								<LabelField name="ОплатыОтветственный" id="192">
+									<DataPath>Оплаты.Ответственный</DataPath>
+									<ContextMenu name="ОплатыОтветственныйКонтекстноеМеню" id="193"/>
+									<ExtendedTooltip name="ОплатыОтветственныйРасширеннаяПодсказка" id="194"/>
+								</LabelField>
+								<LabelField name="ОплатыСуммаКОплате" id="201">
+									<DataPath>~Оплаты.СуммаКОплате</DataPath>
+									<ContextMenu name="ОплатыСуммаКОплатеКонтекстноеМеню" id="202"/>
+									<ExtendedTooltip name="ОплатыСуммаКОплатеРасширеннаяПодсказка" id="203"/>
+								</LabelField>
+								<LabelField name="ОплатыОписаниеОшибки" id="227">
+									<DataPath>Оплаты.ОписаниеОшибки</DataPath>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<ContextMenu name="ОплатыОписаниеОшибкиКонтекстноеМеню" id="228"/>
+									<ExtendedTooltip name="ОплатыОписаниеОшибкиРасширеннаяПодсказка" id="229"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПервичныйДоговор" id="60">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверка выбора первичного договора</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа первичный договор</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПервичныйДоговорРасширеннаяПодсказка" id="61"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация1" id="1">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:ТекстИнформационнойНадписи</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Во всех приказах по движению контингента должен быть выбран Первичный договор. 
+
+Первичный договор - это значит первый договор в цепочке перезаключений. Если перезаключений не было то договор считается первичным.
+
+Это необходимо сделать перед переходом для того чтобы в новую систему перенесся верный статус студента. А также для дальнейшей правильности учета движений контингента.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="3"/>
+						</LabelDecoration>
+						<InputField name="ДатаСреза" id="55">
+							<DataPath>ДатаСреза</DataPath>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ДатаСрезаКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ДатаСрезаРасширеннаяПодсказка" id="57"/>
+							<Events>
+								<Event name="OnChange">ДатаСрезаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<UsualGroup name="ГруппаПользовательскиеНастройки" id="41">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользовательские настройки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа пользовательские настройки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПользовательскиеНастройкиРасширеннаяПодсказка" id="42"/>
+						</UsualGroup>
+						<Button name="СформироватьРегистрСтуденты" id="232">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СформироватьРегистрСтуденты</CommandName>
+							<ExtendedTooltip name="СформироватьРегистрСтудентыРасширеннаяПодсказка" id="233"/>
+						</Button>
+						<Table name="РегистрСтуденты" id="4">
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<InitialListView>End</InitialListView>
+							<EnableStartDrag>true</EnableStartDrag>
+							<DataPath>РегистрСтуденты</DataPath>
+							<RowPictureDataPath>РегистрСтуденты.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<UserSettingsGroup>ГруппаПользовательскиеНастройки</UserSettingsGroup>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="РегистрСтудентыКонтекстноеМеню" id="5"/>
+							<AutoCommandBar name="РегистрСтудентыКоманднаяПанель" id="6"/>
+							<ExtendedTooltip name="РегистрСтудентыРасширеннаяПодсказка" id="7"/>
+							<SearchStringAddition name="РегистрСтудентыСтрокаПоиска" id="8">
+								<AdditionSource>
+									<Item>РегистрСтуденты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РегистрСтудентыСтрокаПоискаКонтекстноеМеню" id="9"/>
+								<ExtendedTooltip name="РегистрСтудентыСтрокаПоискаРасширеннаяПодсказка" id="10"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РегистрСтудентыСостояниеПросмотра" id="11">
+								<AdditionSource>
+									<Item>РегистрСтуденты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РегистрСтудентыСостояниеПросмотраКонтекстноеМеню" id="12"/>
+								<ExtendedTooltip name="РегистрСтудентыСостояниеПросмотраРасширеннаяПодсказка" id="13"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РегистрСтудентыУправлениеПоиском" id="14">
+								<AdditionSource>
+									<Item>РегистрСтуденты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РегистрСтудентыУправлениеПоискомКонтекстноеМеню" id="15"/>
+								<ExtendedTooltip name="РегистрСтудентыУправлениеПоискомРасширеннаяПодсказка" id="16"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="РегистрСтудентыПериод" id="26">
+									<DataPath>РегистрСтуденты.Период</DataPath>
+									<ContextMenu name="РегистрСтудентыПериодКонтекстноеМеню" id="27"/>
+									<ExtendedTooltip name="РегистрСтудентыПериодРасширеннаяПодсказка" id="28"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыРегистратор" id="29">
+									<DataPath>РегистрСтуденты.Регистратор</DataPath>
+									<ContextMenu name="РегистрСтудентыРегистраторКонтекстноеМеню" id="30"/>
+									<ExtendedTooltip name="РегистрСтудентыРегистраторРасширеннаяПодсказка" id="31"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыОписаниеОшибки" id="20">
+									<DataPath>РегистрСтуденты.ОписаниеОшибки</DataPath>
+									<TextColor>style:SpecialTextColor</TextColor>
+									<ContextMenu name="РегистрСтудентыОписаниеОшибкиКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="РегистрСтудентыОписаниеОшибкиРасширеннаяПодсказка" id="22"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыКодСтудента" id="49">
+									<DataPath>РегистрСтуденты.КодСтудента</DataPath>
+									<ContextMenu name="РегистрСтудентыКодСтудентаКонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="РегистрСтудентыКодСтудентаРасширеннаяПодсказка" id="51"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыСтудент" id="35">
+									<DataPath>РегистрСтуденты.Студент</DataPath>
+									<ContextMenu name="РегистрСтудентыСтудентКонтекстноеМеню" id="36"/>
+									<ExtendedTooltip name="РегистрСтудентыСтудентРасширеннаяПодсказка" id="37"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыСтатусУчащегося" id="32">
+									<DataPath>РегистрСтуденты.СтатусУчащегося</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Статус</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="РегистрСтудентыСтатусУчащегосяКонтекстноеМеню" id="33"/>
+									<ExtendedTooltip name="РегистрСтудентыСтатусУчащегосяРасширеннаяПодсказка" id="34"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыДоговор" id="17">
+									<DataPath>РегистрСтуденты.Договор</DataPath>
+									<ContextMenu name="РегистрСтудентыДоговорКонтекстноеМеню" id="18"/>
+									<ExtendedTooltip name="РегистрСтудентыДоговорРасширеннаяПодсказка" id="19"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыОрганизация" id="23">
+									<DataPath>РегистрСтуденты.Организация</DataPath>
+									<ContextMenu name="РегистрСтудентыОрганизацияКонтекстноеМеню" id="24"/>
+									<ExtendedTooltip name="РегистрСтудентыОрганизацияРасширеннаяПодсказка" id="25"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыМестоОбучения" id="43">
+									<DataPath>РегистрСтуденты.МестоОбучения</DataPath>
+									<ContextMenu name="РегистрСтудентыМестоОбученияКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="РегистрСтудентыМестоОбученияРасширеннаяПодсказка" id="45"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыКодФизЛица" id="52">
+									<DataPath>РегистрСтуденты.КодФизЛица</DataPath>
+									<ContextMenu name="РегистрСтудентыКодФизЛицаКонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="РегистрСтудентыКодФизЛицаРасширеннаяПодсказка" id="54"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыФизЛицо" id="38">
+									<DataPath>РегистрСтуденты.ФизЛицо</DataPath>
+									<ContextMenu name="РегистрСтудентыФизЛицоКонтекстноеМеню" id="39"/>
+									<ExtendedTooltip name="РегистрСтудентыФизЛицоРасширеннаяПодсказка" id="40"/>
+								</LabelField>
+								<LabelField name="РегистрСтудентыУчебныйГод" id="46">
+									<DataPath>РегистрСтуденты.УчебныйГод</DataPath>
+									<ContextMenu name="РегистрСтудентыУчебныйГодКонтекстноеМеню" id="47"/>
+									<ExtendedTooltip name="РегистрСтудентыУчебныйГодРасширеннаяПодсказка" id="48"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаИсправления" id="116">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Прочее (только для полных прав)</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа исправления</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаИсправленияРасширеннаяПодсказка" id="117"/>
+					<ChildItems>
+						<Button name="ЗаполнитьНоменлатуру" id="118">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ЗаполнитьНоменлатуру</CommandName>
+							<ExtendedTooltip name="ЗаполнитьНоменлатуруРасширеннаяПодсказка" id="119"/>
+						</Button>
+						<Button name="ПроверитьСкидки" id="234">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПроверитьСкидки</CommandName>
+							<ExtendedTooltip name="ПроверитьСкидкиРасширеннаяПодсказка" id="235"/>
+						</Button>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПроверкаОшибокПередПереходомНаНовуюСистемуРсО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="РегистрСтуденты" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистр студенты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	Ст.Период КАК Период,
+	Ст.Регистратор КАК Регистратор,
+	Ст.Организация КАК Организация,
+	Ст.Студент КАК Студент,
+	Ст.Студент.Код КАК КодСтудента,
+	Ст.Студент.ФизЛицо.Код КАК КодФизЛица,
+	Ст.Студент.ФизЛицо КАК ФизЛицо,
+	Ст.СтатусУчащегося КАК СтатусУчащегося,
+	Ст.Договор КАК Договор,
+	ВЫБОР
+		КОГДА Ст.Договор = ЗНАЧЕНИЕ(Документ.ДоговорыСтудентов.ПустаяСсылка)
+			ТОГДА "Не выбран договор"
+		ИНАЧЕ ВЫБОР
+				КОГДА ЕСТЬNULL(Перезаключение.ИсходныйДоговор, Ст.Договор) &lt;&gt; Ст.Договор
+					ТОГДА "Выбран не первичный договор"
+				ИНАЧЕ ""
+			КОНЕЦ + ВЫБОР
+				КОГДА Ст.Договор.ПометкаУдаления
+					ТОГДА " Помечен на удаление"
+				ИНАЧЕ ""
+			КОНЕЦ + ВЫБОР
+				КОГДА ДанныеПоДоговорам.Договор ЕСТЬ NULL
+						И ДоговорОбучающиеся.Ссылка ЕСТЬ NULL
+					ТОГДА " Договор не относится к физ. лицу"
+				ИНАЧЕ ""
+			КОНЕЦ
+	КОНЕЦ КАК ОписаниеОшибки,
+	Ст.УчебныйГод КАК УчебныйГод,
+	Ст.МестоОбучения КАК МестоОбучения
+ИЗ
+	РегистрСведений.is_Студенты КАК Ст
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних(&amp;ДатаСреза, ) КАК is_СтудентыСрезПоследних
+		ПО Ст.Организация = is_СтудентыСрезПоследних.Организация
+			И Ст.Студент = is_СтудентыСрезПоследних.Студент
+			И (НЕ is_СтудентыСрезПоследних.СтатусУчащегося В (ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.Отчислен), ЗНАЧЕНИЕ(Перечисление.СтатусыУчащихся.Окончил)))
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.РасторжениеДоговора КАК Перезаключение
+		ПО Ст.Договор = Перезаключение.НовыйДоговор
+			И (Перезаключение.Проведен)
+			И (Перезаключение.ВидОперации = ЗНАЧЕНИЕ(Перечисление.ВидыОперацийРасторжениеДоговора.СменаКонтрагента))
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДанныеПоДоговорам КАК ДанныеПоДоговорам
+		ПО Ст.Договор = ДанныеПоДоговорам.Договор
+			И Ст.Студент.ФизЛицо = ДанныеПоДоговорам.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДоговорыСтудентов.Обучающиеся КАК ДоговорОбучающиеся
+		ПО Ст.Договор = ДоговорОбучающиеся.Ссылка
+			И Ст.Студент.ФизЛицо = ДоговорОбучающиеся.ФизЛицо
+ГДЕ
+	Ст.Организация = &amp;Организация
+	И (&amp;МестоОбучения = ЗНАЧЕНИЕ(Справочник.МестоОбучения.ПустаяСсылка)
+			ИЛИ Ст.МестоОбучения = &amp;МестоОбучения)
+	И Ст.ОсновыОбучения = ЗНАЧЕНИЕ(Перечисление.is_ОсновыОбучения.КоммерческоеОбучение)
+	И ВЫБОР
+			КОГДА Ст.Договор = ЗНАЧЕНИЕ(Документ.ДоговорыСтудентов.ПустаяСсылка)
+				ТОГДА "Не выбран договор"
+			ИНАЧЕ ВЫБОР
+					КОГДА ЕСТЬNULL(Перезаключение.ИсходныйДоговор, Ст.Договор) &lt;&gt; Ст.Договор
+						ТОГДА "Выбран не первичный договор"
+					ИНАЧЕ ""
+				КОНЕЦ + ВЫБОР
+					КОГДА Ст.Договор.ПометкаУдаления
+						ТОГДА " Помечен на удаление"
+					ИНАЧЕ ""
+				КОНЕЦ + ВЫБОР
+					КОГДА ДанныеПоДоговорам.Договор ЕСТЬ NULL
+							И ДоговорОбучающиеся.Ссылка ЕСТЬ NULL
+						ТОГДА " Договор не относится к физ. лицу"
+					ИНАЧЕ ""
+				КОНЕЦ
+		КОНЕЦ &lt;&gt; ""</QueryText>
+				<MainTable>InformationRegister.is_Студенты</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Период</dcsset:field>
+							<dcsset:orderType>Desc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ДатаСреза" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата среза</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+			<Save>
+				<Field>ДатаСреза</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="НаличиеПереводов" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистр студенты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Договор" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДоговорыСтудентов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДоговорНомер" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФизЛицо" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физ лицо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФизЛицоКод" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физ лицо код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>20</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПереводовПоРегиструСтуденты" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество переводов по регистру студенты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПереводовПоДопСоглашениям" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество переводов по проведенным доп. соглашениям</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОписаниеОшибки" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>256</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Организация" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+			<Save>
+				<Field>Организация</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="МестоОбучения" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Место обучения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.МестоОбучения</v8:Type>
+			</Type>
+			<Save>
+				<Field>МестоОбучения</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Оплаты" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оплаты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ДокументУчетОплаты.Ссылка КАК Ссылка,
+	ДокументУчетОплаты.Номер КАК Номер,
+	ДокументУчетОплаты.Дата КАК Дата,
+	ДокументУчетОплаты.ВидОперации КАК ВидОперации,
+	ДокументУчетОплаты.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	ДокументУчетОплаты.МестоОбучения КАК МестоОбучения,
+	ДокументУчетОплаты.Организация КАК Организация,
+	ДокументУчетОплаты.Ответственный КАК Ответственный,
+	ДокументУчетОплаты.Плательщик КАК Плательщик,
+	ДокументУчетОплаты.СуммаДокумента КАК СуммаДокумента,
+	ВЫБОР
+		КОГДА ДокументУчетОплаты.ДоговорКонтрагента.ПометкаУдаления
+			ТОГДА "Договор помечен на удаление"
+		КОГДА ДокументУчетОплаты.Плательщик &lt;&gt; ЗНАЧЕНИЕ(Справочник.Плательщики.ПустаяСсылка)
+				И ПлательщикиПоДоговорам.Плательщик ЕСТЬ NULL
+				И ДоговорыСтудентов.Плательщик ЕСТЬ NULL
+			ТОГДА "Контрагент не относится к договору"
+		ИНАЧЕ ""
+	КОНЕЦ КАК ОписаниеОшибки
+ИЗ
+	Документ.УчетОплаты КАК ДокументУчетОплаты
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПлательщикиПоДоговорам КАК ПлательщикиПоДоговорам
+		ПО ДокументУчетОплаты.ДоговорКонтрагента = ПлательщикиПоДоговорам.Договор
+			И ДокументУчетОплаты.Плательщик = ПлательщикиПоДоговорам.Плательщик
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДоговорыСтудентов.Плательщики КАК ДоговорыСтудентов
+		ПО ДокументУчетОплаты.ДоговорКонтрагента = ДоговорыСтудентов.Ссылка
+			И ДокументУчетОплаты.Плательщик = ДоговорыСтудентов.Плательщик
+			И (НЕ ДоговорыСтудентов.Ссылка.Проведен)
+			И (НЕ ДоговорыСтудентов.Ссылка.ПометкаУдаления)
+ГДЕ
+	ДокументУчетОплаты.Организация = &amp;Организация
+	И (&amp;МестоОбучения = ЗНАЧЕНИЕ(Справочник.МестоОбучения.ПустаяСсылка)
+			ИЛИ ДокументУчетОплаты.МестоОбучения = &amp;МестоОбучения)
+	И ДокументУчетОплаты.ДоговорКонтрагента.Дата &gt;= ДАТАВРЕМЯ(2017, 1, 1)
+	И ДокументУчетОплаты.Проведен
+	И ВЫБОР
+			КОГДА ДокументУчетОплаты.ДоговорКонтрагента.ПометкаУдаления
+				ТОГДА "Договор помечен на удаление"
+			КОГДА ДокументУчетОплаты.Плательщик &lt;&gt; ЗНАЧЕНИЕ(Справочник.Плательщики.ПустаяСсылка)
+					И ПлательщикиПоДоговорам.Плательщик ЕСТЬ NULL
+					И ДоговорыСтудентов.Плательщик ЕСТЬ NULL
+				ТОГДА "Контрагент не относится к договору"
+			ИНАЧЕ ""
+		КОНЕЦ &lt;&gt; ""</QueryText>
+				<MainTable>Document.УчетОплаты</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ТаблицаСообщений" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица сообщений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Текст" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьНаличиеПереводов" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать наличие переводов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать наличие переводов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьНаличиеПереводов</Action>
+		</Command>
+		<Command name="ЗаполнитьНоменлатуру" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить номенлатуру</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗаполнитьНоменлатуру</Action>
+		</Command>
+		<Command name="СформироватьОплаты" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать оплаты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьОплаты</Action>
+		</Command>
+		<Command name="СформироватьРегистрСтуденты" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать регистр студенты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьРегистрСтуденты</Action>
+		</Command>
+		<Command name="ПроверитьСкидки" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить скидки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить скидки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьСкидки</Action>
+		</Command>
+	</Commands>
+</Form>

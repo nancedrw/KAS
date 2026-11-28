@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="СистемаКонтроляДоступа" id="1">
+			<DataPath>Объект.СистемаКонтроляДоступа</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="СистемаКонтроляДоступаКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="СистемаКонтроляДоступаРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<UsualGroup name="ГруппаСрокДействия" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа срок действия</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа срок действия</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСрокДействияРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<InputField name="КоличествоЛет" id="4">
+					<DataPath>Объект.КоличествоЛет</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Срок действия карт окончился более (г.)</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="КоличествоЛетКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="КоличествоЛетРасширеннаяПодсказка" id="6"/>
+					<Events>
+						<Event name="OnChange">КоличествоЛетПриИзменении</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="СрокДействияКарт" id="7">
+					<DataPath>Объект.СрокДействияКарт</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Срок действия карт до</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СрокДействияКартКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="СрокДействияКартРасширеннаяПодсказка" id="9"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПолучатьДанныеКарт" id="79">
+					<DataPath>ПолучатьДанныеКарт</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПолучатьДанныеКартКонтекстноеМеню" id="80"/>
+					<ExtendedTooltip name="ПолучатьДанныеКартРасширеннаяПодсказка" id="81"/>
+					<Events>
+						<Event name="OnChange">ПолучатьДанныеКартПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="ФизическиеЛица" id="12">
+			<ChangeRowSet>false</ChangeRowSet>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ФизическиеЛица</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ФизическиеЛицаКонтекстноеМеню" id="13"/>
+			<AutoCommandBar name="ФизическиеЛицаКоманднаяПанель" id="14">
+				<ChildItems>
+					<Button name="ФизическиеЛицаУстановитьФлажки" id="69">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьФлажки</CommandName>
+						<ExtendedTooltip name="ФизическиеЛицаУстановитьФлажкиРасширеннаяПодсказка" id="70"/>
+					</Button>
+					<Button name="ФизическиеЛицаСнятьФлажки" id="71">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьФлажки</CommandName>
+						<ExtendedTooltip name="ФизическиеЛицаСнятьФлажкиРасширеннаяПодсказка" id="72"/>
+					</Button>
+					<Button name="ФизическиеЛицаНайтиНеактивныеКарты" id="34">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.НайтиНеактивныеКарты</CommandName>
+						<ExtendedTooltip name="ФизическиеЛицаНайтиНеактивныеКартыРасширеннаяПодсказка" id="35"/>
+					</Button>
+					<Button name="ФизическиеЛицаУдалитьДанные" id="67">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УдалитьДанные</CommandName>
+						<ExtendedTooltip name="ФизическиеЛицаУдалитьДанныеРасширеннаяПодсказка" id="68"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ФизическиеЛицаРасширеннаяПодсказка" id="15"/>
+			<SearchStringAddition name="ФизическиеЛицаСтрокаПоиска" id="16">
+				<AdditionSource>
+					<Item>ФизическиеЛица</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ФизическиеЛицаСтрокаПоискаКонтекстноеМеню" id="17"/>
+				<ExtendedTooltip name="ФизическиеЛицаСтрокаПоискаРасширеннаяПодсказка" id="18"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ФизическиеЛицаСостояниеПросмотра" id="19">
+				<AdditionSource>
+					<Item>ФизическиеЛица</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ФизическиеЛицаСостояниеПросмотраКонтекстноеМеню" id="20"/>
+				<ExtendedTooltip name="ФизическиеЛицаСостояниеПросмотраРасширеннаяПодсказка" id="21"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ФизическиеЛицаУправлениеПоиском" id="22">
+				<AdditionSource>
+					<Item>ФизическиеЛица</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ФизическиеЛицаУправлениеПоискомКонтекстноеМеню" id="23"/>
+				<ExtendedTooltip name="ФизическиеЛицаУправлениеПоискомРасширеннаяПодсказка" id="24"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnActivateRow">ФизическиеЛицаПриАктивизацииСтроки</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ФизическиеЛицаНомерСтроки" id="25">
+					<DataPath>Объект.ФизическиеЛица.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ФизическиеЛицаНомерСтрокиКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ФизическиеЛицаНомерСтрокиРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<CheckBoxField name="ФизическиеЛицаИспользовать" id="73">
+					<DataPath>Объект.ФизическиеЛица.Использовать</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ShowInHeader>false</ShowInHeader>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ФизическиеЛицаИспользоватьКонтекстноеМеню" id="74"/>
+					<ExtendedTooltip name="ФизическиеЛицаИспользоватьРасширеннаяПодсказка" id="75"/>
+				</CheckBoxField>
+				<InputField name="ФизическиеЛицаФизическоеЛицо" id="28">
+					<DataPath>Объект.ФизическиеЛица.ФизическоеЛицо</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ФизическиеЛицаФизическоеЛицоКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ФизическиеЛицаФизическоеЛицоРасширеннаяПодсказка" id="30"/>
+				</InputField>
+				<InputField name="ФизическиеЛицаИдентификатор" id="31">
+					<DataPath>Объект.ФизическиеЛица.Идентификатор</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ФизическиеЛицаИдентификаторКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ФизическиеЛицаИдентификаторРасширеннаяПодсказка" id="33"/>
+				</InputField>
+				<InputField name="ФизическиеЛицаФИО" id="36">
+					<DataPath>Объект.ФизическиеЛица.ФИО</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ФизическиеЛицаФИОКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ФизическиеЛицаФИОРасширеннаяПодсказка" id="38"/>
+				</InputField>
+				<InputField name="ФизическиеЛицаТекстОшибки" id="76">
+					<DataPath>Объект.ФизическиеЛица.ТекстОшибки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ФизическиеЛицаТекстОшибкиКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ФизическиеЛицаТекстОшибкиРасширеннаяПодсказка" id="78"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="ГруппаКарты" id="82">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Карты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа карты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="ГруппаКартыРасширеннаяПодсказка" id="83"/>
+			<ChildItems>
+				<Table name="Карты" id="39">
+					<ChangeRowSet>false</ChangeRowSet>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>Объект.Карты</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="КартыКонтекстноеМеню" id="40"/>
+					<AutoCommandBar name="КартыКоманднаяПанель" id="41"/>
+					<ExtendedTooltip name="КартыРасширеннаяПодсказка" id="42"/>
+					<SearchStringAddition name="КартыСтрокаПоиска" id="43">
+						<AdditionSource>
+							<Item>Карты</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="КартыСтрокаПоискаКонтекстноеМеню" id="44"/>
+						<ExtendedTooltip name="КартыСтрокаПоискаРасширеннаяПодсказка" id="45"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="КартыСостояниеПросмотра" id="46">
+						<AdditionSource>
+							<Item>Карты</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="КартыСостояниеПросмотраКонтекстноеМеню" id="47"/>
+						<ExtendedTooltip name="КартыСостояниеПросмотраРасширеннаяПодсказка" id="48"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="КартыУправлениеПоиском" id="49">
+						<AdditionSource>
+							<Item>Карты</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="КартыУправлениеПоискомКонтекстноеМеню" id="50"/>
+						<ExtendedTooltip name="КартыУправлениеПоискомРасширеннаяПодсказка" id="51"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<LabelField name="КартыНомерСтроки" id="52">
+							<DataPath>Объект.Карты.LineNumber</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КартыНомерСтрокиКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="КартыНомерСтрокиРасширеннаяПодсказка" id="54"/>
+						</LabelField>
+						<InputField name="КартыИдентификатор" id="55">
+							<DataPath>Объект.Карты.Идентификатор</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="КартыИдентификаторКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="КартыИдентификаторРасширеннаяПодсказка" id="57"/>
+						</InputField>
+						<InputField name="КартыИдентификаторКарты" id="58">
+							<DataPath>Объект.Карты.ИдентификаторКарты</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="КартыИдентификаторКартыКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="КартыИдентификаторКартыРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="КартыДействуетС" id="61">
+							<DataPath>Объект.Карты.ДействуетС</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="КартыДействуетСКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="КартыДействуетСРасширеннаяПодсказка" id="63"/>
+						</InputField>
+						<InputField name="КартыДействуетПо" id="64">
+							<DataPath>Объект.Карты.ДействуетПо</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="КартыДействуетПоКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="КартыДействуетПоРасширеннаяПодсказка" id="66"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПРОСТО_СКУД_УдалениеДанныхОтчисленныхСтудентов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>Объект.КоличествоЛет</Field>
+				<Field>Объект.СистемаКонтроляДоступа</Field>
+				<Field>Объект.СрокДействияКарт</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПолучатьДанныеКарт" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получать данные карт</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ПолучатьДанныеКарт</Field>
+			</Save>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ФизическиеЛица</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ФизическиеЛица.Удален</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="false" italic="false" underline="false" strikeout="true" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="НайтиНеактивныеКарты" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти неактивные карты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти неактивные карты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НайтиНеактивныеКарты</Action>
+		</Command>
+		<Command name="УдалитьДанные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьДанные</Action>
+		</Command>
+		<Command name="УстановитьФлажки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УстановитьФлажки</Action>
+		</Command>
+		<Command name="СнятьФлажки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьФлажки</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентовПрисутствовало</dataPath>
+			<field>СтудентовПрисутствовало</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Посещаемость,%</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МестоОбучения</dataPath>
+			<field>МестоОбучения</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(rnghs_ПосещаемостьСДО.Студент) КАК СтудентВсего,
+	is_СтудентыСрезПоследних.МестоОбучения КАК МестоОбучения
+ПОМЕСТИТЬ втСтудентовВсего
+ИЗ
+	РегистрСведений.rnghs_ПосещаемостьСДО КАК rnghs_ПосещаемостьСДО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО rnghs_ПосещаемостьСДО.Студент = is_СтудентыСрезПоследних.Студент
+			И rnghs_ПосещаемостьСДО.Организация = is_СтудентыСрезПоследних.Организация
+			И rnghs_ПосещаемостьСДО.МестоОбучения = is_СтудентыСрезПоследних.МестоОбучения
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеЗанятий КАК РасписаниеЗанятий
+		ПО rnghs_ПосещаемостьСДО.ВремяНачалаЗанятия = РасписаниеЗанятий.ВремяНачалаЗанятия
+			И rnghs_ПосещаемостьСДО.ВремяОкончанияЗанятия = РасписаниеЗанятий.ВремяОкончанияЗанятия
+			И rnghs_ПосещаемостьСДО.Дисциплина = РасписаниеЗанятий.Дисциплина
+			И rnghs_ПосещаемостьСДО.УчебнаяГруппа = РасписаниеЗанятий.УчебнаяГруппа
+ГДЕ
+	РасписаниеЗанятий.ДатаПроведения МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ДатаС, ДЕНЬ) И КОНЕЦПЕРИОДА(&amp;ДатаПо, ДЕНЬ)
+	И is_СтудентыСрезПоследних.Организация = &amp;Организация
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.МестоОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(rnghs_ПосещаемостьСДО.Студент) КАК СтудентПРисутствовали,
+	is_СтудентыСрезПоследних.МестоОбучения КАК МестоОбучения
+ПОМЕСТИТЬ СтудентовПрисутствовало
+ИЗ
+	РегистрСведений.rnghs_ПосещаемостьСДО КАК rnghs_ПосещаемостьСДО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО rnghs_ПосещаемостьСДО.Студент = is_СтудентыСрезПоследних.Студент
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеЗанятий КАК РасписаниеЗанятий
+		ПО rnghs_ПосещаемостьСДО.ВремяНачалаЗанятия = РасписаниеЗанятий.ВремяНачалаЗанятия
+			И rnghs_ПосещаемостьСДО.ВремяОкончанияЗанятия = РасписаниеЗанятий.ВремяОкончанияЗанятия
+			И rnghs_ПосещаемостьСДО.Дисциплина = РасписаниеЗанятий.Дисциплина
+			И rnghs_ПосещаемостьСДО.УчебнаяГруппа = РасписаниеЗанятий.УчебнаяГруппа
+ГДЕ
+	РасписаниеЗанятий.ДатаПроведения МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ДатаС, ДЕНЬ) И КОНЕЦПЕРИОДА(&amp;ДатаПо, ДЕНЬ)
+	И rnghs_ПосещаемостьСДО.ПрисутствиеНаЗанятии
+	И is_СтудентыСрезПоследних.Организация = &amp;Организация
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.МестоОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(rnghs_ПосещаемостьСДО.Студент) КАК СтудентОтсутствие,
+	is_СтудентыСрезПоследних.МестоОбучения КАК МестоОбучения
+ПОМЕСТИТЬ СтудентовОтсутствовало
+ИЗ
+	РегистрСведений.rnghs_ПосещаемостьСДО КАК rnghs_ПосещаемостьСДО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО rnghs_ПосещаемостьСДО.Студент = is_СтудентыСрезПоследних.Студент
+			И rnghs_ПосещаемостьСДО.Организация = is_СтудентыСрезПоследних.Организация
+			И rnghs_ПосещаемостьСДО.МестоОбучения = is_СтудентыСрезПоследних.МестоОбучения
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеЗанятий КАК РасписаниеЗанятий
+		ПО rnghs_ПосещаемостьСДО.ВремяНачалаЗанятия = РасписаниеЗанятий.ВремяНачалаЗанятия
+			И rnghs_ПосещаемостьСДО.ВремяОкончанияЗанятия = РасписаниеЗанятий.ВремяОкончанияЗанятия
+			И rnghs_ПосещаемостьСДО.Дисциплина = РасписаниеЗанятий.Дисциплина
+			И rnghs_ПосещаемостьСДО.УчебнаяГруппа = РасписаниеЗанятий.УчебнаяГруппа
+ГДЕ
+	РасписаниеЗанятий.ДатаПроведения МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ДатаС, ДЕНЬ) И КОНЕЦПЕРИОДА(&amp;ДатаПо, ДЕНЬ)
+	И НЕ rnghs_ПосещаемостьСДО.ПрисутствиеНаЗанятии
+	И is_СтудентыСрезПоследних.Организация = &amp;Организация
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.МестоОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ВЫБОР
+		КОГДА втСтудентовВсего.СтудентВсего &lt;&gt; 0
+			ТОГДА ВЫБОР
+					КОГДА СтудентовПрисутствовало.СтудентПРисутствовали ЕСТЬ NULL
+						ТОГДА 0
+					ИНАЧЕ ВЫРАЗИТЬ(100 * (СтудентовПрисутствовало.СтудентПРисутствовали / втСтудентовВсего.СтудентВсего) КАК ЧИСЛО(15, 2))
+				КОНЕЦ
+		ИНАЧЕ 0
+	КОНЕЦ КАК СтудентовПрисутствовало,
+	втСтудентовВсего.МестоОбучения КАК МестоОбучения
+ИЗ
+	втСтудентовВсего КАК втСтудентовВсего
+		ЛЕВОЕ СОЕДИНЕНИЕ СтудентовПрисутствовало КАК СтудентовПрисутствовало
+		ПО втСтудентовВсего.МестоОбучения = СтудентовПрисутствовало.МестоОбучения
+		ЛЕВОЕ СОЕДИНЕНИЕ СтудентовОтсутствовало КАК СтудентовОтсутствовало
+		ПО втСтудентовВсего.МестоОбучения = СтудентовОтсутствовало.МестоОбучения</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаС</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата С</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаПо</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата по</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МестоОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтудентовПрисутствовало</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаС</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>fdc77b94-2d0d-425b-888a-552fd01791bc</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>7b5210d1-7956-4a13-8e75-2d82a5f444b6</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаПо</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>d85b41ea-d6fd-4802-a86a-441c38d335f8</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>МестоОбучения</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>СтудентовПрисутствовало</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Формат</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧН=0</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Зеленый</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

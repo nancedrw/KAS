@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<CommandBarLocation>None</CommandBarLocation>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<ChildItems>
+		<Button name="СформироватьОтчет" id="8">
+			<Type>UsualButton</Type>
+			<Representation>PictureAndText</Representation>
+			<DefaultButton>true</DefaultButton>
+			<CommandName>Form.Command.СформироватьОтчет</CommandName>
+			<Picture>
+				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+			<ExtendedTooltip name="СформироватьОтчетРасширеннаяПодсказка" id="23"/>
+		</Button>
+		<UsualGroup name="ГруппаУчебныйГод" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа учебный год</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа учебный год</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаУчебныйГодРасширеннаяПодсказка" id="24"/>
+			<ChildItems>
+				<InputField name="УчебныйГод" id="1">
+					<DataPath>Отчет.УчебныйГод</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ClearButton>false</ClearButton>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="УчебныйГодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="25"/>
+				</InputField>
+				<InputField name="Дата" id="12">
+					<DataPath>Отчет.Дата</DataPath>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="26"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Организация" id="3">
+			<DataPath>Отчет.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ClearButton>false</ClearButton>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<CheckBoxField name="ЧетныйСеместр" id="14">
+			<DataPath>Отчет.ЧетныйСеместр</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЧетныйСеместрКонтекстноеМеню" id="15"/>
+			<ExtendedTooltip name="ЧетныйСеместрРасширеннаяПодсказка" id="28"/>
+		</CheckBoxField>
+		<Table name="МестаОбучения" id="16">
+			<HeightInTableRows>5</HeightInTableRows>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Отчет.МестаОбучения</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="МестаОбученияКонтекстноеМеню" id="17"/>
+			<AutoCommandBar name="МестаОбученияКоманднаяПанель" id="18"/>
+			<ExtendedTooltip name="МестаОбученияРасширеннаяПодсказка" id="29"/>
+			<SearchStringAddition name="МестаОбученияСтрокаПоиска" id="30">
+				<AdditionSource>
+					<Item>МестаОбучения</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="МестаОбученияСтрокаПоискаКонтекстноеМеню" id="31"/>
+				<ExtendedTooltip name="МестаОбученияСтрокаПоискаРасширеннаяПодсказка" id="32"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="МестаОбученияСостояниеПросмотра" id="33">
+				<AdditionSource>
+					<Item>МестаОбучения</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="МестаОбученияСостояниеПросмотраКонтекстноеМеню" id="34"/>
+				<ExtendedTooltip name="МестаОбученияСостояниеПросмотраРасширеннаяПодсказка" id="35"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="МестаОбученияУправлениеПоиском" id="36">
+				<AdditionSource>
+					<Item>МестаОбучения</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="МестаОбученияУправлениеПоискомКонтекстноеМеню" id="37"/>
+				<ExtendedTooltip name="МестаОбученияУправлениеПоискомРасширеннаяПодсказка" id="38"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="МестаОбученияНомерСтроки" id="19">
+					<DataPath>Отчет.МестаОбучения.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="МестаОбученияНомерСтрокиКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="МестаОбученияНомерСтрокиРасширеннаяПодсказка" id="39"/>
+				</LabelField>
+				<InputField name="МестаОбученияМестоОбучения" id="21">
+					<DataPath>Отчет.МестаОбучения.МестоОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="МестаОбученияМестоОбученияКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="МестаОбученияМестоОбученияРасширеннаяПодсказка" id="40"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<SpreadSheetDocumentField name="Результат" id="6">
+			<DataPath>Результат</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>None</TitleLocation>
+			<VerticalScrollBar>true</VerticalScrollBar>
+			<HorizontalScrollBar>true</HorizontalScrollBar>
+			<ContextMenu name="РезультатКонтекстноеМеню" id="7"/>
+			<ExtendedTooltip name="РезультатРасширеннаяПодсказка" id="41"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.ПлановаяУчебнаяНагрузкаППС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>1/0:b92b9692-983f-4026-b64e-b09302c6beda</Field>
+				<Field>Отчет.Дата</Field>
+				<Field>Отчет.Организация</Field>
+				<Field>Отчет.УчебныйГод</Field>
+				<Field>Отчет.ЧетныйСеместр</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Результат" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьОтчет" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СформироватьОтчет</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

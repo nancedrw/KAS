@@ -1,0 +1,588 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="Сформировать" id="13">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.СформироватьОтчет</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.Сформировать</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+					<xr:TransparentPixel x="13" y="2"/>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Сформировать</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="СформироватьРасширеннаяПодсказка" id="17"/>
+			</Button>
+			<Button name="ФормаСохранитьExcel" id="111">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СохранитьExcel</CommandName>
+				<ExtendedTooltip name="ФормаСохранитьExcelРасширеннаяПодсказка" id="112"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ОсновнаяГруппа" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основная группа</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основная группа</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОсновнаяГруппаРасширеннаяПодсказка" id="18"/>
+			<ChildItems>
+				<UsualGroup name="ЛеваяГруппа" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая группа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая группа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ЛеваяГруппаРасширеннаяПодсказка" id="19"/>
+					<ChildItems>
+						<InputField name="Организация" id="1">
+							<DataPath>Отчет.Организация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="20"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="МестоОбучения" id="93">
+							<DataPath>Отчет.МестоОбучения</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="МестоОбученияКонтекстноеМеню" id="94"/>
+							<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="95"/>
+							<Events>
+								<Event name="OnChange">МестоОбученияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ВключаяПодчиненные" id="105">
+							<DataPath>Отчет.ВключаяПодчиненные</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВключаяПодчиненныеКонтекстноеМеню" id="106"/>
+							<ExtendedTooltip name="ВключаяПодчиненныеРасширеннаяПодсказка" id="107"/>
+						</CheckBoxField>
+						<InputField name="КалендарныйГод" id="108">
+							<DataPath>Отчет.КалендарныйГод</DataPath>
+							<ChoiceButton>true</ChoiceButton>
+							<TextEdit>false</TextEdit>
+							<ContextMenu name="КалендарныйГодКонтекстноеМеню" id="109"/>
+							<ExtendedTooltip name="КалендарныйГодРасширеннаяПодсказка" id="110"/>
+							<Events>
+								<Event name="OnChange">КалендарныйГодПриИзменении</Event>
+								<Event name="StartChoice">КалендарныйГодНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="УчебныйГод" id="30">
+							<DataPath>Отчет.УчебныйГод</DataPath>
+							<Visible>false</Visible>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Используется ВПО-1 за год</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="УчебныйГодКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="32"/>
+							<Events>
+								<Event name="OnChange">УчебныйГодПриИзменении</Event>
+							</Events>
+						</InputField>
+						<RadioButtonField name="ВариантОтчета" id="96">
+							<DataPath>Отчет.ВариантОтчета</DataPath>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>План</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Факт</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">1</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ВариантОтчетаКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ВариантОтчетаРасширеннаяПодсказка" id="98"/>
+						</RadioButtonField>
+						<RadioButtonField name="ТипОтчета" id="33">
+							<DataPath>Отчет.ТипОтчета</DataPath>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>ВПО</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>СПО</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">1</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ТипОтчетаКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="ТипОтчетаРасширеннаяПодсказка" id="35"/>
+						</RadioButtonField>
+						<CheckBoxField name="ПоВнешнимДанным" id="81">
+							<DataPath>Отчет.ПоВнешнимДанным</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПоВнешнимДаннымКонтекстноеМеню" id="82"/>
+							<ExtendedTooltip name="ПоВнешнимДаннымРасширеннаяПодсказка" id="83"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПраваяГруппа" id="70">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая группа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая группа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ПраваяГруппаРасширеннаяПодсказка" id="71"/>
+					<ChildItems>
+						<InputField name="ОтчетСГКЗаОчереднойГод" id="72">
+							<DataPath>ОтчетСГКЗаОчереднойГод</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditFormat>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧН=-; ЧГ=</v8:content>
+								</v8:item>
+							</EditFormat>
+							<ContextMenu name="ОтчетСГКЗаОчереднойГодКонтекстноеМеню" id="73"/>
+							<ExtendedTooltip name="ОтчетСГКЗаОчереднойГодРасширеннаяПодсказка" id="74"/>
+						</InputField>
+						<InputField name="ИспользуетсяКЦПтекущЗа" id="75">
+							<DataPath>ИспользуетсяКЦПтекущЗа</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditFormat>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧН=-; ЧГ=</v8:content>
+								</v8:item>
+							</EditFormat>
+							<ContextMenu name="ИспользуетсяКЦПтекущЗаКонтекстноеМеню" id="76"/>
+							<ExtendedTooltip name="ИспользуетсяКЦПтекущЗаРасширеннаяПодсказка" id="77"/>
+						</InputField>
+						<InputField name="ИспользуетсяКЦПочерЗа" id="78">
+							<DataPath>ИспользуетсяКЦПочерЗа</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditFormat>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧН=-; ЧГ=</v8:content>
+								</v8:item>
+							</EditFormat>
+							<ContextMenu name="ИспользуетсяКЦПочерЗаКонтекстноеМеню" id="79"/>
+							<ExtendedTooltip name="ИспользуетсяКЦПочерЗаРасширеннаяПодсказка" id="80"/>
+						</InputField>
+						<RadioButtonField name="ВариантЗаполненияКЦП" id="90">
+							<DataPath>Отчет.ВариантЗаполненияКЦП</DataPath>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>План набора</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">0</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Данные по КЦП</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">1</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ВариантЗаполненияКЦПКонтекстноеМеню" id="91"/>
+							<ExtendedTooltip name="ВариантЗаполненияКЦПРасширеннаяПодсказка" id="92"/>
+							<Events>
+								<Event name="OnChange">ВариантЗаполненияКЦППриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<CheckBoxField name="ЕдинаяСтруктураОтчетаПоВсемОрганизациям" id="87">
+			<DataPath>Отчет.ЕдинаяСтруктураОтчетаПоВсемОрганизациям</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЕдинаяСтруктураОтчетаПоВсемОрганизациямКонтекстноеМеню" id="88"/>
+			<ExtendedTooltip name="ЕдинаяСтруктураОтчетаПоВсемОрганизациямРасширеннаяПодсказка" id="89"/>
+		</CheckBoxField>
+		<Pages name="Страницы" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="37"/>
+			<ChildItems>
+				<Page name="Результат" id="38">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результат</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результат</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="РезультатРасширеннаяПодсказка" id="39"/>
+					<ChildItems>
+						<SpreadSheetDocumentField name="РезультатОтчета" id="11">
+							<DataPath>РезультатОтчета</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<VerticalScrollBar>true</VerticalScrollBar>
+							<HorizontalScrollBar>true</HorizontalScrollBar>
+							<ContextMenu name="РезультатОтчетаКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="РезультатОтчетаРасширеннаяПодсказка" id="26"/>
+						</SpreadSheetDocumentField>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаРасчетКоэффициентов" id="40">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Расчет коэффициентов</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница расчет коэффициентов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаРасчетКоэффициентовРасширеннаяПодсказка" id="41"/>
+					<ChildItems>
+						<Table name="РасчетКоэффициентов" id="42">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Отчет.РасчетКоэффициентов</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РасчетКоэффициентовКонтекстноеМеню" id="43"/>
+							<AutoCommandBar name="РасчетКоэффициентовКоманднаяПанель" id="44"/>
+							<ExtendedTooltip name="РасчетКоэффициентовРасширеннаяПодсказка" id="45"/>
+							<SearchStringAddition name="РасчетКоэффициентовСтрокаПоиска" id="46">
+								<AdditionSource>
+									<Item>РасчетКоэффициентов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РасчетКоэффициентовСтрокаПоискаКонтекстноеМеню" id="47"/>
+								<ExtendedTooltip name="РасчетКоэффициентовСтрокаПоискаРасширеннаяПодсказка" id="48"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РасчетКоэффициентовСостояниеПросмотра" id="49">
+								<AdditionSource>
+									<Item>РасчетКоэффициентов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РасчетКоэффициентовСостояниеПросмотраКонтекстноеМеню" id="50"/>
+								<ExtendedTooltip name="РасчетКоэффициентовСостояниеПросмотраРасширеннаяПодсказка" id="51"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РасчетКоэффициентовУправлениеПоиском" id="52">
+								<AdditionSource>
+									<Item>РасчетКоэффициентов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РасчетКоэффициентовУправлениеПоискомКонтекстноеМеню" id="53"/>
+								<ExtendedTooltip name="РасчетКоэффициентовУправлениеПоискомРасширеннаяПодсказка" id="54"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="РасчетКоэффициентовНомерСтроки" id="55">
+									<DataPath>Отчет.РасчетКоэффициентов.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовНомерСтрокиКонтекстноеМеню" id="56"/>
+									<ExtendedTooltip name="РасчетКоэффициентовНомерСтрокиРасширеннаяПодсказка" id="57"/>
+								</LabelField>
+								<InputField name="РасчетКоэффициентовОрганизация" id="84">
+									<DataPath>Отчет.РасчетКоэффициентов.Организация</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовОрганизацияКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="РасчетКоэффициентовОрганизацияРасширеннаяПодсказка" id="86"/>
+								</InputField>
+								<InputField name="РасчетКоэффициентовМестоОбучения" id="102">
+									<DataPath>Отчет.РасчетКоэффициентов.МестоОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовМестоОбученияКонтекстноеМеню" id="103"/>
+									<ExtendedTooltip name="РасчетКоэффициентовМестоОбученияРасширеннаяПодсказка" id="104"/>
+								</InputField>
+								<InputField name="РасчетКоэффициентовФормаОбучения" id="58">
+									<DataPath>Отчет.РасчетКоэффициентов.ФормаОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовФормаОбученияКонтекстноеМеню" id="59"/>
+									<ExtendedTooltip name="РасчетКоэффициентовФормаОбученияРасширеннаяПодсказка" id="60"/>
+								</InputField>
+								<InputField name="РасчетКоэффициентовКвалификация" id="61">
+									<DataPath>Отчет.РасчетКоэффициентов.Квалификация</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовКвалификацияКонтекстноеМеню" id="62"/>
+									<ExtendedTooltip name="РасчетКоэффициентовКвалификацияРасширеннаяПодсказка" id="63"/>
+								</InputField>
+								<InputField name="РасчетКоэффициентовПрограммаОбучения" id="99">
+									<DataPath>Отчет.РасчетКоэффициентов.ПрограммаОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовПрограммаОбученияКонтекстноеМеню" id="100"/>
+									<ExtendedTooltip name="РасчетКоэффициентовПрограммаОбученияРасширеннаяПодсказка" id="101"/>
+								</InputField>
+								<InputField name="РасчетКоэффициентовf" id="64">
+									<DataPath>Отчет.РасчетКоэффициентов.f</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовfКонтекстноеМеню" id="65"/>
+									<ExtendedTooltip name="РасчетКоэффициентовfРасширеннаяПодсказка" id="66"/>
+								</InputField>
+								<InputField name="РасчетКоэффициентовj" id="67">
+									<DataPath>Отчет.РасчетКоэффициентов.j</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РасчетКоэффициентовjКонтекстноеМеню" id="68"/>
+									<ExtendedTooltip name="РасчетКоэффициентовjРасширеннаяПодсказка" id="69"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.СГК2019_2020</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>1/0:1877ce86-f576-4e6a-9f40-f97e5329e1ca</Field>
+				<Field>1/0:1e59c959-a15e-468b-a64b-2eff03d2fe11</Field>
+				<Field>1/0:3af64c35-e166-4a5a-9213-cc02aead5b79</Field>
+				<Field>1/0:4b096937-afdb-4ad0-9da1-3c90578cc6b8</Field>
+				<Field>1/0:aa297ad3-9fe9-4565-98f9-0d93613de9e9</Field>
+				<Field>1/0:cf18729c-c6e2-461b-a030-a0f5f0837e16</Field>
+				<Field>1/0:ec0b0bde-715e-4588-967a-cdc0175bba82</Field>
+				<Field>Отчет.ВариантЗаполненияКЦП</Field>
+				<Field>Отчет.ВариантОтчета</Field>
+				<Field>Отчет.ВключаяПодчиненные</Field>
+				<Field>Отчет.ЕдинаяСтруктураОтчетаПоВсемОрганизациям</Field>
+				<Field>Отчет.МестоОбучения</Field>
+				<Field>Отчет.Организация</Field>
+				<Field>Отчет.ПоВнешнимДанным</Field>
+				<Field>Отчет.ТипОтчета</Field>
+				<Field>Отчет.УчебныйГод</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="РезультатОтчета" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат отчета</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтчетСГКЗаОчереднойГод" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчет СГК за очередной год</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>5</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользуетсяКЦПтекущЗа" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Используется КЦПтекущ за</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>5</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользуетсяКЦПочерЗа" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Используется КЦПочер за</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>5</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РАНХиГС" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>РАНХи ГС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьОтчет" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьОтчет</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СохранитьExcel" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить excel</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить excel</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ПиктограммаФайла_Excel</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СохранитьExcel</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,871 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="НомерДата" id="59">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер дата</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер дата</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="НомерДатаРасширеннаяПодсказка" id="60"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="ВидДокумента" id="323">
+					<DataPath>Объект.ВидДокумента</DataPath>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Назначение стипендий</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВидыДокументовПубличныхОбязательствПоКонтингентуУФХД.EnumValue.НазначениеСтипендий</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Назначение социальных выплат</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ВидыДокументовПубличныхОбязательствПоКонтингентуУФХД.EnumValue.НазначениеСоциальныхВыплат</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ВидДокументаКонтекстноеМеню" id="324"/>
+					<ExtendedTooltip name="ВидДокументаРасширеннаяПодсказка" id="325"/>
+					<Events>
+						<Event name="OnChange">ВидДокументаПриИзменении</Event>
+						<Event name="StartChoice">ВидДокументаНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Шапка" id="55">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="56"/>
+			<ChildItems>
+				<UsualGroup name="ЛеваяКолонка" id="229">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая колонка</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая колонка</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ЛеваяКолонкаРасширеннаяПодсказка" id="230"/>
+					<ChildItems>
+						<InputField name="Организация" id="335">
+							<DataPath>Объект.Организация</DataPath>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="336"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="337"/>
+						</InputField>
+						<InputField name="МестоОбучения" id="254">
+							<DataPath>Объект.МестоОбучения</DataPath>
+							<ChoiceParameterLinks>
+								<xr:Link>
+									<xr:Name>Отбор.Подразделение</xr:Name>
+									<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+							</ChoiceParameterLinks>
+							<ContextMenu name="МестоОбученияКонтекстноеМеню" id="255"/>
+							<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="256"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПраваяКолонка" id="262">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая колонка</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Правая колонка</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ПраваяКолонкаРасширеннаяПодсказка" id="263"/>
+					<ChildItems>
+						<InputField name="УчебныйГод" id="16">
+							<DataPath>Объект.УчебныйГод</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="УчебныйГодКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="18"/>
+							<Events>
+								<Event name="OnChange">УчебныйГодПриИзменении</Event>
+								<Event name="StartChoice">УчебныйГодНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="ДатаПолученияДанных" id="326">
+							<DataPath>Объект.ДатаПолученияДанных</DataPath>
+							<ContextMenu name="ДатаПолученияДанныхКонтекстноеМеню" id="327"/>
+							<ExtendedTooltip name="ДатаПолученияДанныхРасширеннаяПодсказка" id="328"/>
+							<Events>
+								<Event name="OnChange">ДатаПолученияДанныхПриИзменении</Event>
+								<Event name="StartChoice">ДатаПолученияДанныхНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСтипендии" id="57">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Стипендии</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа стипендии</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСтипендииРасширеннаяПодсказка" id="58"/>
+			<ChildItems>
+				<Table name="Стипендии" id="281">
+					<Footer>true</Footer>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>Объект.Стипендии</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="СтипендииКонтекстноеМеню" id="282"/>
+					<AutoCommandBar name="СтипендииКоманднаяПанель" id="283">
+						<ChildItems>
+							<Button name="СтипендииЗаполнить" id="321">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.Заполнить</CommandName>
+								<ExtendedTooltip name="СтипендииЗаполнитьРасширеннаяПодсказка" id="322"/>
+							</Button>
+							<Button name="СтипендииПоказатьРасшифровку" id="362">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ПоказатьРасшифровку</CommandName>
+								<ExtendedTooltip name="СтипендииПоказатьРасшифровкуРасширеннаяПодсказка" id="363"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СтипендииРасширеннаяПодсказка" id="284"/>
+					<SearchStringAddition name="СтипендииСтрокаПоиска" id="285">
+						<AdditionSource>
+							<Item>Стипендии</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СтипендииСтрокаПоискаКонтекстноеМеню" id="286"/>
+						<ExtendedTooltip name="СтипендииСтрокаПоискаРасширеннаяПодсказка" id="287"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СтипендииСостояниеПросмотра" id="288">
+						<AdditionSource>
+							<Item>Стипендии</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СтипендииСостояниеПросмотраКонтекстноеМеню" id="289"/>
+						<ExtendedTooltip name="СтипендииСостояниеПросмотраРасширеннаяПодсказка" id="290"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СтипендииУправлениеПоиском" id="291">
+						<AdditionSource>
+							<Item>Стипендии</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СтипендииУправлениеПоискомКонтекстноеМеню" id="292"/>
+						<ExtendedTooltip name="СтипендииУправлениеПоискомРасширеннаяПодсказка" id="293"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnActivateRow">СтипендииПриАктивизацииСтроки</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="СтипендииНомерСтроки" id="294">
+							<DataPath>Объект.Стипендии.LineNumber</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СтипендииНомерСтрокиКонтекстноеМеню" id="295"/>
+							<ExtendedTooltip name="СтипендииНомерСтрокиРасширеннаяПодсказка" id="296"/>
+						</LabelField>
+						<InputField name="СтипендииАкадемическаяГруппа" id="379">
+							<DataPath>Объект.Стипендии.АкадемическаяГруппа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СтипендииАкадемическаяГруппаКонтекстноеМеню" id="380"/>
+							<ExtendedTooltip name="СтипендииАкадемическаяГруппаРасширеннаяПодсказка" id="381"/>
+						</InputField>
+						<ColumnGroup name="СтипендииГруппа1" id="385">
+							<ExtendedTooltip name="СтипендииГруппа1РасширеннаяПодсказка" id="386"/>
+							<ChildItems>
+								<InputField name="СтипендииКурс" id="309">
+									<DataPath>Объект.Стипендии.Курс</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииКурсКонтекстноеМеню" id="310"/>
+									<ExtendedTooltip name="СтипендииКурсРасширеннаяПодсказка" id="311"/>
+								</InputField>
+								<InputField name="СтипендииПериодОбучения" id="376">
+									<DataPath>Объект.Стипендии.ПериодОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииПериодОбученияКонтекстноеМеню" id="377"/>
+									<ExtendedTooltip name="СтипендииПериодОбученияРасширеннаяПодсказка" id="378"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СтипендииГруппа2" id="387">
+							<ExtendedTooltip name="СтипендииГруппа2РасширеннаяПодсказка" id="388"/>
+							<ChildItems>
+								<InputField name="СтипендииОбразовательнаяПрограмма" id="297">
+									<DataPath>Объект.Стипендии.ОбразовательнаяПрограмма</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииОбразовательнаяПрограммаКонтекстноеМеню" id="298"/>
+									<ExtendedTooltip name="СтипендииОбразовательнаяПрограммаРасширеннаяПодсказка" id="299"/>
+								</InputField>
+								<InputField name="СтипендииГодПоступления" id="329">
+									<DataPath>Объект.Стипендии.ГодПоступления</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииГодПоступленияКонтекстноеМеню" id="330"/>
+									<ExtendedTooltip name="СтипендииГодПоступленияРасширеннаяПодсказка" id="331"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СтипендииГруппа3" id="389">
+							<ExtendedTooltip name="СтипендииГруппа3РасширеннаяПодсказка" id="390"/>
+							<ChildItems>
+								<InputField name="СтипендииОсноваОбучения" id="382">
+									<DataPath>Объект.Стипендии.ОсноваОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииОсноваОбученияКонтекстноеМеню" id="383"/>
+									<ExtendedTooltip name="СтипендииОсноваОбученияРасширеннаяПодсказка" id="384"/>
+								</InputField>
+								<InputField name="СтипендииОснованиеПоступления" id="300">
+									<DataPath>Объект.Стипендии.ОснованиеПоступления</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииОснованиеПоступленияКонтекстноеМеню" id="301"/>
+									<ExtendedTooltip name="СтипендииОснованиеПоступленияРасширеннаяПодсказка" id="302"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СтипендииГруппа4" id="391">
+							<ExtendedTooltip name="СтипендииГруппа4РасширеннаяПодсказка" id="392"/>
+							<ChildItems>
+								<InputField name="СтипендииГражданство" id="306">
+									<DataPath>Объект.Стипендии.Гражданство</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииГражданствоКонтекстноеМеню" id="307"/>
+									<ExtendedTooltip name="СтипендииГражданствоРасширеннаяПодсказка" id="308"/>
+								</InputField>
+								<InputField name="СтипендииОсобаяКатегория" id="303">
+									<DataPath>Объект.Стипендии.ОсобаяКатегория</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииОсобаяКатегорияКонтекстноеМеню" id="304"/>
+									<ExtendedTooltip name="СтипендииОсобаяКатегорияРасширеннаяПодсказка" id="305"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СтипендииГруппа5" id="393">
+							<ExtendedTooltip name="СтипендииГруппа5РасширеннаяПодсказка" id="394"/>
+							<ChildItems>
+								<InputField name="СтипендииВидСтипендииУХ" id="312">
+									<DataPath>Объект.Стипендии.ВидСтипендииУФХД</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииВидСтипендииУХКонтекстноеМеню" id="313"/>
+									<ExtendedTooltip name="СтипендииВидСтипендииУХРасширеннаяПодсказка" id="314"/>
+								</InputField>
+								<InputField name="СтипендииОценкаУспеваемости" id="315">
+									<DataPath>Объект.Стипендии.ОценкаУспеваемости</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтипендииОценкаУспеваемостиКонтекстноеМеню" id="316"/>
+									<ExtendedTooltip name="СтипендииОценкаУспеваемостиРасширеннаяПодсказка" id="317"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СтипендииГруппа6" id="395">
+							<ExtendedTooltip name="СтипендииГруппа6РасширеннаяПодсказка" id="396"/>
+							<ChildItems>
+								<InputField name="СтипендииСумма" id="332">
+									<DataPath>Объект.Стипендии.Сумма</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<FooterDataPath>Объект.Стипендии.TotalСумма</FooterDataPath>
+									<ContextMenu name="СтипендииСуммаКонтекстноеМеню" id="333"/>
+									<ExtendedTooltip name="СтипендииСуммаРасширеннаяПодсказка" id="334"/>
+								</InputField>
+								<InputField name="СтипендииКоличество" id="318">
+									<DataPath>Объект.Стипендии.Количество</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<FooterDataPath>Объект.Стипендии.TotalКоличество</FooterDataPath>
+									<ContextMenu name="СтипендииКоличествоКонтекстноеМеню" id="319"/>
+									<ExtendedTooltip name="СтипендииКоличествоРасширеннаяПодсказка" id="320"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаРасшифровка" id="338">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расшифровка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расшифровка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Collapsible</Behavior>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ГруппаРасшифровкаРасширеннаяПодсказка" id="339"/>
+			<ChildItems>
+				<Table name="Расшифровка" id="340">
+					<Representation>List</Representation>
+					<CommandBarLocation>None</CommandBarLocation>
+					<Footer>true</Footer>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>Расшифровка</DataPath>
+					<CommandSet>
+						<ExcludedCommand>Add</ExcludedCommand>
+						<ExcludedCommand>Change</ExcludedCommand>
+						<ExcludedCommand>Copy</ExcludedCommand>
+						<ExcludedCommand>Delete</ExcludedCommand>
+						<ExcludedCommand>EndEdit</ExcludedCommand>
+					</CommandSet>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="РасшифровкаКонтекстноеМеню" id="341"/>
+					<AutoCommandBar name="РасшифровкаКоманднаяПанель" id="342"/>
+					<ExtendedTooltip name="РасшифровкаРасширеннаяПодсказка" id="343"/>
+					<SearchStringAddition name="РасшифровкаСтрокаПоиска" id="344">
+						<AdditionSource>
+							<Item>Расшифровка</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="РасшифровкаСтрокаПоискаКонтекстноеМеню" id="345"/>
+						<ExtendedTooltip name="РасшифровкаСтрокаПоискаРасширеннаяПодсказка" id="346"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="РасшифровкаСостояниеПросмотра" id="347">
+						<AdditionSource>
+							<Item>Расшифровка</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="РасшифровкаСостояниеПросмотраКонтекстноеМеню" id="348"/>
+						<ExtendedTooltip name="РасшифровкаСостояниеПросмотраРасширеннаяПодсказка" id="349"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="РасшифровкаУправлениеПоиском" id="350">
+						<AdditionSource>
+							<Item>Расшифровка</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="РасшифровкаУправлениеПоискомКонтекстноеМеню" id="351"/>
+						<ExtendedTooltip name="РасшифровкаУправлениеПоискомРасширеннаяПодсказка" id="352"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="РасшифровкаСтудент" id="353">
+							<DataPath>Расшифровка.Студент</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<FooterText>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Всего:</v8:content>
+								</v8:item>
+							</FooterText>
+							<FooterHorizontalAlign>Right</FooterHorizontalAlign>
+							<ContextMenu name="РасшифровкаСтудентКонтекстноеМеню" id="354"/>
+							<ExtendedTooltip name="РасшифровкаСтудентРасширеннаяПодсказка" id="355"/>
+						</InputField>
+						<InputField name="РасшифровкаПриказ" id="356">
+							<DataPath>Расшифровка.Приказ</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<FooterDataPath>РасшифровкаКоличество</FooterDataPath>
+							<ContextMenu name="РасшифровкаПриказКонтекстноеМеню" id="357"/>
+							<ExtendedTooltip name="РасшифровкаПриказРасширеннаяПодсказка" id="358"/>
+						</InputField>
+						<InputField name="РасшифровкаСумма" id="359">
+							<DataPath>Расшифровка.Сумма</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<FooterDataPath>РасшифровкаСумма</FooterDataPath>
+							<ContextMenu name="РасшифровкаСуммаКонтекстноеМеню" id="360"/>
+							<ExtendedTooltip name="РасшифровкаСуммаРасширеннаяПодсказка" id="361"/>
+						</InputField>
+						<InputField name="РасшифровкаВидСтипендии" id="364">
+							<DataPath>Расшифровка.ВидСтипендии</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РасшифровкаВидСтипендииКонтекстноеМеню" id="365"/>
+							<ExtendedTooltip name="РасшифровкаВидСтипендииРасширеннаяПодсказка" id="366"/>
+						</InputField>
+						<InputField name="РасшифровкаДатаНачалаВыплаты" id="367">
+							<DataPath>Расшифровка.ДатаНачалаВыплаты</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РасшифровкаДатаНачалаВыплатыКонтекстноеМеню" id="368"/>
+							<ExtendedTooltip name="РасшифровкаДатаНачалаВыплатыРасширеннаяПодсказка" id="369"/>
+						</InputField>
+						<InputField name="РасшифровкаДатаОкончанияВыплаты" id="370">
+							<DataPath>Расшифровка.ДатаОкончанияВыплаты</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РасшифровкаДатаОкончанияВыплатыКонтекстноеМеню" id="371"/>
+							<ExtendedTooltip name="РасшифровкаДатаОкончанияВыплатыРасширеннаяПодсказка" id="372"/>
+						</InputField>
+						<InputField name="РасшифровкаПризнакСтипендии" id="373">
+							<DataPath>Расшифровка.ПризнакСтипендии</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РасшифровкаПризнакСтипендииКонтекстноеМеню" id="374"/>
+							<ExtendedTooltip name="РасшифровкаПризнакСтипендииРасширеннаяПодсказка" id="375"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПодвал" id="260">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа подвал</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа подвал</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПодвалРасширеннаяПодсказка" id="261"/>
+			<ChildItems>
+				<InputField name="Комментарий" id="103">
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="105"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.НазначениеПубличныхОбязательствПоКонтингентуУФХД</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ОбразовательныеПрограммы" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Образовательные программы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Ссылка" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ОбразовательныеПрограммыУФХД</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Специализация" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Специализация</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КлассификаторСпециализаций</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Квалификация" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Квалификация</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КлассификаторКвалификаций</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Специальность" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Специальность</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КлассификаторСпециальностейПоОбразованию</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФормаОбучения" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Форма обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФормыОбучение</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипПериодаОбучения" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип периода обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ТипыПериодовОбученияУФХД</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ВидДокументаДо" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид документа до</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ВидыДокументовПубличныхОбязательствПоКонтингентуУФХД</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НаборРеквизитовСтипендий" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Набор реквизитов стипендий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ВидСтипендии" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид стипендии</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ВидыСтипендий</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипПрограммы" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип программы</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ТипПрограммы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Иностранец" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Иностранец</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЭтоСоциальнаяВыплата" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Это социальная выплата</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ДатаПолученияДанныхДо" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата получения данных до</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УчебныйГодДо" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Учебный год до</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.is_ГодОбучения</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Расшифровка" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расшифровка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Студент" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Студент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.is_Студенты</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Приказ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приказ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:DocumentRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидСтипендии" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид стипендии</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ВидыСтипендий</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДатаНачалаВыплаты" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата начала выплаты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОкончанияВыплаты" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата окончания выплаты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПризнакСтипендии" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Признак стипендии</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПризнакРазмераСтипендии</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="РасшифровкаКоличество" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расшифровка количество</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РасшифровкаСумма" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расшифровка сумма</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПоказатьРасшифровку" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать расшифровку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать расшифровку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.DataCompositionNewTable</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПоказатьРасшифровку</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<HorizontalStretch>true</HorizontalStretch>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ПолноеНаименованиеКурса" id="13">
+			<DataPath>Объект.ПолноеНаименованиеКурса</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ПолноеНаименованиеКурсаКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ПолноеНаименованиеКурсаРасширеннаяПодсказка" id="15"/>
+			<Events>
+				<Event name="OnChange">ПолноеНаименованиеКурсаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<CheckBoxField name="НеОбновлятьНаименование" id="28">
+			<DataPath>Объект.НеОбновлятьНаименование</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование вручную</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Right</TitleLocation>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В случае установки флажка поля авторов и групп, в наименовании, задаются вручную и наименования не обновляются автоматически.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="НеОбновлятьНаименованиеКонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="НеОбновлятьНаименованиеРасширеннаяПодсказка" id="30"/>
+			<Events>
+				<Event name="OnChange">НеОбновлятьНаименованиеПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<UsualGroup name="ГруппаРучногоВводаНаименования" id="31">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Для наименования:</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаРучногоВводаНаименованияРасширеннаяПодсказка" id="32"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаРучногоВводаАвторов" id="39">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа1</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>AlwaysHorizontal</Group>
+					<HorizontalAlign>Left</HorizontalAlign>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаРучногоВводаАвторовРасширеннаяПодсказка" id="40"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияАвторыСлева" id="41">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Авторы:  [</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияАвторыСлеваКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ДекорацияАвторыСлеваРасширеннаяПодсказка" id="43"/>
+						</LabelDecoration>
+						<InputField name="АвторыВручную" id="33">
+							<DataPath>АвторыВручную</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="АвторыВручнуюКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="АвторыВручнуюРасширеннаяПодсказка" id="35"/>
+							<Events>
+								<Event name="OnChange">АвторыВручнуюПриИзменении</Event>
+							</Events>
+						</InputField>
+						<LabelDecoration name="ДекорацияАвторыСправа" id="44">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>]</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияАвторыСправаКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ДекорацияАвторыСправаРасширеннаяПодсказка" id="46"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаРучногоВводаГрупп" id="47">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа1</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>AlwaysHorizontal</Group>
+					<HorizontalAlign>Left</HorizontalAlign>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаРучногоВводаГруппРасширеннаяПодсказка" id="48"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияГруппыСлева" id="49">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группы:  [</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияГруппыСлеваКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ДекорацияГруппыСлеваРасширеннаяПодсказка" id="51"/>
+						</LabelDecoration>
+						<InputField name="ГруппыВручную" id="36">
+							<DataPath>ГруппыВручную</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ГруппыВручнуюКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="ГруппыВручнуюРасширеннаяПодсказка" id="38"/>
+							<Events>
+								<Event name="OnChange">ГруппыВручнуюПриИзменении</Event>
+							</Events>
+						</InputField>
+						<LabelDecoration name="ДекорацияГруппыСправа" id="55">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>]</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияГруппыСправаКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ДекорацияГруппыСправаРасширеннаяПодсказка" id="57"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Дисциплина" id="7">
+			<DataPath>Объект.Дисциплина</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ДисциплинаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ДисциплинаРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="УчебнаяГруппа" id="16">
+			<DataPath>Объект.УчебнаяГруппа</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="УчебнаяГруппаКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="УчебнаяГруппаРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="ВКакомДокументеИспользуется" id="19">
+			<DataPath>Объект.ВКакомДокументеИспользуется</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ВКакомДокументеИспользуетсяКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ВКакомДокументеИспользуетсяРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<CheckBoxField name="СозданВСДО" id="22">
+			<DataPath>Объект.СозданВСДО</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СозданВСДОКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="СозданВСДОРасширеннаяПодсказка" id="24"/>
+		</CheckBoxField>
+		<InputField name="КатегорияКурса" id="85">
+			<DataPath>Объект.КатегорияКурса</DataPath>
+			<ContextMenu name="КатегорияКурсаКонтекстноеМеню" id="86"/>
+			<ExtendedTooltip name="КатегорияКурсаРасширеннаяПодсказка" id="87"/>
+		</InputField>
+		<CheckBoxField name="ПроизвольноеМестоОбучения" id="88">
+			<DataPath>Объект.ПроизвольноеМестоОбучения</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ПроизвольноеМестоОбученияКонтекстноеМеню" id="89"/>
+			<ExtendedTooltip name="ПроизвольноеМестоОбученияРасширеннаяПодсказка" id="90"/>
+		</CheckBoxField>
+		<InputField name="idВСДО" id="25">
+			<DataPath>Объект.idВСДО</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="idВСДОКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="idВСДОРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<InputField name="Преподаватель" id="10">
+			<DataPath>Объект.Преподаватель</DataPath>
+			<Visible>false</Visible>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ПреподавательКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ПреподавательРасширеннаяПодсказка" id="12"/>
+			<Events>
+				<Event name="ChoiceProcessing">ПреподавательОбработкаВыбора</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаАвторы" id="77">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Авторы</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="ГруппаАвторыРасширеннаяПодсказка" id="78"/>
+			<ChildItems>
+				<Table name="Авторы" id="58">
+					<Representation>List</Representation>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>Объект.Авторы</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="АвторыКонтекстноеМеню" id="60"/>
+					<AutoCommandBar name="АвторыКоманднаяПанель" id="59"/>
+					<ExtendedTooltip name="АвторыРасширеннаяПодсказка" id="61"/>
+					<SearchStringAddition name="АвторыСтрокаПоиска" id="62">
+						<Enabled>false</Enabled>
+						<AdditionSource>
+							<Item>Авторы</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="АвторыСтрокаПоискаКонтекстноеМеню" id="63"/>
+						<ExtendedTooltip name="АвторыСтрокаПоискаРасширеннаяПодсказка" id="64"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="АвторыСостояниеПросмотра" id="68">
+						<Enabled>false</Enabled>
+						<AdditionSource>
+							<Item>Авторы</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="АвторыСостояниеПросмотраКонтекстноеМеню" id="69"/>
+						<ExtendedTooltip name="АвторыСостояниеПросмотраРасширеннаяПодсказка" id="70"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="АвторыУправлениеПоиском" id="65">
+						<Enabled>false</Enabled>
+						<AdditionSource>
+							<Item>Авторы</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="АвторыУправлениеПоискомКонтекстноеМеню" id="66"/>
+						<ExtendedTooltip name="АвторыУправлениеПоискомРасширеннаяПодсказка" id="67"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnChange">АвторыПриИзменении</Event>
+					</Events>
+					<ChildItems>
+						<InputField name="АвторыАвтор" id="74">
+							<DataPath>Объект.Авторы.Автор</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="АвторыАвторКонтекстноеМеню" id="75"/>
+							<ExtendedTooltip name="АвторыАвторРасширеннаяПодсказка" id="76"/>
+							<Events>
+								<Event name="ChoiceProcessing">АвторыАвторОбработкаВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="АвторыАвторSAMlogin" id="79">
+							<DataPath>Объект.Авторы.Автор.SAMlogin</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Логин</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="АвторыАвторSAMloginКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="АвторыАвторSAMloginРасширеннаяПодсказка" id="81"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КурсыСДО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.Авторы">
+					<Column name="АвторБезЛогина" id="5">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Автор без логина</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="НеограниченноеРедактирование" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Неограниченное редактирование</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АвторыВручную" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Авторы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ГруппыВручную" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+</Form>

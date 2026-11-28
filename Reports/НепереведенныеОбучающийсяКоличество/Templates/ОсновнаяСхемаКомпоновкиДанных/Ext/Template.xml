@@ -1,0 +1,330 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧН=0</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ссылка</dataPath>
+			<field>Ссылка</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	is_СтудентыСрезПоследних.Студент КАК Студент,
+	is_СтудентыСрезПоследних.УчебныйГод КАК УчебныйГод,
+	is_СтудентыСрезПоследних.Курс КАК Курс,
+	ВЫБОР
+		КОГДА &amp;ДатаОтчета &gt;= &amp;ТекущийУчебныйГод
+			ТОГДА РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД) + 1
+		ИНАЧЕ РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД)
+	КОНЕЦ КАК ПредполагаемыйКурс,
+	ВЫБОР
+		КОГДА &amp;ДатаОтчета &gt;= &amp;ТекущийУчебныйГод
+			ТОГДА РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД)
+		ИНАЧЕ РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД) - 1
+	КОНЕЦ КАК ПозицияКурса,
+	ВЫБОР
+		КОГДА &amp;ДатаОтчета &gt;= &amp;ТекущийУчебныйГод
+			ТОГДА РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД)
+		ИНАЧЕ РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД) - 1
+	КОНЕЦ &lt;= 6 КАК СоединениеСКурсами,
+	is_СтудентыСрезПоследних.Студент.Наименование,
+	is_СтудентыСрезПоследних.МестоОбучения,
+	is_СтудентыСрезПоследних.ФормыОбучения КАК ФормаОбучения,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа,
+	is_СтудентыСрезПоследних.Направление,
+	is_СтудентыСрезПоследних.Специализация,
+	is_СтудентыСрезПоследних.Организация
+ПОМЕСТИТЬ НепереведенныеСтуденты
+ИЗ
+	РегистрСведений.is_Студенты.СрезПоследних(&amp;ДатаОтчета, ) КАК is_СтудентыСрезПоследних
+ГДЕ
+	НЕ is_СтудентыСрезПоследних.Квалификация.ЭтоДПО
+	И НЕ ВЫБОР
+				КОГДА &amp;ДатаОтчета &gt;= &amp;ТекущийУчебныйГод
+					ТОГДА РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД) + 1
+				ИНАЧЕ РАЗНОСТЬДАТ(is_СтудентыСрезПоследних.УчебныйГод.ДатаПервыйГод, &amp;ТекущийУчебныйГод, ГОД)
+			КОНЕЦ = is_СтудентыСрезПоследних.Курс.Порядок + 1
+	И 2 = 2
+	И 3 = 3
+	И 4 = 4
+	И 5 = 5
+	И is_СтудентыСрезПоследних.СтатусУчащегося В(&amp;Статусы)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	НепереведенныеСтуденты.Студент КАК Студент,
+	НепереведенныеСтуденты.УчебныйГод КАК УчебныйГод,
+	НепереведенныеСтуденты.Курс КАК Курс,
+	ЕСТЬNULL(Курсы.Ссылка, НепереведенныеСтуденты.ПредполагаемыйКурс) КАК ПредполагаемыйКурс,
+	НепереведенныеСтуденты.СтудентНаименование КАК СтудентНаименование,
+	НепереведенныеСтуденты.МестоОбучения,
+	НепереведенныеСтуденты.ФормаОбучения,
+	НепереведенныеСтуденты.АкадемическаяГруппа,
+	НепереведенныеСтуденты.Направление,
+	НепереведенныеСтуденты.Специализация,
+	НепереведенныеСтуденты.Курс.Порядок + 1 КАК СлужебныйКурс,
+	ВЫБОР
+		КОГДА Курсы.Ссылка ЕСТЬ NULL
+			ТОГДА НепереведенныеСтуденты.ПредполагаемыйКурс
+		ИНАЧЕ Курсы.Порядок + 1
+	КОНЕЦ КАК СлужебныйПредполагаемыйКурс,
+	НепереведенныеСтуденты.Организация
+ПОМЕСТИТЬ СтудентыСКурсами
+ИЗ
+	НепереведенныеСтуденты КАК НепереведенныеСтуденты
+		ЛЕВОЕ СОЕДИНЕНИЕ Перечисление.Курс КАК Курсы
+		ПО НепереведенныеСтуденты.ПозицияКурса = Курсы.Порядок
+			И (НепереведенныеСтуденты.СоединениеСКурсами)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	СтудентыСКурсами.Студент КАК Студент,
+	СтудентыСКурсами.УчебныйГод,
+	СтудентыСКурсами.Курс,
+	СтудентыСКурсами.ПредполагаемыйКурс,
+	СтудентыСКурсами.СтудентНаименование,
+	СтудентыСКурсами.МестоОбучения,
+	СтудентыСКурсами.ФормаОбучения,
+	СтудентыСКурсами.АкадемическаяГруппа,
+	СтудентыСКурсами.Направление,
+	СтудентыСКурсами.Специализация,
+	СтудентыСКурсами.СлужебныйКурс,
+	СтудентыСКурсами.СлужебныйПредполагаемыйКурс,
+	СтудентыСКурсами.Организация
+ПОМЕСТИТЬ ОтсеченыЛишниеКурсы
+ИЗ
+	СтудентыСКурсами КАК СтудентыСКурсами
+ГДЕ
+	СтудентыСКурсами.СлужебныйКурс &lt;= СтудентыСКурсами.СлужебныйПредполагаемыйКурс
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	is_Студенты.Студент,
+	is_Студенты.СтатусУчащегося
+ПОМЕСТИТЬ Академщики
+ИЗ
+	РегистрСведений.is_Студенты КАК is_Студенты
+ГДЕ
+	(is_Студенты.СтатусУчащегося = &amp;СтатусУчащегося
+			ИЛИ is_Студенты.СтатусУчащегося = &amp;СтатусУчащегося2)
+	И 2 = 2
+	И 3 = 3
+	И 4 = 4
+	И 5 = 5
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ОтсеченыЛишниеКурсы.Студент,
+	ОтсеченыЛишниеКурсы.УчебныйГод,
+	ОтсеченыЛишниеКурсы.Курс,
+	ОтсеченыЛишниеКурсы.ПредполагаемыйКурс,
+	ОтсеченыЛишниеКурсы.СтудентНаименование,
+	ОтсеченыЛишниеКурсы.МестоОбучения,
+	ОтсеченыЛишниеКурсы.ФормаОбучения,
+	ОтсеченыЛишниеКурсы.АкадемическаяГруппа,
+	ОтсеченыЛишниеКурсы.Направление,
+	ОтсеченыЛишниеКурсы.Специализация,
+	ОтсеченыЛишниеКурсы.СлужебныйКурс,
+	ОтсеченыЛишниеКурсы.СлужебныйПредполагаемыйКурс,
+	Академщики.СтатусУчащегося,
+	ОтсеченыЛишниеКурсы.Организация
+ПОМЕСТИТЬ Итог
+ИЗ
+	ОтсеченыЛишниеКурсы КАК ОтсеченыЛишниеКурсы
+		ЛЕВОЕ СОЕДИНЕНИЕ Академщики КАК Академщики
+		ПО ОтсеченыЛишниеКурсы.Студент = Академщики.Студент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Организации.Ссылка
+ПОМЕСТИТЬ Орг
+ИЗ
+	Справочник.Организации КАК Организации
+ГДЕ
+	Организации.Наименование &lt;&gt; "РАНХиГС"
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ Итог.Студент) КАК Студент,
+	Орг.Ссылка
+ИЗ
+	Орг КАК Орг
+		ЛЕВОЕ СОЕДИНЕНИЕ Итог КАК Итог
+		ПО Орг.Ссылка = Итог.Организация
+			И (Итог.СтатусУчащегося ЕСТЬ NULL)
+			И (Итог.Студент.Архивный = ЛОЖЬ)
+
+СГРУППИРОВАТЬ ПО
+	Орг.Ссылка</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата отчета</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>СтатусУчащегося</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статус учащегося</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СтатусыУчащихся</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СтатусыУчащихся.АкадемическийОтпуск</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ТекущийУчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Текущий учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">2018-09-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Статусы</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статусы</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СтатусыУчащихся</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СтатусыУчащихся.Студент</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>СтатусУчащегося2</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статус учащегося2</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СтатусыУчащихся</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СтатусыУчащихся.Отчислен</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Ссылка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Студент</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>d77a5831-70c5-4429-931d-fadb6b3d435f</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>СтатусУчащегося</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ТекущийУчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">2018-09-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>4790fb3f-c6c6-425a-84ea-e7ff8c4fce39</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Ссылка</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Море</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

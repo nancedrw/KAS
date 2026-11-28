@@ -1,0 +1,440 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаЗаписать" id="87">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Write</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="88"/>
+			</Button>
+			<Button name="Перечитать" id="89">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Reread</CommandName>
+				<ExtendedTooltip name="ПеречитатьРасширеннаяПодсказка" id="90"/>
+			</Button>
+			<Button name="ФормаСкопировать" id="91">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Copy</CommandName>
+				<ExtendedTooltip name="ФормаСкопироватьРасширеннаяПодсказка" id="92"/>
+			</Button>
+			<Button name="ФормаУстановитьПометкуУдаления" id="93">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.SetDeletionMark</CommandName>
+				<ExtendedTooltip name="ФормаУстановитьПометкуУдаленияРасширеннаяПодсказка" id="94"/>
+			</Button>
+			<Button name="ФормаПровести" id="95">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Post</CommandName>
+				<ExtendedTooltip name="ФормаПровестиРасширеннаяПодсказка" id="96"/>
+			</Button>
+			<Button name="ФормаОтменаПроведения" id="97">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.UndoPosting</CommandName>
+				<ExtendedTooltip name="ФормаОтменаПроведенияРасширеннаяПодсказка" id="98"/>
+			</Button>
+			<Button name="ФормаПоказатьВСписке" id="99">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.ShowInList</CommandName>
+				<ExtendedTooltip name="ФормаПоказатьВСпискеРасширеннаяПодсказка" id="100"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="СДО" id="7">
+			<DataPath>Объект.СДО</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="СДОКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="СДОРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="КаталогДПО" id="10">
+			<DataPath>Объект.КаталогДПО</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<DropListButton>false</DropListButton>
+			<ChoiceButton>true</ChoiceButton>
+			<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+			<QuickChoice>false</QuickChoice>
+			<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+			<ContextMenu name="КаталогДПОКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="КаталогДПОРасширеннаяПодсказка" id="12"/>
+			<Events>
+				<Event name="StartChoice">КаталогДПОНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="Группа2" id="74">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа2</v8:content>
+				</v8:item>
+			</Title>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<InputField name="Набор" id="13">
+					<DataPath>Объект.Набор</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<DropListButton>false</DropListButton>
+					<ChoiceButton>true</ChoiceButton>
+					<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+					<QuickChoice>false</QuickChoice>
+					<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+					<ContextMenu name="НаборКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="НаборРасширеннаяПодсказка" id="15"/>
+					<Events>
+						<Event name="OnChange">НаборПриИзменении</Event>
+						<Event name="StartChoice">НаборНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<LabelDecoration name="IDПотока" id="71">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация1</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="IDПотокаКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="IDПотокаРасширеннаяПодсказка" id="73"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ОтборЗаявокПоСтатусам" id="129">
+			<DataPath>ОтборЗаявокПоСтатусам</DataPath>
+			<ContextMenu name="ОтборЗаявокПоСтатусамКонтекстноеМеню" id="130"/>
+			<ExtendedTooltip name="ОтборЗаявокПоСтатусамРасширеннаяПодсказка" id="131"/>
+		</InputField>
+		<Table name="ДанныеДляОтправки" id="25">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ДанныеДляОтправки</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ДанныеДляОтправкиКонтекстноеМеню" id="26">
+				<Autofill>false</Autofill>
+			</ContextMenu>
+			<AutoCommandBar name="ДанныеДляОтправкиКоманднаяПанель" id="27">
+				<Autofill>false</Autofill>
+				<ChildItems>
+					<Button name="ДанныеДляОтправкиПодобратьЗаявкиДПО" id="55">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.ПодобратьЗаявкиДПО</CommandName>
+						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+						<ExtendedTooltip name="ДанныеДляОтправкиПодобратьЗаявкиДПОРасширеннаяПодсказка" id="56"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиОтменитьВсеЗаявки" id="57">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтметитьВсеЗаявки</CommandName>
+						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+						<ExtendedTooltip name="ДанныеДляОтправкиОтменитьВсеЗаявкиРасширеннаяПодсказка" id="58"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиСнятьОтметкуСоВсехЗаявок" id="59">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьОтметкуСоВсехЗаявок</CommandName>
+						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+						<ExtendedTooltip name="ДанныеДляОтправкиСнятьОтметкуСоВсехЗаявокРасширеннаяПодсказка" id="60"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиПодборСозданиеПользователяСДО" id="61">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.ПодборСозданиеПользователяСДО</CommandName>
+						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+						<ExtendedTooltip name="ДанныеДляОтправкиПодборСозданиеПользователяСДОРасширеннаяПодсказка" id="62"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиСинхронизироватьПользователей" id="63">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.СинхронизироватьПользователей</CommandName>
+						<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+						<ExtendedTooltip name="ДанныеДляОтправкиСинхронизироватьПользователейРасширеннаяПодсказка" id="64"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиНайти" id="76">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ДанныеДляОтправки.StandardCommand.Find</CommandName>
+						<ExtendedTooltip name="ДанныеДляОтправкиНайтиРасширеннаяПодсказка" id="77"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиОтменитьПоиск" id="78">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ДанныеДляОтправки.StandardCommand.CancelSearch</CommandName>
+						<ExtendedTooltip name="ДанныеДляОтправкиОтменитьПоискРасширеннаяПодсказка" id="79"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиВывестиСписок" id="80">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ДанныеДляОтправки.StandardCommand.OutputList</CommandName>
+						<ExtendedTooltip name="ДанныеДляОтправкиВывестиСписокРасширеннаяПодсказка" id="81"/>
+					</Button>
+					<Button name="ДанныеДляОтправкиОбновитьФормуГлобально" id="85">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.ОбновитьФормуГлобально</CommandName>
+						<RepresentationInContextMenu>OnlyInContextMenu</RepresentationInContextMenu>
+						<ExtendedTooltip name="ДанныеДляОтправкиОбновитьФормуГлобальноРасширеннаяПодсказка" id="86"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ДанныеДляОтправкиРасширеннаяПодсказка" id="28"/>
+			<SearchStringAddition name="ДанныеДляОтправкиСтрокаПоиска" id="29">
+				<Enabled>false</Enabled>
+				<AdditionSource>
+					<Item>ДанныеДляОтправки</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ДанныеДляОтправкиСтрокаПоискаКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ДанныеДляОтправкиСтрокаПоискаРасширеннаяПодсказка" id="31"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ДанныеДляОтправкиСостояниеПросмотра" id="32">
+				<Enabled>false</Enabled>
+				<AdditionSource>
+					<Item>ДанныеДляОтправки</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ДанныеДляОтправкиСостояниеПросмотраКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ДанныеДляОтправкиСостояниеПросмотраРасширеннаяПодсказка" id="34"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ДанныеДляОтправкиУправлениеПоиском" id="35">
+				<Enabled>false</Enabled>
+				<AdditionSource>
+					<Item>ДанныеДляОтправки</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ДанныеДляОтправкиУправлениеПоискомКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="ДанныеДляОтправкиУправлениеПоискомРасширеннаяПодсказка" id="37"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnActivateRow">ДанныеДляОтправкиПриАктивизацииСтроки</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ДанныеДляОтправкиНомерСтроки" id="38">
+					<DataPath>Объект.ДанныеДляОтправки.LineNumber</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДанныеДляОтправкиНомерСтрокиКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиНомерСтрокиРасширеннаяПодсказка" id="40"/>
+				</LabelField>
+				<CheckBoxField name="ДанныеДляОтправкиОтправитьВСДО" id="41">
+					<DataPath>Объект.ДанныеДляОтправки.ОтправитьВСДО</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ДанныеДляОтправкиОтправитьВСДОКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиОтправитьВСДОРасширеннаяПодсказка" id="43"/>
+					<Events>
+						<Event name="OnChange">ДанныеДляОтправкиОтправитьВСДОПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<InputField name="ДанныеДляОтправкиПользовательОУ" id="47">
+					<DataPath>Объект.ДанныеДляОтправки.ПользовательОУ</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДанныеДляОтправкиПользовательОУКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиПользовательОУРасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<InputField name="ДанныеДляОтправкиЗаявкаДПОСтатусЗаявки" id="82">
+					<DataPath>Объект.ДанныеДляОтправки.ЗаявкаДПО.СтатусЗаявки</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус заявки ДПО</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДанныеДляОтправкиЗаявкаДПОСтатусЗаявкиКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиЗаявкаДПОСтатусЗаявкиРасширеннаяПодсказка" id="84"/>
+				</InputField>
+				<InputField name="ДанныеДляОтправкиЗаявкаДПО" id="44">
+					<DataPath>Объект.ДанныеДляОтправки.ЗаявкаДПО</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДанныеДляОтправкиЗаявкаДПОКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиЗаявкаДПОРасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="ДанныеДляОтправкиЗаявкаДПОПриказОЗачислении" id="104">
+					<DataPath>Объект.ДанныеДляОтправки.ЗаявкаДПО.ПриказОЗачислении</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ДанныеДляОтправкиЗаявкаДПОПриказОЗачисленииКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиЗаявкаДПОПриказОЗачисленииРасширеннаяПодсказка" id="106"/>
+				</InputField>
+				<InputField name="ДанныеДляОтправкиПользовательОУIDАСУО" id="65">
+					<DataPath>Объект.ДанныеДляОтправки.ПользовательОУ.IDАСУО</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Пользователя в СДО</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДанныеДляОтправкиПользовательОУIDАСУОКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиПользовательОУIDАСУОРасширеннаяПодсказка" id="67"/>
+				</InputField>
+				<CheckBoxField name="ДанныеДляОтправкиПользовательОУСинхронизированАСУО" id="68">
+					<DataPath>Объект.ДанныеДляОтправки.ПользовательОУ.СинхронизированАСУО</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Синхронизирован с СДО</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ДанныеДляОтправкиПользовательОУСинхронизированАСУОКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиПользовательОУСинхронизированАСУОРасширеннаяПодсказка" id="70"/>
+				</CheckBoxField>
+				<CheckBoxField name="ДанныеДляОтправкиОтправленВСДО" id="101">
+					<DataPath>Объект.ДанныеДляОтправки.ОтправленВСДО</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отправлен в СДО</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ДанныеДляОтправкиОтправленВСДОКонтекстноеМеню" id="102"/>
+					<ExtendedTooltip name="ДанныеДляОтправкиОтправленВСДОРасширеннаяПодсказка" id="103"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="Группа1" id="53">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа1</v8:content>
+				</v8:item>
+			</Title>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="54"/>
+			<ChildItems>
+				<InputField name="Ответственный" id="19">
+					<DataPath>Объект.Ответственный</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<InputField name="Комментарий" id="22">
+					<DataPath>Объект.Комментарий</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="24"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ОтправкаСлушателейВСДОпоЗаявкаДПО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.ДанныеДляОтправки">
+					<Column name="ОтправленВСДО" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отправлен в СДО</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОтборЗаявокПоСтатусам" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор заявок по статусам</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:EnumRef.СтатусыЗаявленийНаПоступление</v8:Type>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПодобратьЗаявкиДПО" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать заявки ДПО</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодобратьЗаявкиДПО</Action>
+		</Command>
+		<Command name="ОтметитьВсеЗаявки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все заявки</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОтметитьВсеЗаявки</Action>
+		</Command>
+		<Command name="СнятьОтметкуСоВсехЗаявок" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку со всех заявок</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СнятьОтметкуСоВсехЗаявок</Action>
+		</Command>
+		<Command name="ПодборСозданиеПользователяСДО" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создание пользователей в СДО</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодборСозданиеПользователяСДО</Action>
+		</Command>
+		<Command name="СинхронизироватьПользователей" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Синхронизировать пользователей</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СинхронизироватьПользователей</Action>
+		</Command>
+		<Command name="ОбновитьФормуГлобально" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить форму глобально</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбновитьФормуГлобально</Action>
+		</Command>
+	</Commands>
+</Form>

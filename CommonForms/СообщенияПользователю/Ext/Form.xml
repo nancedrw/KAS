@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаУстановитьПрочитано" id="2">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.УстановитьПрочитано</CommandName>
+				<ExtendedTooltip name="ФормаУстановитьПрочитаноРасширеннаяПодсказка" id="24"/>
+			</Button>
+			<Popup name="ФормаОтложить" id="22">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Отложить</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма отложить</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ФормаОтложитьРасширеннаяПодсказка" id="25"/>
+				<ChildItems>
+					<Button name="ФормаОтложитьСообщениеНа5Минут" id="1">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтложитьСообщениеНа5Минут</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>На 5 минут</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ФормаОтложитьСообщениеНа5МинутРасширеннаяПодсказка" id="26"/>
+					</Button>
+					<Button name="ФормаОтложитьСообщениеНа30Минут" id="23">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтложитьСообщениеНа30Минут</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>На 30 минут</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ФормаОтложитьСообщениеНа30МинутРасширеннаяПодсказка" id="27"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Сообщения" id="3">
+			<Representation>List</Representation>
+			<ReadOnly>true</ReadOnly>
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<SelectionMode>SingleRow</SelectionMode>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Сообщения</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СообщенияКонтекстноеМеню" id="4"/>
+			<AutoCommandBar name="СообщенияКоманднаяПанель" id="5"/>
+			<ExtendedTooltip name="СообщенияРасширеннаяПодсказка" id="28"/>
+			<SearchStringAddition name="СообщенияСтрокаПоиска" id="29">
+				<AdditionSource>
+					<Item>Сообщения</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СообщенияСтрокаПоискаКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="СообщенияСтрокаПоискаРасширеннаяПодсказка" id="31"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СообщенияСостояниеПросмотра" id="32">
+				<AdditionSource>
+					<Item>Сообщения</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СообщенияСостояниеПросмотраКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="СообщенияСостояниеПросмотраРасширеннаяПодсказка" id="34"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СообщенияУправлениеПоиском" id="35">
+				<AdditionSource>
+					<Item>Сообщения</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СообщенияУправлениеПоискомКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="СообщенияУправлениеПоискомРасширеннаяПодсказка" id="37"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="СообщенияОтправитель" id="6">
+					<DataPath>Сообщения.Отправитель</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияОтправительКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="СообщенияОтправительРасширеннаяПодсказка" id="38"/>
+				</InputField>
+				<InputField name="СообщенияДатаОтправки" id="8">
+					<DataPath>Сообщения.ДатаОтправки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияДатаОтправкиКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="СообщенияДатаОтправкиРасширеннаяПодсказка" id="39"/>
+				</InputField>
+				<InputField name="СообщенияДатаНачалаОтправителя" id="10">
+					<DataPath>Сообщения.ДатаНачалаОтправителя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияДатаНачалаОтправителяКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="СообщенияДатаНачалаОтправителяРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="СообщенияДатаОкончанияОтправителя" id="12">
+					<DataPath>Сообщения.ДатаОкончанияОтправителя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияДатаОкончанияОтправителяКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СообщенияДатаОкончанияОтправителяРасширеннаяПодсказка" id="41"/>
+				</InputField>
+				<InputField name="СообщенияСообщение" id="14">
+					<DataPath>Сообщения.Сообщение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияСообщениеКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="СообщенияСообщениеРасширеннаяПодсказка" id="42"/>
+				</InputField>
+				<InputField name="СообщенияДатаНачалаПолучателя" id="16">
+					<DataPath>Сообщения.ДатаНачалаПолучателя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияДатаНачалаПолучателяКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="СообщенияДатаНачалаПолучателяРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="СообщенияДатаОкончанияПолучателя" id="18">
+					<DataPath>Сообщения.ДатаОкончанияПолучателя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="СообщенияДатаОкончанияПолучателяКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="СообщенияДатаОкончанияПолучателяРасширеннаяПодсказка" id="44"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="СообщенияСообщениеПодробно" id="20">
+			<DataPath>Items.Сообщения.CurrentData.Сообщение</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>8</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="СообщенияСообщениеПодробноКонтекстноеМеню" id="21"/>
+			<ExtendedTooltip name="СообщенияСообщениеПодробноРасширеннаяПодсказка" id="45"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Сообщения" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сообщения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Отправитель" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отправитель</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДатаОтправки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата отправки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаНачалаОтправителя" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата начала отправителя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОкончанияОтправителя" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата окончания отправителя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сообщение" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сообщение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаНачалаПолучателя" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата начала получателя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОкончанияПолучателя" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата окончания получателя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="УстановитьПрочитано" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить "Прочитано"</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить прочитано</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьПрочитано</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОтложитьСообщениеНа5Минут" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отложить сообщение на 5 минут</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отложить сообщение на5 минут</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтложитьСообщениеНа5Минут</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОтложитьСообщениеНа30Минут" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отложить сообщение на 30 минут</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отложить сообщение на30 минут</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтложитьСообщениеНа30Минут</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

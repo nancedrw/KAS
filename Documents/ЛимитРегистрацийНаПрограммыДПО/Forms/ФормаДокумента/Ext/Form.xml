@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="КаталогДПО" id="7">
+			<DataPath>Объект.КаталогДПО</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КаталогДПОКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КаталогДПОРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="OnChange">КаталогДПОПриИзменении</Event>
+				<Event name="ChoiceProcessing">КаталогДПООбработкаВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Платформа" id="10">
+			<DataPath>Объект.Платформа</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПлатформаКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ПлатформаРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Проект" id="13">
+			<DataPath>Объект.Проект</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПроектКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Организация" id="16">
+			<DataPath>Объект.Организация</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="МестоОбучения" id="19">
+			<DataPath>Объект.МестоОбучения</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<InputField name="ОбразовательнаяПрограмма" id="22">
+			<DataPath>Объект.ОбразовательнаяПрограмма</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОбразовательнаяПрограммаКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ОбразовательнаяПрограммаРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<InputField name="НаборНаОбучение" id="25">
+			<DataPath>Объект.НаборНаОбучение</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<DropListButton>false</DropListButton>
+			<ChoiceButton>true</ChoiceButton>
+			<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+			<ClearButton>true</ClearButton>
+			<OpenButton>true</OpenButton>
+			<CreateButton>true</CreateButton>
+			<ContextMenu name="НаборНаОбучениеКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="НаборНаОбучениеРасширеннаяПодсказка" id="27"/>
+			<Events>
+				<Event name="StartChoice">НаборНаОбучениеНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ВидЛимита" id="28">
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВидЛимитаКонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="ВидЛимитаРасширеннаяПодсказка" id="30"/>
+			<Events>
+				<Event name="OnChange">ВидЛимитаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ОбщийЛимит" id="89">
+			<DataPath>Объект.ОбщийЛимит</DataPath>
+			<ContextMenu name="ОбщийЛимитКонтекстноеМеню" id="90"/>
+			<ExtendedTooltip name="ОбщийЛимитРасширеннаяПодсказка" id="91"/>
+		</InputField>
+		<Table name="Лимиты" id="92">
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.Лимиты</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ЛимитыКонтекстноеМеню" id="93"/>
+			<AutoCommandBar name="ЛимитыКоманднаяПанель" id="94"/>
+			<ExtendedTooltip name="ЛимитыРасширеннаяПодсказка" id="95"/>
+			<SearchStringAddition name="ЛимитыСтрокаПоиска" id="96">
+				<AdditionSource>
+					<Item>Лимиты</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЛимитыСтрокаПоискаКонтекстноеМеню" id="97"/>
+				<ExtendedTooltip name="ЛимитыСтрокаПоискаРасширеннаяПодсказка" id="98"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЛимитыСостояниеПросмотра" id="99">
+				<AdditionSource>
+					<Item>Лимиты</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЛимитыСостояниеПросмотраКонтекстноеМеню" id="100"/>
+				<ExtendedTooltip name="ЛимитыСостояниеПросмотраРасширеннаяПодсказка" id="101"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЛимитыУправлениеПоиском" id="102">
+				<AdditionSource>
+					<Item>Лимиты</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЛимитыУправлениеПоискомКонтекстноеМеню" id="103"/>
+				<ExtendedTooltip name="ЛимитыУправлениеПоискомРасширеннаяПодсказка" id="104"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ЛимитыНомерСтроки" id="105">
+					<DataPath>Объект.Лимиты.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЛимитыНомерСтрокиКонтекстноеМеню" id="106"/>
+					<ExtendedTooltip name="ЛимитыНомерСтрокиРасширеннаяПодсказка" id="107"/>
+				</LabelField>
+				<InputField name="ЛимитыСубъектРФ" id="108">
+					<DataPath>Объект.Лимиты.СубъектРФ</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЛимитыСубъектРФКонтекстноеМеню" id="109"/>
+					<ExtendedTooltip name="ЛимитыСубъектРФРасширеннаяПодсказка" id="110"/>
+				</InputField>
+				<InputField name="ЛимитыОКОГУ" id="114">
+					<DataPath>Объект.Лимиты.ОКОГУ</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЛимитыОКОГУКонтекстноеМеню" id="115"/>
+					<ExtendedTooltip name="ЛимитыОКОГУРасширеннаяПодсказка" id="116"/>
+				</InputField>
+				<InputField name="ЛимитыЛимит" id="111">
+					<DataPath>Объект.Лимиты.Лимит</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЛимитыЛимитКонтекстноеМеню" id="112"/>
+					<ExtendedTooltip name="ЛимитыЛимитРасширеннаяПодсказка" id="113"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ЛимитРегистрацийНаПрограммыДПО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+		</Command>
+	</Commands>
+</Form>

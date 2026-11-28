@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Филиал</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДела</dataPath>
+			<field>НомерДела</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер дела</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФИО</dataPath>
+			<field>ФИО</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ФИО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбразовательныеПрограммы</dataPath>
+			<field>ОбразовательныеПрограммы</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Образовательные программы</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Направление подготовки/Специальность</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИндивидуальноеДостижение</dataPath>
+			<field>ИндивидуальноеДостижение</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЛьготаВнеКонкурса</dataPath>
+			<field>ЛьготаВнеКонкурса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЛьготаПервоочередной</dataPath>
+			<field>ЛьготаПервоочередной</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Олимпиада</dataPath>
+			<field>Олимпиада</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодОлимпиады</dataPath>
+			<field>ГодОлимпиады</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрофильОлимпиады</dataPath>
+			<field>ПрофильОлимпиады</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Профиль олимпиады</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОлимпиады</dataPath>
+			<field>УровеньОлимпиады</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уровень олимпиады</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ФизЛицо КАК ФИО,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.РегистрационныйНомер КАК НомерДела,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Профиль.ПолноеНаименование КАК ОбразовательныеПрограммы,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.ФормаОбучения,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ВидПриемнойКампании КАК Филиал,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Специальность,
+	ИндивидуальныеДостижения.ИндивидуальноеДостижение,
+	Олимпиады.Олимпиада,
+	ФизическиеЛицаОсобоеПраво.ЛьготаВнеКонкурса,
+	ФизическиеЛицаПреимущественноеПраво.ЛьготаПервоочередной,
+	Олимпиады.Олимпиада.ПрофильОлимпиады КАК ПрофильОлимпиады,
+	Олимпиады.ГодОлимпиады,
+	Олимпиады.Олимпиада.УровеньОлимпиады КАК УровеньОлимпиады,
+	Олимпиады.РезультатУчастия КАК Статус
+ИЗ
+	Документ.ЗаявлениеНаПоступлениеНаПервыйКурс.Спецификация КАК ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ИндивидуальныеДостижения КАК ИндивидуальныеДостижения
+		ПО ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.УчебныйГод = ИндивидуальныеДостижения.УчебныйГод
+			И ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ФизЛицо = ИндивидуальныеДостижения.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Олимпиады КАК Олимпиады
+		ПО ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.УчебныйГод = Олимпиады.УчебныйГод
+			И ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ФизЛицо = Олимпиады.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ФизическиеЛица.ОсобоеПраво КАК ФизическиеЛицаОсобоеПраво
+		ПО ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ФизЛицо = ФизическиеЛицаОсобоеПраво.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ФизическиеЛица.ПреимущественноеПраво КАК ФизическиеЛицаПреимущественноеПраво
+		ПО ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ФизЛицо = ФизическиеЛицаПреимущественноеПраво.Ссылка
+ГДЕ
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.Проведен = ИСТИНА
+	И ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.УчебныйГод = &amp;УчебныйГод
+	И НЕ((ИндивидуальныеДостижения.ИндивидуальноеДостижение ЕСТЬ NULL
+				ИЛИ ИндивидуальныеДостижения.ИндивидуальноеДостижение = ЗНАЧЕНИЕ(Справочник.ИндивидуальныеДостижения.ПустаяСсылка)
+				ИЛИ ИндивидуальныеДостижения.ИндивидуальноеДостижение = НЕОПРЕДЕЛЕНО)
+				И (Олимпиады.Олимпиада ЕСТЬ NULL
+					ИЛИ Олимпиады.Олимпиада = ЗНАЧЕНИЕ(Справочник.Олимпиады.ПустаяСсылка)
+					ИЛИ Олимпиады.Олимпиада = НЕОПРЕДЕЛЕНО)
+				И (ФизическиеЛицаОсобоеПраво.ЛьготаВнеКонкурса ЕСТЬ NULL
+					ИЛИ ФизическиеЛицаОсобоеПраво.ЛьготаВнеКонкурса = ЗНАЧЕНИЕ(Справочник.ЛьготыЗачисленияВнеКонкурса.ПустаяСсылка)
+					ИЛИ ФизическиеЛицаОсобоеПраво.ЛьготаВнеКонкурса = НЕОПРЕДЕЛЕНО)
+				И (ФизическиеЛицаПреимущественноеПраво.ЛьготаПервоочередной ЕСТЬ NULL
+					ИЛИ ФизическиеЛицаПреимущественноеПраво.ЛьготаПервоочередной = ЗНАЧЕНИЕ(Справочник.ЛьготыПервоочередностиЗачисления.ПустаяСсылка)
+					ИЛИ ФизическиеЛицаПреимущественноеПраво.ЛьготаПервоочередной = НЕОПРЕДЕЛЕНО))
+	И ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ВидПриемнойКампании = &amp;ВидПриемнойКампании
+
+СГРУППИРОВАТЬ ПО
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ФизЛицо,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.ФормаОбучения,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.ВидПриемнойКампании,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Специальность,
+	ИндивидуальныеДостижения.ИндивидуальноеДостижение,
+	Олимпиады.Олимпиада,
+	ФизическиеЛицаОсобоеПраво.ЛьготаВнеКонкурса,
+	ФизическиеЛицаПреимущественноеПраво.ЛьготаПервоочередной,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Ссылка.РегистрационныйНомер,
+	Олимпиады.ГодОлимпиады,
+	Олимпиады.Олимпиада.ПрофильОлимпиады,
+	Олимпиады.Олимпиада.УровеньОлимпиады,
+	Олимпиады.РезультатУчастия,
+	ЗаявлениеНаПоступлениеНаПервыйКурсСпецификация.Профиль.ПолноеНаименование</query>
+	</dataSet>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ВидПриемнойКампании</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вид приемной кампании</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ВидПриемнойКампании</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Основной</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:userFields>
+				<dcsset:item xsi:type="dcsset:UserFieldExpression">
+					<dcsset:dataPath>ПользовательскиеПоля.Поле1</dcsset:dataPath>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>      </v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:detailExpression>""</dcsset:detailExpression>
+					<dcsset:detailExpressionPresentation>""</dcsset:detailExpressionPresentation>
+					<dcsset:totalExpression/>
+					<dcsset:totalExpressionPresentation/>
+				</dcsset:item>
+			</dcsset:userFields>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>27d21acb-79f4-4d08-887e-c23f2427ff65</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВидПриемнойКампании</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>e65f99fd-bb24-4bc6-a9d1-3b0a76d03827</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФИО</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Льготные абитуриенты</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ФИО</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>НомерДела</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ОбразовательныеПрограммы</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Специальность</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ФормаОбучения</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ИндивидуальноеДостижение</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ЛьготаВнеКонкурса</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ЛьготаПервоочередной</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Олимпиада</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ПрофильОлимпиады</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>УровеньОлимпиады</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ГодОлимпиады</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Статус</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

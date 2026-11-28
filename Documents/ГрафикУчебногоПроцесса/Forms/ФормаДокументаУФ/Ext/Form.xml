@@ -1,0 +1,437 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаОбъект" id="52">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа объект</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа объект</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОбъектРасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="76"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="77"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="УчебныйГод" id="5">
+			<DataPath>Объект.УчебныйГод</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="78"/>
+			<Events>
+				<Event name="OnChange">ШапкаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Организация" id="7">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="79"/>
+			<Events>
+				<Event name="OnChange">ШапкаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<Pages name="Страницы" id="59">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="80"/>
+			<ChildItems>
+				<Page name="СтраницаГрафик" id="60">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>График</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница график</v8:content>
+						</v8:item>
+					</ToolTip>
+					<TitleDataPath>Объект.График.RowsCount</TitleDataPath>
+					<ExtendedTooltip name="СтраницаГрафикРасширеннаяПодсказка" id="81"/>
+					<ChildItems>
+						<Table name="График" id="9">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.График</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ГрафикКонтекстноеМеню" id="10"/>
+							<AutoCommandBar name="ГрафикКоманднаяПанель" id="11">
+								<ChildItems>
+									<Button name="ГрафикЗаполнитьГрафик" id="71">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьГрафик</CommandName>
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="ГрафикЗаполнитьГрафикРасширеннаяПодсказка" id="82"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ГрафикРасширеннаяПодсказка" id="83"/>
+							<SearchStringAddition name="ГрафикСтрокаПоиска" id="84">
+								<AdditionSource>
+									<Item>График</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ГрафикСтрокаПоискаКонтекстноеМеню" id="85"/>
+								<ExtendedTooltip name="ГрафикСтрокаПоискаРасширеннаяПодсказка" id="86"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ГрафикСостояниеПросмотра" id="87">
+								<AdditionSource>
+									<Item>График</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ГрафикСостояниеПросмотраКонтекстноеМеню" id="88"/>
+								<ExtendedTooltip name="ГрафикСостояниеПросмотраРасширеннаяПодсказка" id="89"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ГрафикУправлениеПоиском" id="90">
+								<AdditionSource>
+									<Item>График</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ГрафикУправлениеПоискомКонтекстноеМеню" id="91"/>
+								<ExtendedTooltip name="ГрафикУправлениеПоискомРасширеннаяПодсказка" id="92"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ГрафикНомерСтроки" id="12">
+									<DataPath>Объект.График.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикНомерСтрокиКонтекстноеМеню" id="13"/>
+									<ExtendedTooltip name="ГрафикНомерСтрокиРасширеннаяПодсказка" id="93"/>
+								</LabelField>
+								<InputField name="ГрафикМестоОбучения" id="14">
+									<DataPath>Объект.График.МестоОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикМестоОбученияКонтекстноеМеню" id="15"/>
+									<ExtendedTooltip name="ГрафикМестоОбученияРасширеннаяПодсказка" id="94"/>
+								</InputField>
+								<InputField name="ГрафикКодГруппы" id="57">
+									<DataPath>Объект.График.КодГруппы</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикКодГруппыКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="ГрафикКодГруппыРасширеннаяПодсказка" id="95"/>
+								</InputField>
+								<InputField name="ГрафикКурс" id="16">
+									<DataPath>Объект.График.Курс</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикКурсКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="ГрафикКурсРасширеннаяПодсказка" id="96"/>
+								</InputField>
+								<CheckBoxField name="ГрафикЧетныйСеместр" id="18">
+									<DataPath>Объект.График.ЧетныйСеместр</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ГрафикЧетныйСеместрКонтекстноеМеню" id="19"/>
+									<ExtendedTooltip name="ГрафикЧетныйСеместрРасширеннаяПодсказка" id="97"/>
+								</CheckBoxField>
+								<InputField name="ГрафикОбучениеДатаНачала" id="20">
+									<DataPath>Объект.График.ОбучениеДатаНачала</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикОбучениеДатаНачалаКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="ГрафикОбучениеДатаНачалаРасширеннаяПодсказка" id="98"/>
+								</InputField>
+								<InputField name="ГрафикОбучениеДатаОкончания" id="22">
+									<DataPath>Объект.График.ОбучениеДатаОкончания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикОбучениеДатаОкончанияКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="ГрафикОбучениеДатаОкончанияРасширеннаяПодсказка" id="99"/>
+								</InputField>
+								<InputField name="ГрафикОбучениеКоличествоДней" id="24">
+									<DataPath>Объект.График.ОбучениеКоличествоДней</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикОбучениеКоличествоДнейКонтекстноеМеню" id="25"/>
+									<ExtendedTooltip name="ГрафикОбучениеКоличествоДнейРасширеннаяПодсказка" id="100"/>
+								</InputField>
+								<InputField name="ГрафикОбучениеКоличествоНедель" id="26">
+									<DataPath>Объект.График.ОбучениеКоличествоНедель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикОбучениеКоличествоНедельКонтекстноеМеню" id="27"/>
+									<ExtendedTooltip name="ГрафикОбучениеКоличествоНедельРасширеннаяПодсказка" id="101"/>
+								</InputField>
+								<InputField name="ГрафикСессияДатаНачала" id="28">
+									<DataPath>Объект.График.СессияДатаНачала</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикСессияДатаНачалаКонтекстноеМеню" id="29"/>
+									<ExtendedTooltip name="ГрафикСессияДатаНачалаРасширеннаяПодсказка" id="102"/>
+								</InputField>
+								<InputField name="ГрафикСессияДатаОкончания" id="30">
+									<DataPath>Объект.График.СессияДатаОкончания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикСессияДатаОкончанияКонтекстноеМеню" id="31"/>
+									<ExtendedTooltip name="ГрафикСессияДатаОкончанияРасширеннаяПодсказка" id="103"/>
+								</InputField>
+								<InputField name="ГрафикСессияКоличествоДней" id="32">
+									<DataPath>Объект.График.СессияКоличествоДней</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикСессияКоличествоДнейКонтекстноеМеню" id="33"/>
+									<ExtendedTooltip name="ГрафикСессияКоличествоДнейРасширеннаяПодсказка" id="104"/>
+								</InputField>
+								<InputField name="ГрафикСессияКоличествоНедель" id="34">
+									<DataPath>Объект.График.СессияКоличествоНедель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикСессияКоличествоНедельКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="ГрафикСессияКоличествоНедельРасширеннаяПодсказка" id="105"/>
+								</InputField>
+								<InputField name="ГрафикПересдачаДатаНачала" id="36">
+									<DataPath>Объект.График.ПересдачаДатаНачала</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикПересдачаДатаНачалаКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="ГрафикПересдачаДатаНачалаРасширеннаяПодсказка" id="106"/>
+								</InputField>
+								<InputField name="ГрафикПересдачаДатаОкончания" id="38">
+									<DataPath>Объект.График.ПересдачаДатаОкончания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикПересдачаДатаОкончанияКонтекстноеМеню" id="39"/>
+									<ExtendedTooltip name="ГрафикПересдачаДатаОкончанияРасширеннаяПодсказка" id="107"/>
+								</InputField>
+								<InputField name="ГрафикПересдачаКоличествоДней" id="40">
+									<DataPath>Объект.График.ПересдачаКоличествоДней</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикПересдачаКоличествоДнейКонтекстноеМеню" id="41"/>
+									<ExtendedTooltip name="ГрафикПересдачаКоличествоДнейРасширеннаяПодсказка" id="108"/>
+								</InputField>
+								<InputField name="ГрафикПересдачаКоличествоНедель" id="42">
+									<DataPath>Объект.График.ПересдачаКоличествоНедель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикПересдачаКоличествоНедельКонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="ГрафикПересдачаКоличествоНедельРасширеннаяПодсказка" id="109"/>
+								</InputField>
+								<InputField name="ГрафикКаникулыДатаНачала" id="44">
+									<DataPath>Объект.График.КаникулыДатаНачала</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикКаникулыДатаНачалаКонтекстноеМеню" id="45"/>
+									<ExtendedTooltip name="ГрафикКаникулыДатаНачалаРасширеннаяПодсказка" id="110"/>
+								</InputField>
+								<InputField name="ГрафикКаникулыДатаОкончания" id="46">
+									<DataPath>Объект.График.КаникулыДатаОкончания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикКаникулыДатаОкончанияКонтекстноеМеню" id="47"/>
+									<ExtendedTooltip name="ГрафикКаникулыДатаОкончанияРасширеннаяПодсказка" id="111"/>
+								</InputField>
+								<InputField name="ГрафикКаникулыКоличествоДней" id="48">
+									<DataPath>Объект.График.КаникулыКоличествоДней</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикКаникулыКоличествоДнейКонтекстноеМеню" id="49"/>
+									<ExtendedTooltip name="ГрафикКаникулыКоличествоДнейРасширеннаяПодсказка" id="112"/>
+								</InputField>
+								<InputField name="ГрафикКаникулыКоличествоНедель" id="50">
+									<DataPath>Объект.График.КаникулыКоличествоНедель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГрафикКаникулыКоличествоНедельКонтекстноеМеню" id="51"/>
+									<ExtendedTooltip name="ГрафикКаникулыКоличествоНедельРасширеннаяПодсказка" id="113"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаСогласующие" id="61">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласующие</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница согласующие</v8:content>
+						</v8:item>
+					</ToolTip>
+					<TitleDataPath>Объект.Согласующие.RowsCount</TitleDataPath>
+					<ExtendedTooltip name="СтраницаСогласующиеРасширеннаяПодсказка" id="114"/>
+					<ChildItems>
+						<Table name="Согласующие" id="62">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Согласующие</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СогласующиеКонтекстноеМеню" id="63"/>
+							<AutoCommandBar name="СогласующиеКоманднаяПанель" id="64">
+								<ChildItems>
+									<Button name="СогласующиеЗаполнитьСогласующих" id="72">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьСогласующих</CommandName>
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="СогласующиеЗаполнитьСогласующихРасширеннаяПодсказка" id="115"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СогласующиеРасширеннаяПодсказка" id="116"/>
+							<SearchStringAddition name="СогласующиеСтрокаПоиска" id="117">
+								<AdditionSource>
+									<Item>Согласующие</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СогласующиеСтрокаПоискаКонтекстноеМеню" id="118"/>
+								<ExtendedTooltip name="СогласующиеСтрокаПоискаРасширеннаяПодсказка" id="119"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СогласующиеСостояниеПросмотра" id="120">
+								<AdditionSource>
+									<Item>Согласующие</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СогласующиеСостояниеПросмотраКонтекстноеМеню" id="121"/>
+								<ExtendedTooltip name="СогласующиеСостояниеПросмотраРасширеннаяПодсказка" id="122"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СогласующиеУправлениеПоиском" id="123">
+								<AdditionSource>
+									<Item>Согласующие</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СогласующиеУправлениеПоискомКонтекстноеМеню" id="124"/>
+								<ExtendedTooltip name="СогласующиеУправлениеПоискомРасширеннаяПодсказка" id="125"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СогласующиеНомерСтроки" id="65">
+									<DataPath>Объект.Согласующие.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СогласующиеНомерСтрокиКонтекстноеМеню" id="66"/>
+									<ExtendedTooltip name="СогласующиеНомерСтрокиРасширеннаяПодсказка" id="126"/>
+								</LabelField>
+								<InputField name="СогласующиеДолжность" id="67">
+									<DataPath>Объект.Согласующие.Должность</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СогласующиеДолжностьКонтекстноеМеню" id="68"/>
+									<ExtendedTooltip name="СогласующиеДолжностьРасширеннаяПодсказка" id="127"/>
+								</InputField>
+								<InputField name="СогласующиеМестоОбучения" id="73">
+									<DataPath>Объект.Согласующие.МестоОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СогласующиеМестоОбученияКонтекстноеМеню" id="74"/>
+									<ExtendedTooltip name="СогласующиеМестоОбученияРасширеннаяПодсказка" id="128"/>
+								</InputField>
+								<InputField name="СогласующиеФИО" id="69">
+									<DataPath>Объект.Согласующие.ФИО</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СогласующиеФИОКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="СогласующиеФИОРасширеннаяПодсказка" id="129"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Ответственный" id="55">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="56"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="130"/>
+		</InputField>
+		<InputField name="Комментарий" id="53">
+			<DataPath>Объект.Комментарий</DataPath>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="54"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="131"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ГрафикУчебногоПроцесса</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьГрафик" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить график</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить график</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьГрафик</Action>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьСогласующих" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить согласующих</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить согласующих</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьСогласующих</Action>
+			<ModifiesSavedData>true</ModifiesSavedData>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

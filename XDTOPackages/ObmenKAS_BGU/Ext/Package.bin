@@ -1,0 +1,121 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://localhost/ws_kas_bgu">
+	<objectType name="Kontragent">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+		<property name="INN" type="xs:int"/>
+		<property name="KPP" type="xs:int"/>
+		<property name="UrAdress" type="xs:string"/>
+		<property name="FaktAdress" type="xs:string"/>
+		<property name="VidKontragenta" type="xs:string"/>
+		<property name="SeriaDokumenta" type="xs:string"/>
+		<property name="NomerDokumenta" type="xs:string"/>
+		<property name="DataVydachiDokumenta" type="xs:date"/>
+		<property name="KemVydanDokument" type="xs:string"/>
+	</objectType>
+	<objectType name="Kontragenty">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Kontragent" type="d3p1:Kontragent" upperBound="-1"/>
+	</objectType>
+	<objectType name="BankovskiySchet">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+		<property name="UIDKontragenta" type="xs:string"/>
+		<property name="TipScheta" type="xs:string"/>
+		<property name="Bank" type="xs:string"/>
+		<property name="KorrSchet" type="xs:string"/>
+	</objectType>
+	<objectType name="BankovskieScheta">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="BankovskiySchet" type="d3p1:BankovskiySchet" upperBound="-1"/>
+	</objectType>
+	<objectType name="Student">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+		<property name="UIDOrganizacii" type="xs:string"/>
+		<property name="UIDKontragenta" type="xs:string"/>
+		<property name="UIDPodrazdeleniya" type="xs:string"/>
+		<property name="UIDFormyObucheniya" type="xs:string"/>
+	</objectType>
+	<objectType name="Studenty">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Student" type="d3p1:Student" upperBound="-1"/>
+	</objectType>
+	<objectType name="Dogovor">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+		<property name="UIDKontragenta" type="xs:string"/>
+		<property name="UIDOrganizacii" type="xs:string"/>
+		<property name="NomerDogovora" type="xs:string"/>
+		<property name="DataDogovora" type="xs:date"/>
+	</objectType>
+	<objectType name="Dogovory">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Dogovor" type="d3p1:Dogovor" upperBound="-1"/>
+	</objectType>
+	<objectType name="Podrazdelenie">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+	</objectType>
+	<objectType name="Podrazdeleniya">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Podrazdelenie" type="d3p1:Podrazdelenie" upperBound="-1"/>
+	</objectType>
+	<objectType name="FormaObucheniya">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+	</objectType>
+	<objectType name="FormyObucheniya">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="FormaObucheniya" type="d3p1:FormaObucheniya" upperBound="-1"/>
+	</objectType>
+	<objectType name="Programma">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+		<property name="UIDFormyObucheniya" type="xs:string"/>
+		<property name="UIDPodrazdeleniya" type="xs:string"/>
+	</objectType>
+	<objectType name="Programmy">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Programma" type="d3p1:Programma" upperBound="-1"/>
+	</objectType>
+	<objectType name="Organizatciya">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+	</objectType>
+	<objectType name="Organizatcii">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Organizatciya" type="d3p1:Organizatciya" upperBound="-1"/>
+	</objectType>
+	<objectType name="Nomenklatura">
+		<property name="UID" type="xs:string"/>
+		<property name="Naimenovanie" type="xs:string"/>
+	</objectType>
+	<objectType name="SpisokNomenklatury">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="Nomenklatura" type="d3p1:Nomenklatura" upperBound="-1"/>
+	</objectType>
+	<objectType name="SchetNaOplatu">
+		<property name="Data" type="xs:date"/>
+		<property name="Nomer" type="xs:string"/>
+		<property name="UIDScheta" type="xs:string"/>
+		<property name="UIDOrganizatcii" type="xs:string"/>
+		<property name="UIDPlatelshika" type="xs:string"/>
+		<property name="UIDDogovora" type="xs:string"/>
+		<property name="Kommentarii" type="xs:string"/>
+		<property name="NaimenovanieValuty" type="xs:string"/>
+		<property name="UIDNomenklatury" type="xs:string"/>
+		<property name="NaimenovanieNomenklatury" type="xs:string"/>
+		<property name="UIDStudenta" type="xs:string"/>
+		<property name="NaimenovanieStudenta" type="xs:string"/>
+		<property name="Summa" type="xs:float"/>
+	</objectType>
+	<objectType name="SchetaNaOplatu">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="SchetNaOplatu" type="d3p1:SchetNaOplatu" upperBound="-1"/>
+	</objectType>
+	<objectType name="UchetOplaty">
+		<property name="UIDOplaty" type="xs:string"/>
+		<property name="Data" type="xs:date"/>
+		<property name="Nomer" type="xs:string"/>
+		<property name="Summa" type="xs:float"/>
+		<property name="UIDProgrammy" type="xs:string"/>
+		<property name="UIDDogovora" type="xs:string"/>
+		<property name="NaznacheniePlateja" type="xs:string"/>
+		<property name="UIDOrganizatcii" type="xs:string"/>
+		<property name="UIDPlatelshika" type="xs:string"/>
+		<property name="UIDStudenta" type="xs:string"/>
+	</objectType>
+	<objectType name="UchetOplat">
+		<property xmlns:d3p1="http://localhost/ws_kas_bgu" name="UchetOplaty" type="d3p1:UchetOplaty" upperBound="-1"/>
+	</objectType>
+</package>

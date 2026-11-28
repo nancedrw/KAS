@@ -1,0 +1,28 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.cbias.ru/Add_Campaign.xsd" elementFormQualified="true" attributeFormQualified="false">
+	<objectType name="Campaign" ordered="false" sequenced="true">
+		<property name="UID">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="36"/>
+		</property>
+		<property name="Name">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="YearStart" type="xs:integer"/>
+		<property name="YearEnd" type="xs:integer"/>
+		<property xmlns:d3p1="http://www.cbias.ru/Add_Campaign.xsd" name="EducationForms" type="d3p1:EducationForms"/>
+		<property xmlns:d3p1="http://www.cbias.ru/Add_Campaign.xsd" name="EducationLevels" type="d3p1:EducationLevels"/>
+		<property name="IDCampaignType" type="xs:integer"/>
+		<property name="IDCampaignStatus" type="xs:integer"/>
+		<property name="NumberAgree" type="xs:integer"/>
+		<property name="CountDirections" type="xs:integer"/>
+		<property name="EndDate" type="xs:dateTime"/>
+	</objectType>
+	<objectType name="EducationForms">
+		<property name="IDEducationForm" type="xs:integer" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="EducationLevels">
+		<property name="IDEducationLevel" type="xs:integer" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="PackageData">
+		<property xmlns:d3p1="http://www.cbias.ru/Add_Campaign.xsd" name="Campaign" type="d3p1:Campaign" upperBound="-1"/>
+	</objectType>
+</package>

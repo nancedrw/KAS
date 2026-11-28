@@ -1,0 +1,422 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<CommandBarLocation>None</CommandBarLocation>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Button name="ФормаСформировать" id="29">
+			<Type>UsualButton</Type>
+			<Representation>PictureAndText</Representation>
+			<CommandName>Form.Command.Сформировать</CommandName>
+			<Picture>
+				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ФормаСформироватьРасширеннаяПодсказка" id="58"/>
+		</Button>
+		<InputField name="ВидПриемнойКампании" id="37">
+			<DataPath>Отчет.ВидПриемнойКампании</DataPath>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="ВидПриемнойКампанииКонтекстноеМеню" id="38"/>
+			<ExtendedTooltip name="ВидПриемнойКампанииРасширеннаяПодсказка" id="59"/>
+			<Events>
+				<Event name="OnChange">ВидАбитуриентаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="УчебныйГод" id="1">
+			<DataPath>Отчет.УчебныйГод</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="60"/>
+		</InputField>
+		<InputField name="Организация" id="5">
+			<DataPath>Отчет.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="61"/>
+		</InputField>
+		<UsualGroup name="Группа1" id="36">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="62"/>
+			<ChildItems>
+				<CheckBoxField name="Иностранец" id="30">
+					<DataPath>Отчет.Иностранец</DataPath>
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сформировать ранжированный список по иностранцам</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИностранецКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="ИностранецРасширеннаяПодсказка" id="63"/>
+				</CheckBoxField>
+				<CheckBoxField name="ВтороеВысшее" id="34">
+					<DataPath>Отчет.ВтороеВысшее</DataPath>
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сформировать ранжированный список по второму высшему образованию</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВтороеВысшееКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ВтороеВысшееРасширеннаяПодсказка" id="64"/>
+				</CheckBoxField>
+				<InputField name="ВидАбитуриента" id="41">
+					<DataPath>Отчет.ВидАбитуриента</DataPath>
+					<ContextMenu name="ВидАбитуриентаКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ВидАбитуриентаРасширеннаяПодсказка" id="65"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа4" id="49">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="66"/>
+		</UsualGroup>
+		<UsualGroup name="Группа3" id="46">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид списка</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="67"/>
+			<ChildItems>
+				<UsualGroup name="Группа6" id="57">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="68"/>
+					<ChildItems>
+						<RadioButtonField name="ВидСписка" id="32">
+							<DataPath>Отчет.ВидСписка</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<RadioButtonType>Auto</RadioButtonType>
+							<ColumnsCount>1</ColumnsCount>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Конкурсный список</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">2</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>С контактыми данными</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">3</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="ВидСпискаКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="ВидСпискаРасширеннаяПодсказка" id="69"/>
+							<Events>
+								<Event name="OnChange">ВидСпискаПриИзменении</Event>
+							</Events>
+						</RadioButtonField>
+						<CheckBoxField name="Отдельно" id="55">
+							<DataPath>Отдельно</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОтдельноКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ОтдельноРасширеннаяПодсказка" id="70"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа5" id="52">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="71"/>
+					<ChildItems>
+						<CheckBoxField name="БезОтклоненных" id="53">
+							<DataPath>БезОтклоненных</DataPath>
+							<Visible>false</Visible>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>без отклоненных</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="БезОтклоненныхКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="БезОтклоненныхРасширеннаяПодсказка" id="72"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="43">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="73"/>
+			<ChildItems>
+				<InputField name="Волна" id="3">
+					<DataPath>Отчет.Волна</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<MarkNegatives>true</MarkNegatives>
+					<ContextMenu name="ВолнаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ВолнаРасширеннаяПодсказка" id="74"/>
+				</InputField>
+				<InputField name="Дата" id="7">
+					<DataPath>Отчет.Дата</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="75"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="МестоОбучения" id="9">
+			<DataPath>Отчет.МестоОбучения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMarkIncomplete>false</AutoMarkIncomplete>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="76"/>
+			<Events>
+				<Event name="StartChoice">МестоОбученияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Специальность" id="11">
+			<DataPath>Отчет.Специальность</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMarkIncomplete>false</AutoMarkIncomplete>
+			<ContextMenu name="СпециальностьКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="СпециальностьРасширеннаяПодсказка" id="77"/>
+			<Events>
+				<Event name="StartChoice">СпециальностьНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Профиль" id="25">
+			<DataPath>Отчет.Профиль</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПрофильКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ПрофильРасширеннаяПодсказка" id="78"/>
+			<Events>
+				<Event name="StartChoice">ПрофильНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Квалификация" id="13">
+			<DataPath>Отчет.Квалификация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КвалификацияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="КвалификацияРасширеннаяПодсказка" id="79"/>
+			<Events>
+				<Event name="StartChoice">КвалификацияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ФормаОбучения" id="15">
+			<DataPath>Отчет.ФормаОбучения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="16"/>
+			<ExtendedTooltip name="ФормаОбученияРасширеннаяПодсказка" id="80"/>
+			<Events>
+				<Event name="StartChoice">ФормаОбученияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ОсноваОбучения" id="17">
+			<DataPath>Отчет.ОсноваОбучения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОсноваОбученияКонтекстноеМеню" id="18"/>
+			<ExtendedTooltip name="ОсноваОбученияРасширеннаяПодсказка" id="81"/>
+			<Events>
+				<Event name="StartChoice">ОсноваОбученияНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ЦелевойНабор" id="19">
+			<DataPath>Отчет.ЦелевойНабор</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ЦелевойНаборКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ЦелевойНаборРасширеннаяПодсказка" id="82"/>
+			<Events>
+				<Event name="StartChoice">ЦелевойНаборНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<RadioButtonField name="Целевые" id="21">
+			<DataPath>Отчет.Целевые</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<RadioButtonType>Auto</RadioButtonType>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>все</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">0</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>не целевые</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">1</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>целевые</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">2</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ЦелевыеКонтекстноеМеню" id="22"/>
+			<ExtendedTooltip name="ЦелевыеРасширеннаяПодсказка" id="83"/>
+		</RadioButtonField>
+		<CheckBoxField name="ЦелевыеСводно" id="23">
+			<DataPath>Отчет.ЦелевыеСводно</DataPath>
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЦелевыеСводноКонтекстноеМеню" id="24"/>
+			<ExtendedTooltip name="ЦелевыеСводноРасширеннаяПодсказка" id="84"/>
+		</CheckBoxField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.РанжированныйСписокАбитуриентов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>Отчет.ВидАбитуриента</Field>
+				<Field>Отчет.ВидПриемнойКампании</Field>
+				<Field>Отчет.Организация</Field>
+				<Field>Отчет.УчебныйГод</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="отклоненные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>отклоненные по бюджету</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТолькоЛьгота" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>только льгота</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="БезОтклоненных" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Без отклоненных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>БезОтклоненных</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Отдельно" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>На отдельных листах</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Сформировать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сформировать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновить" id="25">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Refresh</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="26"/>
+			</Button>
+			<Button name="ФормаНастройкаСписка" id="20">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.ListSettings</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаНастройкаСпискаРасширеннаяПодсказка" id="27"/>
+			</Button>
+			<Button name="ФормаДокументПриказОбОтчисленииПРОСТО_СКУД_СоздатьЗаявкуНаИзменениеДопуска" id="48">
+				<Type>CommandBarButton</Type>
+				<CommandName>Document.ПриказОбОтчислении.Command.ПРОСТО_СКУД_СоздатьЗаявкуНаИзменениеДопуска</CommandName>
+				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+				<ExtendedTooltip name="ФормаДокументПриказОбОтчисленииПРОСТО_СКУД_СоздатьЗаявкуНаИзменениеДопускаРасширеннаяПодсказка" id="49"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="28"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="29">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="31"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="32">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="34"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="35">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="37"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="Дата" id="4">
+					<DataPath>Список.Дата</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="38"/>
+				</LabelField>
+				<LabelField name="Номер" id="6">
+					<DataPath>Список.Номер</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="39"/>
+				</LabelField>
+				<LabelField name="НомерПриказа" id="8">
+					<DataPath>Список.НомерПриказа</DataPath>
+					<ContextMenu name="НомерПриказаКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="НомерПриказаРасширеннаяПодсказка" id="40"/>
+				</LabelField>
+				<LabelField name="ДатаОт" id="10">
+					<DataPath>Список.ДатаОт</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата приказа</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаОтКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ДатаОтРасширеннаяПодсказка" id="41"/>
+				</LabelField>
+				<LabelField name="Организация" id="12">
+					<DataPath>Список.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<LabelField name="МестоОбучения" id="14">
+					<DataPath>~Список.Склад</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Место обучения</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="МестоОбученияКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="43"/>
+				</LabelField>
+				<LabelField name="ВидОперации" id="18">
+					<DataPath>Список.ВидОперации</DataPath>
+					<ContextMenu name="ВидОперацииКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="45"/>
+				</LabelField>
+				<LabelField name="ОбрПрограмма" id="50">
+					<DataPath>Список.ОбрПрограмма</DataPath>
+					<ContextMenu name="ОбрПрограммаКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ОбрПрограммаРасширеннаяПодсказка" id="52"/>
+				</LabelField>
+				<LabelField name="ФормаОбучения" id="53">
+					<DataPath>Список.ФормаОбучения</DataPath>
+					<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="ФормаОбученияРасширеннаяПодсказка" id="55"/>
+				</LabelField>
+				<LabelField name="ОбрПрограммаСрокОбучения" id="56">
+					<DataPath>Список.ОбрПрограммаСрокОбучения</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Срок обучения</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОбрПрограммаСрокОбученияКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ОбрПрограммаСрокОбученияРасширеннаяПодсказка" id="58"/>
+				</LabelField>
+				<LabelField name="АкадемическаяГруппа" id="16">
+					<DataPath>Список.АкадемическаяГруппа</DataPath>
+					<ContextMenu name="АкадемическаяГруппаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="АкадемическаяГруппаРасширеннаяПодсказка" id="44"/>
+				</LabelField>
+				<LabelField name="Студент" id="59">
+					<DataPath>Список.Студент</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кол-во человек по приказу</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="61"/>
+				</LabelField>
+				<LabelField name="СтатусДО" id="23">
+					<DataPath>Список.СтатусДО</DataPath>
+					<ContextMenu name="СтатусДОКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="СтатусДОРасширеннаяПодсказка" id="47"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="21">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="46"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ПриказОбОтчислении.Ссылка,
+	ПриказОбОтчислении.ПометкаУдаления,
+	ПриказОбОтчислении.Номер,
+	ПриказОбОтчислении.Дата,
+	ПриказОбОтчислении.Проведен,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.DIRECTUMHyperlink КАК СТРОКА(1000)),
+	ПриказОбОтчислении.id_Модеус,
+	ПриказОбОтчислении.АкадемическаяГруппа,
+	ПриказОбОтчислении.ВидОперации,
+	ПриказОбОтчислении.ВидПрограммы,
+	ПриказОбОтчислении.ВидСлужащих,
+	ПриказОбОтчислении.ГосударственныеСлужащие,
+	ПриказОбОтчислении.ДатаГЭК,
+	ПриказОбОтчислении.ДатаНачала,
+	ПриказОбОтчислении.ДатаОкончания,
+	ПриказОбОтчислении.ДатаОт,
+	ПриказОбОтчислении.ДатаПротокола,
+	ПриказОбОтчислении.ДатаУведомления,
+	ПриказОбОтчислении.Диплом,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.Комментарий КАК СТРОКА(1000)),
+	ПриказОбОтчислении.КонтрольнаяДата,
+	ПриказОбОтчислении.Курс,
+	ПриказОбОтчислении.МестоОбучения,
+	ПриказОбОтчислении.МуниципальныеСлужащие,
+	ПриказОбОтчислении.Направление,
+	ПриказОбОтчислении.НачальникУМО,
+	ПриказОбОтчислении.НомерГЭК,
+	ПриказОбОтчислении.НомерПриказа,
+	ПриказОбОтчислении.НомерПротокола,
+	ПриказОбОтчислении.ОбрПрограмма,
+	ПриказОбОтчислении.Организация,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.Основание КАК СТРОКА(1000)),
+	ПриказОбОтчислении.ОсноваОбучения,
+	ПриказОбОтчислении.Ответственный,
+	ПриказОбОтчислении.ОтражатьВУправленческомУчете,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.ПереводВВуз КАК СТРОКА(1000)),
+	ПриказОбОтчислении.Подразделение,
+	ПриказОбОтчислении.ПредоставилиДокументы,
+	ПриказОбОтчислении.ПроверенУМУ,
+	ПриказОбОтчислении.РешениеГАК,
+	ПриказОбОтчислении.СсылкаНаФайл,
+	ПриказОбОтчислении.Статус,
+	ПриказОбОтчислении.СтатусДО,
+	ПриказОбОтчислении.СтатусДолженБыть,
+	ПриказОбОтчислении.СуммаДокумента,
+	ПриказОбОтчислении.СуммаДокументаРегл,
+	ПриказОбОтчислении.ТипЦен,
+	ПриказОбОтчислении.УровеньПодготовки,
+	ПриказОбОтчислении.ФормаОбучения,
+	ПриказОбОтчислении.ПрофильПрограмма,
+	ПриказОбОтчислении.БылоПроведение,
+	ПриказОбОтчислении.СертификатДПО,
+	ПриказОбОтчислении.МаршрутСогласованияДиректум,
+	ПриказОбОтчислении.Подписант,
+	ПриказОбОтчислении.СВыдачейСертификата,
+	ПриказОбОтчислении.Соглашение,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.КомментарийИзDirectum КАК СТРОКА(1000)),
+	ПриказОбОтчислении.ПричинаОтчисления,
+	ПриказОбОтчислении.ОбучалисьВРамкахСетевогоВзаимодействия,
+	ПриказОбОтчислении.ДоговорСОрганизациейПартнером,
+	ПриказОбОтчислении.СтатусСогласованияКАС,
+	ПриказОбОтчислении.Иностранцы,
+	ПриказОбОтчислении.СВыдачейСправки,
+	ПриказОбОтчислении.ПараллельноеОтчислениеДПО,
+	ПриказОбОтчислении.ВосстановлениеДанных,
+	ПриказОбОтчислении.ДокСозданПослеВосстановления,
+	ПриказОбОтчислении.ПодписанЭЦП,
+	ПриказОбОтчислении.МоментВремени,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ПриказОбОтчисленииТовары.Студент) КАК Студент,
+	//РАНХИГС Чебров Н.С. 24.10.2025 KONTINGENT-1810
+	ВЫРАЗИТЬ(ПриказОбОтчислении.Комментарий КАК СТРОКА(300)) КАК Комментарий,
+	//-РАНХИГС Чебров Н.С. 24.10.2025 KONTINGENT-1810
+	ПриказОбОтчислении.ОбрПрограмма.СрокОбучения
+ИЗ
+//+РАНХИГС Мищенко А.В. HDK-6864 15-07-2025
+//	Документ.ПриказОбОтчислении.Товары КАК ПриказОбОтчисленииТовары
+//		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ПриказОбОтчислении КАК ПриказОбОтчислении
+//		ПО ПриказОбОтчисленииТовары.Ссылка = ПриказОбОтчислении.Ссылка
+Документ.ПриказОбОтчислении КАК ПриказОбОтчислении
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ПриказОбОтчислении.Товары КАК ПриказОбОтчисленииТовары
+		ПО ПриказОбОтчислении.Ссылка = ПриказОбОтчисленииТовары.Ссылка
+//-РАНХИГС Мищенко А.В. HDK-6864 15-07-2025	
+СГРУППИРОВАТЬ ПО
+	ПриказОбОтчислении.Ссылка,
+	ПриказОбОтчислении.ПометкаУдаления,
+	ПриказОбОтчислении.Номер,
+	ПриказОбОтчислении.Дата,
+	ПриказОбОтчислении.Проведен,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.DIRECTUMHyperlink КАК СТРОКА(1000)),
+	ПриказОбОтчислении.id_Модеус,
+	ПриказОбОтчислении.АкадемическаяГруппа,
+	ПриказОбОтчислении.ВидОперации,
+	ПриказОбОтчислении.ВидПрограммы,
+	ПриказОбОтчислении.ВидСлужащих,
+	ПриказОбОтчислении.ГосударственныеСлужащие,
+	ПриказОбОтчислении.ДатаГЭК,
+	ПриказОбОтчислении.ДатаНачала,
+	ПриказОбОтчислении.ДатаОкончания,
+	ПриказОбОтчислении.ДатаОт,
+	ПриказОбОтчислении.ДатаПротокола,
+	ПриказОбОтчислении.ДатаУведомления,
+	ПриказОбОтчислении.Диплом,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.Комментарий КАК СТРОКА(1000)),
+	ПриказОбОтчислении.КонтрольнаяДата,
+	ПриказОбОтчислении.Курс,
+	ПриказОбОтчислении.МестоОбучения,
+	ПриказОбОтчислении.МуниципальныеСлужащие,
+	ПриказОбОтчислении.Направление,
+	ПриказОбОтчислении.НачальникУМО,
+	ПриказОбОтчислении.НомерГЭК,
+	ПриказОбОтчислении.НомерПриказа,
+	ПриказОбОтчислении.НомерПротокола,
+	ПриказОбОтчислении.ОбрПрограмма,
+	ПриказОбОтчислении.Организация,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.Основание КАК СТРОКА(1000)),
+	ПриказОбОтчислении.ОсноваОбучения,
+	ПриказОбОтчислении.Ответственный,
+	ПриказОбОтчислении.ОтражатьВУправленческомУчете,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.ПереводВВуз КАК СТРОКА(1000)),
+	ПриказОбОтчислении.Подразделение,
+	ПриказОбОтчислении.ПредоставилиДокументы,
+	ПриказОбОтчислении.ПроверенУМУ,
+	ПриказОбОтчислении.РешениеГАК,
+	ПриказОбОтчислении.СсылкаНаФайл,
+	ПриказОбОтчислении.Статус,
+	ПриказОбОтчислении.СтатусДО,
+	ПриказОбОтчислении.СтатусДолженБыть,
+	ПриказОбОтчислении.СуммаДокумента,
+	ПриказОбОтчислении.СуммаДокументаРегл,
+	ПриказОбОтчислении.ТипЦен,
+	ПриказОбОтчислении.УровеньПодготовки,
+	ПриказОбОтчислении.ФормаОбучения,
+	ПриказОбОтчислении.ПрофильПрограмма,
+	ПриказОбОтчислении.БылоПроведение,
+	ПриказОбОтчислении.СертификатДПО,
+	ПриказОбОтчислении.МаршрутСогласованияДиректум,
+	ПриказОбОтчислении.Подписант,
+	ПриказОбОтчислении.СВыдачейСертификата,
+	ПриказОбОтчислении.Соглашение,
+	ВЫРАЗИТЬ(ПриказОбОтчислении.КомментарийИзDirectum КАК СТРОКА(1000)),
+	ПриказОбОтчислении.ПричинаОтчисления,
+	ПриказОбОтчислении.ОбучалисьВРамкахСетевогоВзаимодействия,
+	ПриказОбОтчислении.ДоговорСОрганизациейПартнером,
+	ПриказОбОтчислении.СтатусСогласованияКАС,
+	ПриказОбОтчислении.Иностранцы,
+	ПриказОбОтчислении.СВыдачейСправки,
+	ПриказОбОтчислении.ПараллельноеОтчислениеДПО,
+	ПриказОбОтчислении.ВосстановлениеДанных,
+	ПриказОбОтчислении.ДокСозданПослеВосстановления,
+	ПриказОбОтчислении.ПодписанЭЦП,
+	ПриказОбОтчислении.МоментВремени,
+	ПриказОбОтчислении.ОбрПрограмма.СрокОбучения</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номер</dcssch:dataPath>
+					<dcssch:field>Номер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаНачала</dcssch:dataPath>
+					<dcssch:field>ДатаНачала</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Подразделение</dcssch:dataPath>
+					<dcssch:field>Подразделение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПереводВВуз</dcssch:dataPath>
+					<dcssch:field>ПереводВВуз</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>id_Модеус</dcssch:dataPath>
+					<dcssch:field>id_Модеус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СВыдачейСправки</dcssch:dataPath>
+					<dcssch:field>СВыдачейСправки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаДокумента</dcssch:dataPath>
+					<dcssch:field>СуммаДокумента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>DIRECTUMHyperlink</dcssch:dataPath>
+					<dcssch:field>DIRECTUMHyperlink</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Проведен</dcssch:dataPath>
+					<dcssch:field>Проведен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УровеньПодготовки</dcssch:dataPath>
+					<dcssch:field>УровеньПодготовки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаУведомления</dcssch:dataPath>
+					<dcssch:field>ДатаУведомления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АкадемическаяГруппа</dcssch:dataPath>
+					<dcssch:field>АкадемическаяГруппа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидОперации</dcssch:dataPath>
+					<dcssch:field>ВидОперации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтатусСогласованияКАС</dcssch:dataPath>
+					<dcssch:field>СтатусСогласованияКАС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсноваОбучения</dcssch:dataPath>
+					<dcssch:field>ОсноваОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КомментарийИзDirectum</dcssch:dataPath>
+					<dcssch:field>КомментарийИзDirectum</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидПрограммы</dcssch:dataPath>
+					<dcssch:field>ВидПрограммы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ответственный</dcssch:dataPath>
+					<dcssch:field>Ответственный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ТЧПараллельноеОтчислениеДПО</dcssch:dataPath>
+					<dcssch:field>ТЧПараллельноеОтчислениеДПО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидСлужащих</dcssch:dataPath>
+					<dcssch:field>ВидСлужащих</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрофильПрограмма</dcssch:dataPath>
+					<dcssch:field>ПрофильПрограмма</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОкончания</dcssch:dataPath>
+					<dcssch:field>ДатаОкончания</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГосударственныеСлужащие</dcssch:dataPath>
+					<dcssch:field>ГосударственныеСлужащие</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерПриказа</dcssch:dataPath>
+					<dcssch:field>НомерПриказа</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаГЭК</dcssch:dataPath>
+					<dcssch:field>ДатаГЭК</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДоговорСОрганизациейПартнером</dcssch:dataPath>
+					<dcssch:field>ДоговорСОрганизациейПартнером</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОт</dcssch:dataPath>
+					<dcssch:field>ДатаОт</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КонтрольнаяДата</dcssch:dataPath>
+					<dcssch:field>КонтрольнаяДата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаПротокола</dcssch:dataPath>
+					<dcssch:field>ДатаПротокола</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Диплом</dcssch:dataPath>
+					<dcssch:field>Диплом</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Курс</dcssch:dataPath>
+					<dcssch:field>Курс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>БылоПроведение</dcssch:dataPath>
+					<dcssch:field>БылоПроведение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МестоОбучения</dcssch:dataPath>
+					<dcssch:field>МестоОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МуниципальныеСлужащие</dcssch:dataPath>
+					<dcssch:field>МуниципальныеСлужащие</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПараллельноеОтчислениеДПО</dcssch:dataPath>
+					<dcssch:field>ПараллельноеОтчислениеДПО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Направление</dcssch:dataPath>
+					<dcssch:field>Направление</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПредоставилиДокументы</dcssch:dataPath>
+					<dcssch:field>ПредоставилиДокументы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СсылкаНаФайл</dcssch:dataPath>
+					<dcssch:field>СсылкаНаФайл</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НачальникУМО</dcssch:dataPath>
+					<dcssch:field>НачальникУМО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерГЭК</dcssch:dataPath>
+					<dcssch:field>НомерГЭК</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерПротокола</dcssch:dataPath>
+					<dcssch:field>НомерПротокола</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбрПрограмма</dcssch:dataPath>
+					<dcssch:field>ОбрПрограмма</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Организация</dcssch:dataPath>
+					<dcssch:field>Организация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Основание</dcssch:dataPath>
+					<dcssch:field>Основание</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОтражатьВУправленческомУчете</dcssch:dataPath>
+					<dcssch:field>ОтражатьВУправленческомУчете</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПроверенУМУ</dcssch:dataPath>
+					<dcssch:field>ПроверенУМУ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СертификатДПО</dcssch:dataPath>
+					<dcssch:field>СертификатДПО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РешениеГАК</dcssch:dataPath>
+					<dcssch:field>РешениеГАК</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Статус</dcssch:dataPath>
+					<dcssch:field>Статус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПричинаОтчисления</dcssch:dataPath>
+					<dcssch:field>ПричинаОтчисления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтатусДО</dcssch:dataPath>
+					<dcssch:field>СтатусДО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтатусДолженБыть</dcssch:dataPath>
+					<dcssch:field>СтатусДолженБыть</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаДокументаРегл</dcssch:dataPath>
+					<dcssch:field>СуммаДокументаРегл</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипЦен</dcssch:dataPath>
+					<dcssch:field>ТипЦен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФормаОбучения</dcssch:dataPath>
+					<dcssch:field>ФормаОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МаршрутСогласованияДиректум</dcssch:dataPath>
+					<dcssch:field>МаршрутСогласованияДиректум</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Иностранцы</dcssch:dataPath>
+					<dcssch:field>Иностранцы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Подписант</dcssch:dataPath>
+					<dcssch:field>Подписант</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СВыдачейСертификата</dcssch:dataPath>
+					<dcssch:field>СВыдачейСертификата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Соглашение</dcssch:dataPath>
+					<dcssch:field>Соглашение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбучалисьВРамкахСетевогоВзаимодействия</dcssch:dataPath>
+					<dcssch:field>ОбучалисьВРамкахСетевогоВзаимодействия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВосстановлениеДанных</dcssch:dataPath>
+					<dcssch:field>ВосстановлениеДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДокСозданПослеВосстановления</dcssch:dataPath>
+					<dcssch:field>ДокСозданПослеВосстановления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПодписанЭЦП</dcssch:dataPath>
+					<dcssch:field>ПодписанЭЦП</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ДисциплиныПоАкадемическойМобильности</dcssch:dataPath>
+					<dcssch:field>ДисциплиныПоАкадемическойМобильности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>СоставДисцКурсМод</dcssch:dataPath>
+					<dcssch:field>СоставДисцКурсМод</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Товары</dcssch:dataPath>
+					<dcssch:field>Товары</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>табУтверждение</dcssch:dataPath>
+					<dcssch:field>табУтверждение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ДополнительныеПункты</dcssch:dataPath>
+					<dcssch:field>ДополнительныеПункты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Визы</dcssch:dataPath>
+					<dcssch:field>Визы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Представление_</dcssch:dataPath>
+					<dcssch:field>Представление_</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ОбучающиесяПоАкадемическойМобильности</dcssch:dataPath>
+					<dcssch:field>ОбучающиесяПоАкадемическойМобильности</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ОтчисленияПараллельноСПриказом</dcssch:dataPath>
+					<dcssch:field>ОтчисленияПараллельноСПриказом</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
+					<dcssch:field>МоментВремени</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Поле1</dcssch:dataPath>
+					<dcssch:field>Поле1</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле1</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Поле5</dcssch:dataPath>
+					<dcssch:field>Поле5</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле5</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Поле2</dcssch:dataPath>
+					<dcssch:field>Поле2</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле2</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Поле3</dcssch:dataPath>
+					<dcssch:field>Поле3</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле3</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Поле4</dcssch:dataPath>
+					<dcssch:field>Поле4</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле4</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Студент</dcssch:dataPath>
+					<dcssch:field>Студент</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОбрПрограммаСрокОбучения</dcssch:dataPath>
+					<dcssch:field>ОбрПрограммаСрокОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидАкадемическойМобильности</dcssch:dataPath>
+					<dcssch:field>ВидАкадемическойМобильности</dcssch:field>
+				</Field>
+				<MainTable>Document.ПриказОбОтчислении</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Document.ПриказОбОтчислении.Command.ПечатьВыписки</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

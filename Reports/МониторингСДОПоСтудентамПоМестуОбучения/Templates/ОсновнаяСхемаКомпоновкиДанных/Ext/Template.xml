@@ -1,0 +1,319 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентовПрисутствовало</dataPath>
+			<field>СтудентовПрисутствовало</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Посещаемость,%</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АкадемическаяГруппа</dataPath>
+			<field>АкадемическаяГруппа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Направление</dataPath>
+			<field>Направление</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курс</dataPath>
+			<field>Курс</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специализация</dataPath>
+			<field>Специализация</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(rnghs_ПосещаемостьСДО.Студент) КАК СтудентВсего,
+	is_СтудентыСрезПоследних.Направление КАК Направление,
+	is_СтудентыСрезПоследних.Курс КАК Курс,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа КАК АкадемическаяГруппа,
+	is_СтудентыСрезПоследних.Специализация КАК Специализация
+ПОМЕСТИТЬ втСтудентовВсего
+ИЗ
+	РегистрСведений.rnghs_ПосещаемостьСДО КАК rnghs_ПосещаемостьСДО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО rnghs_ПосещаемостьСДО.Студент = is_СтудентыСрезПоследних.Студент
+			И rnghs_ПосещаемостьСДО.Организация = is_СтудентыСрезПоследних.Организация
+			И rnghs_ПосещаемостьСДО.МестоОбучения = is_СтудентыСрезПоследних.МестоОбучения
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеЗанятий КАК РасписаниеЗанятий
+		ПО rnghs_ПосещаемостьСДО.ВремяНачалаЗанятия = РасписаниеЗанятий.ВремяНачалаЗанятия
+			И rnghs_ПосещаемостьСДО.ВремяОкончанияЗанятия = РасписаниеЗанятий.ВремяОкончанияЗанятия
+			И rnghs_ПосещаемостьСДО.Дисциплина = РасписаниеЗанятий.Дисциплина
+			И rnghs_ПосещаемостьСДО.УчебнаяГруппа = РасписаниеЗанятий.УчебнаяГруппа
+			И rnghs_ПосещаемостьСДО.МестоОбучения = РасписаниеЗанятий.МестоОбучения
+ГДЕ
+	РасписаниеЗанятий.ДатаПроведения МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ДатаС, ДЕНЬ) И КОНЕЦПЕРИОДА(&amp;ДатаПо, ДЕНЬ)
+	И is_СтудентыСрезПоследних.МестоОбучения = &amp;МестоОбучения
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.Направление,
+	is_СтудентыСрезПоследних.Курс,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа,
+	is_СтудентыСрезПоследних.Специализация
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(rnghs_ПосещаемостьСДО.Студент) КАК СтудентПРисутствовали,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа КАК АкадемическаяГруппа
+ПОМЕСТИТЬ СтудентовПрисутствовало
+ИЗ
+	РегистрСведений.rnghs_ПосещаемостьСДО КАК rnghs_ПосещаемостьСДО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО rnghs_ПосещаемостьСДО.Студент = is_СтудентыСрезПоследних.Студент
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеЗанятий КАК РасписаниеЗанятий
+		ПО rnghs_ПосещаемостьСДО.ВремяНачалаЗанятия = РасписаниеЗанятий.ВремяНачалаЗанятия
+			И rnghs_ПосещаемостьСДО.ВремяОкончанияЗанятия = РасписаниеЗанятий.ВремяОкончанияЗанятия
+			И rnghs_ПосещаемостьСДО.Дисциплина = РасписаниеЗанятий.Дисциплина
+			И rnghs_ПосещаемостьСДО.УчебнаяГруппа = РасписаниеЗанятий.УчебнаяГруппа
+ГДЕ
+	РасписаниеЗанятий.ДатаПроведения МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ДатаС, ДЕНЬ) И КОНЕЦПЕРИОДА(&amp;ДатаПо, ДЕНЬ)
+	И rnghs_ПосещаемостьСДО.ПрисутствиеНаЗанятии
+	И is_СтудентыСрезПоследних.МестоОбучения = &amp;МестоОбучения
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.АкадемическаяГруппа
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	КОЛИЧЕСТВО(rnghs_ПосещаемостьСДО.Студент) КАК СтудентОтсутствие,
+	is_СтудентыСрезПоследних.АкадемическаяГруппа КАК АкадемическаяГруппа
+ПОМЕСТИТЬ СтудентовОтсутствовало
+ИЗ
+	РегистрСведений.rnghs_ПосещаемостьСДО КАК rnghs_ПосещаемостьСДО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ПО rnghs_ПосещаемостьСДО.Студент = is_СтудентыСрезПоследних.Студент
+			И rnghs_ПосещаемостьСДО.Организация = is_СтудентыСрезПоследних.Организация
+			И rnghs_ПосещаемостьСДО.МестоОбучения = is_СтудентыСрезПоследних.МестоОбучения
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеЗанятий КАК РасписаниеЗанятий
+		ПО rnghs_ПосещаемостьСДО.ВремяНачалаЗанятия = РасписаниеЗанятий.ВремяНачалаЗанятия
+			И rnghs_ПосещаемостьСДО.ВремяОкончанияЗанятия = РасписаниеЗанятий.ВремяОкончанияЗанятия
+			И rnghs_ПосещаемостьСДО.Дисциплина = РасписаниеЗанятий.Дисциплина
+			И rnghs_ПосещаемостьСДО.УчебнаяГруппа = РасписаниеЗанятий.УчебнаяГруппа
+			И rnghs_ПосещаемостьСДО.МестоОбучения = РасписаниеЗанятий.МестоОбучения
+ГДЕ
+	РасписаниеЗанятий.ДатаПроведения МЕЖДУ НАЧАЛОПЕРИОДА(&amp;ДатаС, ДЕНЬ) И КОНЕЦПЕРИОДА(&amp;ДатаПо, ДЕНЬ)
+	И НЕ rnghs_ПосещаемостьСДО.ПрисутствиеНаЗанятии
+	И is_СтудентыСрезПоследних.МестоОбучения = &amp;МестоОбучения
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.АкадемическаяГруппа
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ВЫБОР
+		КОГДА втСтудентовВсего.СтудентВсего &lt;&gt; 0
+			ТОГДА ВЫБОР
+					КОГДА СтудентовПрисутствовало.СтудентПРисутствовали ЕСТЬ NULL
+						ТОГДА 0
+					ИНАЧЕ ВЫРАЗИТЬ(100 * (СтудентовПрисутствовало.СтудентПРисутствовали / втСтудентовВсего.СтудентВсего) КАК ЧИСЛО(15, 2))
+				КОНЕЦ
+		ИНАЧЕ 0
+	КОНЕЦ КАК СтудентовПрисутствовало,
+	ВложенныйЗапрос.АкадемическаяГруппа КАК АкадемическаяГруппа,
+	втСтудентовВсего.Направление КАК Направление,
+	втСтудентовВсего.Курс КАК Курс,
+	втСтудентовВсего.Специализация КАК Специализация
+ИЗ
+	(ВЫБРАТЬ
+		АкадемическаяГруппа.Ссылка КАК АкадемическаяГруппа
+	ИЗ
+		Справочник.АкадемическаяГруппа КАК АкадемическаяГруппа
+	ГДЕ
+		НЕ АкадемическаяГруппа.ПометкаУдаления
+		И НЕ АкадемическаяГруппа.ЭтоГруппа
+		И АкадемическаяГруппа.МестоОбучения = &amp;МестоОбучения) КАК ВложенныйЗапрос
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ втСтудентовВсего КАК втСтудентовВсего
+		ПО ВложенныйЗапрос.АкадемическаяГруппа = втСтудентовВсего.АкадемическаяГруппа
+		ЛЕВОЕ СОЕДИНЕНИЕ СтудентовПрисутствовало КАК СтудентовПрисутствовало
+		ПО (втСтудентовВсего.АкадемическаяГруппа = СтудентовПрисутствовало.АкадемическаяГруппа)
+		ЛЕВОЕ СОЕДИНЕНИЕ СтудентовОтсутствовало КАК СтудентовОтсутствовало
+		ПО (втСтудентовВсего.АкадемическаяГруппа = СтудентовОтсутствовало.АкадемическаяГруппа)</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаС</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата с</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>МестоОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Место обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.МестоОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаПо</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата по</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АкадемическаяГруппа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Направление</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Специализация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Курс</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтудентовПрисутствовало</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаС</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>267a6eeb-138f-4254-ac47-87cdd4023b21</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>МестоОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>ab4e778b-98c2-405a-99a6-2286593e0e33</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаПо</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>0e84be54-fb8c-4d01-a4e6-39242ff87eff</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>АкадемическаяГруппа</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Курс</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Направление</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>СтудентовПрисутствовало</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Формат</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧН=0</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Зеленый</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>РасположениеИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">Begin</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

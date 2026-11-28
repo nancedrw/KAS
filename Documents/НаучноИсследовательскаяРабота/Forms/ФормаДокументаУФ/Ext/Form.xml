@@ -1,0 +1,626 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаДатаНомер" id="117">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа дата номер</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа дата номер</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДатаНомерРасширеннаяПодсказка" id="118"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="ДатаОт" id="10">
+					<DataPath>Объект.ДатаОт</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаОтКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ДатаОтРасширеннаяПодсказка" id="12"/>
+				</InputField>
+				<InputField name="НомерПриказа" id="13">
+					<DataPath>Объект.НомерПриказа</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерПриказаКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="НомерПриказаРасширеннаяПодсказка" id="15"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Организация" id="7">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<Pages name="Страницы" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="17"/>
+			<Events>
+				<Event name="OnCurrentPageChange">СтраницыПриСменеСтраницы</Event>
+			</Events>
+			<ChildItems>
+				<Page name="ГруппаСтатьи" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статьи</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаСтатьиРасширеннаяПодсказка" id="19"/>
+					<ChildItems>
+						<Table name="Статьи" id="20">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Статьи</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СтатьиКонтекстноеМеню" id="21"/>
+							<AutoCommandBar name="СтатьиКоманднаяПанель" id="22"/>
+							<ExtendedTooltip name="СтатьиРасширеннаяПодсказка" id="23"/>
+							<SearchStringAddition name="СтатьиСтрокаПоиска" id="24">
+								<AdditionSource>
+									<Item>Статьи</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтатьиСтрокаПоискаКонтекстноеМеню" id="25"/>
+								<ExtendedTooltip name="СтатьиСтрокаПоискаРасширеннаяПодсказка" id="26"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СтатьиСостояниеПросмотра" id="27">
+								<AdditionSource>
+									<Item>Статьи</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтатьиСостояниеПросмотраКонтекстноеМеню" id="28"/>
+								<ExtendedTooltip name="СтатьиСостояниеПросмотраРасширеннаяПодсказка" id="29"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СтатьиУправлениеПоиском" id="30">
+								<AdditionSource>
+									<Item>Статьи</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СтатьиУправлениеПоискомКонтекстноеМеню" id="31"/>
+								<ExtendedTooltip name="СтатьиУправлениеПоискомРасширеннаяПодсказка" id="32"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">СтатьиВыбор</Event>
+								<Event name="BeforeAddRow">СтатьиПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">СтатьиПередУдалением</Event>
+								<Event name="OnActivateRow">СтатьиПриАктивизацииСтроки</Event>
+								<Event name="OnStartEdit">СтатьиПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="СтатьиИдентификаторСтроки" id="153">
+									<DataPath>Объект.Статьи.ИдентификаторСтроки</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатьиИдентификаторСтрокиКонтекстноеМеню" id="154"/>
+									<ExtendedTooltip name="СтатьиИдентификаторСтрокиРасширеннаяПодсказка" id="155"/>
+								</InputField>
+								<InputField name="СтатьиФизЛицо" id="33">
+									<DataPath>Объект.Статьи.ФизЛицо</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Физ. лицо</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатьиФизЛицоКонтекстноеМеню" id="34"/>
+									<ExtendedTooltip name="СтатьиФизЛицоРасширеннаяПодсказка" id="35"/>
+								</InputField>
+								<InputField name="СтатьиНаименование" id="114">
+									<DataPath>Объект.Статьи.Наименование</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатьиНаименованиеКонтекстноеМеню" id="115"/>
+									<ExtendedTooltip name="СтатьиНаименованиеРасширеннаяПодсказка" id="116"/>
+								</InputField>
+								<InputField name="СтатьиИздательство" id="36">
+									<DataPath>Объект.Статьи.Издательство</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатьиИздательствоКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="СтатьиИздательствоРасширеннаяПодсказка" id="38"/>
+								</InputField>
+								<InputField name="СтатьиДатаПубликации" id="39">
+									<DataPath>Объект.Статьи.ДатаПубликации</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата публикации</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатьиДатаПубликацииКонтекстноеМеню" id="40"/>
+									<ExtendedTooltip name="СтатьиДатаПубликацииРасширеннаяПодсказка" id="41"/>
+								</InputField>
+								<InputField name="СтатьиСсылкаНаДокумент" id="42">
+									<DataPath>Объект.Статьи.СсылкаНаДокумент</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ссылка на статью (файл)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<CellHyperlink>true</CellHyperlink>
+									<ContextMenu name="СтатьиСсылкаНаДокументКонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="СтатьиСсылкаНаДокументРасширеннаяПодсказка" id="44"/>
+								</InputField>
+								<InputField name="СтатьиОписание" id="119">
+									<DataPath>Объект.Статьи.Описание</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатьиОписаниеКонтекстноеМеню" id="120"/>
+									<ExtendedTooltip name="СтатьиОписаниеРасширеннаяПодсказка" id="121"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПатент" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Патент</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаПатентРасширеннаяПодсказка" id="46"/>
+					<ChildItems>
+						<Table name="Патент" id="47">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Патент</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПатентКонтекстноеМеню" id="48"/>
+							<AutoCommandBar name="ПатентКоманднаяПанель" id="49"/>
+							<ExtendedTooltip name="ПатентРасширеннаяПодсказка" id="50"/>
+							<SearchStringAddition name="ПатентСтрокаПоиска" id="51">
+								<AdditionSource>
+									<Item>Патент</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПатентСтрокаПоискаКонтекстноеМеню" id="52"/>
+								<ExtendedTooltip name="ПатентСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПатентСостояниеПросмотра" id="54">
+								<AdditionSource>
+									<Item>Патент</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПатентСостояниеПросмотраКонтекстноеМеню" id="55"/>
+								<ExtendedTooltip name="ПатентСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПатентУправлениеПоиском" id="57">
+								<AdditionSource>
+									<Item>Патент</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПатентУправлениеПоискомКонтекстноеМеню" id="58"/>
+								<ExtendedTooltip name="ПатентУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ПатентВыбор</Event>
+								<Event name="BeforeDeleteRow">ПатентПередУдалением</Event>
+								<Event name="OnActivateRow">ПатентПриАктивизацииСтроки</Event>
+								<Event name="OnStartEdit">ПатентПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="ПатентИдентификаторСтроки" id="159">
+									<DataPath>Объект.Патент.ИдентификаторСтроки</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентИдентификаторСтрокиКонтекстноеМеню" id="160"/>
+									<ExtendedTooltip name="ПатентИдентификаторСтрокиРасширеннаяПодсказка" id="161"/>
+								</InputField>
+								<InputField name="ПатентФизЛицо" id="60">
+									<DataPath>Объект.Патент.ФизЛицо</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Физ. лицо</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентФизЛицоКонтекстноеМеню" id="61"/>
+									<ExtendedTooltip name="ПатентФизЛицоРасширеннаяПодсказка" id="62"/>
+								</InputField>
+								<InputField name="ПатентСтатус" id="63">
+									<DataPath>Объект.Патент.Статус</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентСтатусКонтекстноеМеню" id="64"/>
+									<ExtendedTooltip name="ПатентСтатусРасширеннаяПодсказка" id="65"/>
+								</InputField>
+								<InputField name="ПатентНазваниеПатента" id="66">
+									<DataPath>Объект.Патент.НазваниеПатента</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентНазваниеПатентаКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="ПатентНазваниеПатентаРасширеннаяПодсказка" id="68"/>
+								</InputField>
+								<InputField name="ПатентСсылкаНаДокумент" id="69">
+									<DataPath>Объект.Патент.СсылкаНаДокумент</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ссылка на патент (файл)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<CellHyperlink>true</CellHyperlink>
+									<ContextMenu name="ПатентСсылкаНаДокументКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="ПатентСсылкаНаДокументРасширеннаяПодсказка" id="71"/>
+								</InputField>
+								<InputField name="ПатентДатаПодачиВыдачи" id="72">
+									<DataPath>Объект.Патент.ДатаПодачиВыдачи</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентДатаПодачиВыдачиКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="ПатентДатаПодачиВыдачиРасширеннаяПодсказка" id="74"/>
+								</InputField>
+								<InputField name="ПатентСтрана" id="122">
+									<DataPath>Объект.Патент.Страна</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентСтранаКонтекстноеМеню" id="123"/>
+									<ExtendedTooltip name="ПатентСтранаРасширеннаяПодсказка" id="124"/>
+								</InputField>
+								<InputField name="ПатентОписание" id="125">
+									<DataPath>Объект.Патент.Описание</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПатентОписаниеКонтекстноеМеню" id="126"/>
+									<ExtendedTooltip name="ПатентОписаниеРасширеннаяПодсказка" id="127"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПроект" id="78">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проект</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаПроектРасширеннаяПодсказка" id="79"/>
+					<ChildItems>
+						<Table name="Проект" id="80">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Проект</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПроектКонтекстноеМеню" id="81"/>
+							<AutoCommandBar name="ПроектКоманднаяПанель" id="82"/>
+							<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="83"/>
+							<SearchStringAddition name="ПроектСтрокаПоиска" id="84">
+								<AdditionSource>
+									<Item>Проект</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПроектСтрокаПоискаКонтекстноеМеню" id="85"/>
+								<ExtendedTooltip name="ПроектСтрокаПоискаРасширеннаяПодсказка" id="86"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПроектСостояниеПросмотра" id="87">
+								<AdditionSource>
+									<Item>Проект</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПроектСостояниеПросмотраКонтекстноеМеню" id="88"/>
+								<ExtendedTooltip name="ПроектСостояниеПросмотраРасширеннаяПодсказка" id="89"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПроектУправлениеПоиском" id="90">
+								<AdditionSource>
+									<Item>Проект</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПроектУправлениеПоискомКонтекстноеМеню" id="91"/>
+								<ExtendedTooltip name="ПроектУправлениеПоискомРасширеннаяПодсказка" id="92"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ПроектВыбор</Event>
+								<Event name="BeforeDeleteRow">ПроектПередУдалением</Event>
+								<Event name="OnActivateRow">ПроектПриАктивизацииСтроки</Event>
+								<Event name="OnStartEdit">ПроектПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="ПроектФизЛицо" id="93">
+									<DataPath>Объект.Проект.ФизЛицо</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Физ. лицо</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПроектФизЛицоКонтекстноеМеню" id="94"/>
+									<ExtendedTooltip name="ПроектФизЛицоРасширеннаяПодсказка" id="95"/>
+								</InputField>
+								<InputField name="ПроектНазвание" id="96">
+									<DataPath>Объект.Проект.Название</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПроектНазваниеКонтекстноеМеню" id="97"/>
+									<ExtendedTooltip name="ПроектНазваниеРасширеннаяПодсказка" id="98"/>
+								</InputField>
+								<InputField name="ПроектПериодРаботыНадПроектом" id="131">
+									<DataPath>Объект.Проект.ПериодРаботыНадПроектом</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПроектПериодРаботыНадПроектомКонтекстноеМеню" id="132"/>
+									<ExtendedTooltip name="ПроектПериодРаботыНадПроектомРасширеннаяПодсказка" id="133"/>
+								</InputField>
+								<InputField name="ПроектСсылкаНаДокумент" id="105">
+									<DataPath>Объект.Проект.СсылкаНаДокумент</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ссылка на проект (файл)</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<CellHyperlink>true</CellHyperlink>
+									<ContextMenu name="ПроектСсылкаНаДокументКонтекстноеМеню" id="106"/>
+									<ExtendedTooltip name="ПроектСсылкаНаДокументРасширеннаяПодсказка" id="107"/>
+								</InputField>
+								<InputField name="ПроектОписание" id="128">
+									<DataPath>Объект.Проект.Описание</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПроектОписаниеКонтекстноеМеню" id="129"/>
+									<ExtendedTooltip name="ПроектОписаниеРасширеннаяПодсказка" id="130"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<Table name="ФизЛица" id="134">
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ФизЛица</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ФизЛицаКонтекстноеМеню" id="135"/>
+			<AutoCommandBar name="ФизЛицаКоманднаяПанель" id="136"/>
+			<ExtendedTooltip name="ФизЛицаРасширеннаяПодсказка" id="137"/>
+			<SearchStringAddition name="ФизЛицаСтрокаПоиска" id="138">
+				<AdditionSource>
+					<Item>ФизЛица</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ФизЛицаСтрокаПоискаКонтекстноеМеню" id="139"/>
+				<ExtendedTooltip name="ФизЛицаСтрокаПоискаРасширеннаяПодсказка" id="140"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ФизЛицаСостояниеПросмотра" id="141">
+				<AdditionSource>
+					<Item>ФизЛица</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ФизЛицаСостояниеПросмотраКонтекстноеМеню" id="142"/>
+				<ExtendedTooltip name="ФизЛицаСостояниеПросмотраРасширеннаяПодсказка" id="143"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ФизЛицаУправлениеПоиском" id="144">
+				<AdditionSource>
+					<Item>ФизЛица</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ФизЛицаУправлениеПоискомКонтекстноеМеню" id="145"/>
+				<ExtendedTooltip name="ФизЛицаУправлениеПоискомРасширеннаяПодсказка" id="146"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">ФизЛицаПередНачаломДобавления</Event>
+				<Event name="OnStartEdit">ФизЛицаПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ФизЛицаНомерСтроки" id="147">
+					<DataPath>Объект.ФизЛица.LineNumber</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ФизЛицаНомерСтрокиКонтекстноеМеню" id="148"/>
+					<ExtendedTooltip name="ФизЛицаНомерСтрокиРасширеннаяПодсказка" id="149"/>
+				</LabelField>
+				<InputField name="ФизЛицаФизЛицо" id="150">
+					<DataPath>Объект.ФизЛица.ФизЛицо</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физ. лицо</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ФизЛицаФизЛицоКонтекстноеМеню" id="151"/>
+					<ExtendedTooltip name="ФизЛицаФизЛицоРасширеннаяПодсказка" id="152"/>
+				</InputField>
+				<InputField name="ФизЛицаИдентификаторСтроки" id="156">
+					<DataPath>Объект.ФизЛица.ИдентификаторСтроки</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ФизЛицаИдентификаторСтрокиКонтекстноеМеню" id="157"/>
+					<ExtendedTooltip name="ФизЛицаИдентификаторСтрокиРасширеннаяПодсказка" id="158"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Комментарий" id="108">
+			<DataPath>Объект.Комментарий</DataPath>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="109"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="110"/>
+		</InputField>
+		<LabelField name="Ответственный" id="111">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="112"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="113"/>
+		</LabelField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.НаучноИсследовательскаяРабота</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СтатьиИдентификаторСтроки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатьиФизЛицо</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатьиНаименование</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатьиИздательство</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатьиДатаПубликации</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатьиСсылкаНаДокумент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СтатьиОписание</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Статьи.ИдентификаторСтроки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string"/>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПатентИдентификаторСтроки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентФизЛицо</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентСтатус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентНазваниеПатента</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентСсылкаНаДокумент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентДатаПодачиВыдачи</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентСтрана</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПатентОписание</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Патент.ИдентификаторСтроки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string"/>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПроектФизЛицо</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПроектНазвание</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПроектПериодРаботыНадПроектом</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПроектСсылкаНаДокумент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПроектОписание</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Проект.ИдентификаторСтроки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:string"/>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+</Form>

@@ -1,0 +1,357 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ставка</dataPath>
+			<field>Ставка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кафедра</dataPath>
+			<field>Кафедра</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Институт</dataPath>
+			<field>Институт</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Должность</dataPath>
+			<field>Должность</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Преподаватель</dataPath>
+			<field>Преподаватель</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидСотрудника</dataPath>
+			<field>ВидСотрудника</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УчебныйГод</dataPath>
+			<field>УчебныйГод</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Превышение</dataPath>
+			<field>Превышение</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Превышение/доступен</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕстьПревышение</dataPath>
+			<field>ЕстьПревышение</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть превышение</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НормаПоПриказу</dataPath>
+			<field>НормаПоПриказу</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Норма по приказу</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФактНагрузки</dataPath>
+			<field>ФактНагрузки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факт нагрузки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	МАКСИМУМ(КадровыеПеремещенияСрезПоследних.Период) КАК Период,
+	КадровыеПеремещенияСрезПоследних.Организация КАК Организация,
+	КадровыеПеремещенияСрезПоследних.Кафедра КАК Кафедра,
+	КадровыеПеремещенияСрезПоследних.Преподаватель КАК Преподаватель
+ПОМЕСТИТЬ ВТ_ПериодАктуальныхДанных
+ИЗ
+	РегистрСведений.КадровыеПеремещения.СрезПоследних(&amp;ПериодДанных, ) КАК КадровыеПеремещенияСрезПоследних
+ГДЕ
+	КадровыеПеремещенияСрезПоследних.Статус &lt;&gt; ЗНАЧЕНИЕ(Перечисление.СтатусКадровогоПеремещения.Увольнение)
+	И НЕ КадровыеПеремещенияСрезПоследних.Преподаватель.ПометкаУдаления
+
+СГРУППИРОВАТЬ ПО
+	КадровыеПеремещенияСрезПоследних.Организация,
+	КадровыеПеремещенияСрезПоследних.Кафедра,
+	КадровыеПеремещенияСрезПоследних.Преподаватель
+
+ИНДЕКСИРОВАТЬ ПО
+	Период,
+	Организация,
+	Кафедра,
+	Преподаватель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КадровыеПеремещенияСрезПоследних.Организация КАК Организация,
+	КадровыеПеремещенияСрезПоследних.Кафедра КАК Кафедра,
+	КадровыеПеремещенияСрезПоследних.Преподаватель КАК Преподаватель,
+	КадровыеПеремещенияСрезПоследних.Должность КАК Должность,
+	КадровыеПеремещенияСрезПоследних.Ставка КАК Ставка,
+	ЕСТЬNULL(НормыГодовыхОбъемовРаботСрезПоследних.НормаВремени, 0) * КадровыеПеремещенияСрезПоследних.Ставка КАК НормаПоПриказу
+ПОМЕСТИТЬ ВТ_НормыНагрузки
+ИЗ
+	РегистрСведений.КадровыеПеремещения.СрезПоследних(&amp;ПериодДанных, ) КАК КадровыеПеремещенияСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НормыГодовыхОбъемовРабот.СрезПоследних(, УчебныйГод = &amp;УчебныйГод) КАК НормыГодовыхОбъемовРаботСрезПоследних
+		ПО КадровыеПеремещенияСрезПоследних.Кафедра = НормыГодовыхОбъемовРаботСрезПоследних.Кафедра
+			И КадровыеПеремещенияСрезПоследних.Должность = НормыГодовыхОбъемовРаботСрезПоследних.Должность
+			И КадровыеПеремещенияСрезПоследних.Организация = НормыГодовыхОбъемовРаботСрезПоследних.Организация
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ВТ_ПериодАктуальныхДанных КАК ВТ_ПериодАктуальныхДанных
+		ПО КадровыеПеремещенияСрезПоследних.Период = ВТ_ПериодАктуальныхДанных.Период
+			И КадровыеПеремещенияСрезПоследних.Организация = ВТ_ПериодАктуальныхДанных.Организация
+			И КадровыеПеремещенияСрезПоследних.Кафедра = ВТ_ПериодАктуальныхДанных.Кафедра
+			И КадровыеПеремещенияСрезПоследних.Преподаватель = ВТ_ПериодАктуальныхДанных.Преподаватель
+
+ИНДЕКСИРОВАТЬ ПО
+	Организация,
+	Кафедра,
+	Преподаватель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_НормыНагрузки.Организация КАК Организация,
+	ВТ_НормыНагрузки.Кафедра КАК Кафедра,
+	ВТ_НормыНагрузки.Преподаватель КАК Преподаватель,
+	ВТ_НормыНагрузки.Должность КАК Должность,
+	ВТ_НормыНагрузки.Ставка КАК Ставка,
+	ВТ_НормыНагрузки.НормаПоПриказу КАК НормаПоПриказу,
+	СУММА(РасписаниеНагрузка.ОбъемЗанятий) КАК ФактНагрузки
+ПОМЕСТИТЬ ВТ_ЗанятийНагрузки
+ИЗ
+	ВТ_НормыНагрузки КАК ВТ_НормыНагрузки
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.РасписаниеНагрузка КАК РасписаниеНагрузка
+		ПО ВТ_НормыНагрузки.Организация = РасписаниеНагрузка.Организация
+			И ВТ_НормыНагрузки.Кафедра = РасписаниеНагрузка.Кафедра
+			И ВТ_НормыНагрузки.Преподаватель = РасписаниеНагрузка.Преподаватель
+ГДЕ
+	РасписаниеНагрузка.УчебныйГод = &amp;УчебныйГод
+
+СГРУППИРОВАТЬ ПО
+	ВТ_НормыНагрузки.Организация,
+	ВТ_НормыНагрузки.Кафедра,
+	ВТ_НормыНагрузки.Преподаватель,
+	ВТ_НормыНагрузки.Должность,
+	ВТ_НормыНагрузки.Ставка,
+	ВТ_НормыНагрузки.НормаПоПриказу
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_ЗанятийНагрузки.Организация КАК Организация,
+	ВТ_ЗанятийНагрузки.Кафедра КАК Кафедра,
+	ВТ_ЗанятийНагрузки.Преподаватель КАК Преподаватель,
+	ВТ_ЗанятийНагрузки.Должность КАК Должность,
+	ВТ_ЗанятийНагрузки.Ставка КАК Ставка,
+	ВТ_ЗанятийНагрузки.НормаПоПриказу КАК НормаПоПриказу,
+	ВТ_ЗанятийНагрузки.ФактНагрузки КАК ФактНагрузки,
+	ВЫБОР
+		КОГДА ВТ_ЗанятийНагрузки.НормаПоПриказу &gt;= ВТ_ЗанятийНагрузки.ФактНагрузки
+			ТОГДА ВТ_ЗанятийНагрузки.НормаПоПриказу - ВТ_ЗанятийНагрузки.ФактНагрузки
+		ИНАЧЕ ВТ_ЗанятийНагрузки.ФактНагрузки - ВТ_ЗанятийНагрузки.НормаПоПриказу
+	КОНЕЦ КАК Превышение,
+	ВТ_ЗанятийНагрузки.НормаПоПриказу &lt; ВТ_ЗанятийНагрузки.ФактНагрузки КАК ЕстьПревышение
+ИЗ
+	ВТ_ЗанятийНагрузки КАК ВТ_ЗанятийНагрузки
+
+УПОРЯДОЧИТЬ ПО
+	Преподаватель</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПериодДанных</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период данных</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Преподаватель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НормаПоПриказу</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФактНагрузки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Превышение</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>64c28ae3-9e75-4d04-b36b-266b514fddcf</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Кафедра</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>b04451b6-a7e2-4264-b3d2-2b474ce0d17b</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Преподаватель</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>de34a6da-4a7b-46a1-9b03-e41e23a393fe</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидСотрудника</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>68cee74b-57cf-4a7a-aa2f-8b1c680f6772</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Должность</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>3073003e-b219-4e24-b06b-d9957da8310f</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>2e0597ba-f6ba-4150-bf93-2158d64c47a2</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Превышение</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ЕстьПревышение</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветТекста</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:useInHierarchicalGroup>DontUse</dcsset:useInHierarchicalGroup>
+					<dcsset:useInOverall>DontUse</dcsset:useInOverall>
+					<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
+					<dcsset:useInHeader>DontUse</dcsset:useInHeader>
+					<dcsset:useInParameters>DontUse</dcsset:useInParameters>
+					<dcsset:useInFilter>DontUse</dcsset:useInFilter>
+					<dcsset:useInResourceFieldsHeader>DontUse</dcsset:useInResourceFieldsHeader>
+					<dcsset:useInOverallHeader>DontUse</dcsset:useInOverallHeader>
+					<dcsset:useInOverallResourceFieldsHeader>DontUse</dcsset:useInOverallResourceFieldsHeader>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

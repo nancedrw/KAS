@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСформировать" id="13">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Сформировать</CommandName>
+				<ExtendedTooltip name="ФормаСформироватьРасширеннаяПодсказка" id="14"/>
+			</Button>
+			<Button name="ФормаЗаполнить" id="15">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Заполнить</CommandName>
+				<ExtendedTooltip name="ФормаЗаполнитьРасширеннаяПодсказка" id="16"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="УчебныйГод" id="1">
+			<DataPath>Объект.УчебныйГод</DataPath>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="OnChange">УчебныйГодПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Организация" id="4">
+			<DataPath>Объект.Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Кафедра" id="7">
+			<DataPath>Объект.Кафедра</DataPath>
+			<ContextMenu name="КафедраКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<LabelField name="Месяц" id="10">
+			<DataPath>Объект.Месяц</DataPath>
+			<Format>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ДФ='ММММ гггг'</v8:content>
+				</v8:item>
+			</Format>
+			<Hiperlink>true</Hiperlink>
+			<ContextMenu name="МесяцКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="МесяцРасширеннаяПодсказка" id="12"/>
+			<Events>
+				<Event name="Click">МесяцНажатие</Event>
+			</Events>
+		</LabelField>
+		<Table name="ИндивидуальныеПланы" id="17">
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ИндивидуальныеПланы</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ИндивидуальныеПланыКонтекстноеМеню" id="18"/>
+			<AutoCommandBar name="ИндивидуальныеПланыКоманднаяПанель" id="19">
+				<ChildItems>
+					<Button name="ИндивидуальныеПланыУстановитьОтметки" id="50">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьОтметки</CommandName>
+						<ExtendedTooltip name="ИндивидуальныеПланыУстановитьОтметкиРасширеннаяПодсказка" id="51"/>
+					</Button>
+					<Button name="ИндивидуальныеПланыСнятьОтметки" id="48">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьОтметки</CommandName>
+						<ExtendedTooltip name="ИндивидуальныеПланыСнятьОтметкиРасширеннаяПодсказка" id="49"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ИндивидуальныеПланыРасширеннаяПодсказка" id="20"/>
+			<SearchStringAddition name="ИндивидуальныеПланыСтрокаПоиска" id="21">
+				<AdditionSource>
+					<Item>ИндивидуальныеПланы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ИндивидуальныеПланыСтрокаПоискаКонтекстноеМеню" id="22"/>
+				<ExtendedTooltip name="ИндивидуальныеПланыСтрокаПоискаРасширеннаяПодсказка" id="23"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ИндивидуальныеПланыСостояниеПросмотра" id="24">
+				<AdditionSource>
+					<Item>ИндивидуальныеПланы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ИндивидуальныеПланыСостояниеПросмотраКонтекстноеМеню" id="25"/>
+				<ExtendedTooltip name="ИндивидуальныеПланыСостояниеПросмотраРасширеннаяПодсказка" id="26"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ИндивидуальныеПланыУправлениеПоиском" id="27">
+				<AdditionSource>
+					<Item>ИндивидуальныеПланы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ИндивидуальныеПланыУправлениеПоискомКонтекстноеМеню" id="28"/>
+				<ExtendedTooltip name="ИндивидуальныеПланыУправлениеПоискомРасширеннаяПодсказка" id="29"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ИндивидуальныеПланыНомерСтроки" id="30">
+					<DataPath>Объект.ИндивидуальныеПланы.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ИндивидуальныеПланыНомерСтрокиКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="ИндивидуальныеПланыНомерСтрокиРасширеннаяПодсказка" id="32"/>
+				</LabelField>
+				<CheckBoxField name="ИндивидуальныеПланыВыбран" id="33">
+					<DataPath>Объект.ИндивидуальныеПланы.Выбран</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИндивидуальныеПланыВыбранКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="ИндивидуальныеПланыВыбранРасширеннаяПодсказка" id="35"/>
+				</CheckBoxField>
+				<InputField name="ИндивидуальныеПланыИндивидуальныйПлан" id="36">
+					<DataPath>Объект.ИндивидуальныеПланы.ИндивидуальныйПлан</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ИндивидуальныеПланыИндивидуальныйПланКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ИндивидуальныеПланыИндивидуальныйПланРасширеннаяПодсказка" id="38"/>
+				</InputField>
+				<LabelField name="ИндивидуальныеПланыИндивидуальныйПланПреподаватель" id="39">
+					<DataPath>Объект.ИндивидуальныеПланы.ИндивидуальныйПлан.Преподаватель</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ИндивидуальныеПланыИндивидуальныйПланПреподавательКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="ИндивидуальныеПланыИндивидуальныйПланПреподавательРасширеннаяПодсказка" id="41"/>
+				</LabelField>
+				<LabelField name="ИндивидуальныеПланыИндивидуальныйПланОтветственный" id="45">
+					<DataPath>Объект.ИндивидуальныеПланы.ИндивидуальныйПлан.Ответственный</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ИндивидуальныеПланыИндивидуальныйПланОтветственныйКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ИндивидуальныеПланыИндивидуальныйПланОтветственныйРасширеннаяПодсказка" id="47"/>
+				</LabelField>
+				<LabelField name="ИндивидуальныеПланыИндивидуальныйПланКомментарий" id="42">
+					<DataPath>Объект.ИндивидуальныеПланы.ИндивидуальныйПлан.Комментарий</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ИндивидуальныеПланыИндивидуальныйПланКомментарийКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="ИндивидуальныеПланыИндивидуальныйПланКомментарийРасширеннаяПодсказка" id="44"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ФормированиеВедомостейПочасовойОплаты</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Сформировать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сформировать</Action>
+		</Command>
+		<Command name="Заполнить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+		</Command>
+		<Command name="УстановитьОтметки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить отметки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить отметки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УстановитьОтметки</Action>
+		</Command>
+		<Command name="СнятьОтметки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьОтметки</Action>
+		</Command>
+	</Commands>
+</Form>

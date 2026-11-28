@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ссылка</dataPath>
+			<field>Ссылка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентСсылкаСсылка</dataPath>
+			<field>СтудентСсылкаСсылка</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧН= 0</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	is_СтудентыСрезПоследних.Организация,
+	is_СтудентыСрезПоследних.Студент.Ссылка
+ПОМЕСТИТЬ ВТ
+ИЗ
+	РегистрСведений.is_Студенты.СрезПоследних КАК is_СтудентыСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДоговорыСтудентов КАК ДоговорыСтудентов
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.УчетОплаты КАК УчетОплаты
+			ПО ДоговорыСтудентов.Ссылка = УчетОплаты.ДоговорКонтрагента
+		ПО is_СтудентыСрезПоследних.Студент.ФизЛицо = ДоговорыСтудентов.ФизЛицо
+			И is_СтудентыСрезПоследних.Организация = ДоговорыСтудентов.Организация
+ГДЕ
+	is_СтудентыСрезПоследних.СтатусУчащегося = &amp;СтатусУчащегося
+	И is_СтудентыСрезПоследних.ОсновыОбучения = &amp;ОсновыОбучения
+	И is_СтудентыСрезПоследних.Студент.Архивный = ЛОЖЬ
+	И is_СтудентыСрезПоследних.Студент.ПометкаУдаления = ЛОЖЬ
+	И УчетОплаты.Ссылка ЕСТЬ NULL
+	И НЕ ДоговорыСтудентов.Ссылка ЕСТЬ NULL
+	И ДоговорыСтудентов.Проведен = ИСТИНА
+	И is_СтудентыСрезПоследних.Организация.Наименование &lt;&gt; "РАНХиГС"
+
+СГРУППИРОВАТЬ ПО
+	is_СтудентыСрезПоследних.Организация,
+	is_СтудентыСрезПоследних.Студент.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Организации.Ссылка
+ПОМЕСТИТЬ Орг
+ИЗ
+	Справочник.Организации КАК Организации
+ГДЕ
+	Организации.Наименование &lt;&gt; "РАНХиГС"
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Орг.Ссылка,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ВТ.СтудентСсылка.Ссылка) КАК СтудентСсылкаСсылка
+ИЗ
+	Орг КАК Орг
+		ЛЕВОЕ СОЕДИНЕНИЕ ВТ КАК ВТ
+		ПО Орг.Ссылка = ВТ.Организация.Ссылка
+			И (ВТ.СтудентСсылка.Архивный = ЛОЖЬ)
+			И (ВТ.СтудентСсылка.ПометкаУдаления = ЛОЖЬ)
+
+СГРУППИРОВАТЬ ПО
+	Орг.Ссылка</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ОсновыОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Основы обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.is_ОсновыОбучения</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.is_ОсновыОбучения.КоммерческоеОбучение</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>СтатусУчащегося</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статус учащегося</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СтатусыУчащихся</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СтатусыУчащихся.Студент</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Ссылка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтудентСсылкаСсылка</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Ссылка</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Море</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

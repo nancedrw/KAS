@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="УстановитьСнятьБлокировку" id="10">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.УстановитьСнятьБлокировку</CommandName>
+				<ExtendedTooltip name="УстановитьСнятьБлокировкуРасширеннаяПодсказка" id="17"/>
+			</Button>
+			<Button name="ФормаПлановоеОбновление5м" id="28">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПлановоеОбновление5м</CommandName>
+				<ExtendedTooltip name="ФормаПлановоеОбновление5мРасширеннаяПодсказка" id="29"/>
+			</Button>
+			<Button name="ФормаВнеплановоеОбновление5м" id="26">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ВнеплановоеОбновление5м</CommandName>
+				<ExtendedTooltip name="ФормаВнеплановоеОбновление5мРасширеннаяПодсказка" id="27"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ПериодПроверки" id="15">
+			<DataPath>ПериодПроверки</DataPath>
+			<SpinButton>true</SpinButton>
+			<ContextMenu name="ПериодПроверкиКонтекстноеМеню" id="16"/>
+			<ExtendedTooltip name="ПериодПроверкиРасширеннаяПодсказка" id="18"/>
+			<Events>
+				<Event name="OnChange">ПериодПроверкиБлокировкиПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаПериодБлокировки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период блокировки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа период блокировки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаПериодБлокировкиРасширеннаяПодсказка" id="19"/>
+			<ChildItems>
+				<InputField name="НачалоБлокировки" id="2">
+					<DataPath>Объект.НачалоБлокировки</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>С</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НачалоБлокировкиКонтекстноеМеню" id="3"/>
+					<ExtendedTooltip name="НачалоБлокировкиРасширеннаяПодсказка" id="20"/>
+				</InputField>
+				<InputField name="ОкончаниеБлокировки" id="4">
+					<DataPath>Объект.ОкончаниеБлокировки</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>по</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОкончаниеБлокировкиКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ОкончаниеБлокировкиРасширеннаяПодсказка" id="21"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="НачалоОповещения" id="11">
+			<DataPath>Объект.НачалоОповещения</DataPath>
+			<SpinButton>true</SpinButton>
+			<ContextMenu name="НачалоОповещенияКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="НачалоОповещенияРасширеннаяПодсказка" id="22"/>
+		</InputField>
+		<InputField name="НачалоОтключения" id="13">
+			<DataPath>Объект.НачалоОтключения</DataPath>
+			<SpinButton>true</SpinButton>
+			<ContextMenu name="НачалоОтключенияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="НачалоОтключенияРасширеннаяПодсказка" id="23"/>
+		</InputField>
+		<InputField name="КодРазрешения" id="6">
+			<DataPath>Объект.КодРазрешения</DataPath>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ в командной строке /uc&lt;код разрешения&gt;</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ContextMenu name="КодРазрешенияКонтекстноеМеню" id="7"/>
+			<ExtendedTooltip name="КодРазрешенияРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<InputField name="Сообщение" id="8">
+			<DataPath>Объект.Сообщение</DataPath>
+			<ContextMenu name="СообщениеКонтекстноеМеню" id="9"/>
+			<ExtendedTooltip name="СообщениеРасширеннаяПодсказка" id="25"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.БлокировкаПользователей</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ПериодПроверки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период проверки (сек.)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>3</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="УстановитьСнятьБлокировку" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить/Снять блокировку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить снять блокировку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.ExecuteTask</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УстановитьСнятьБлокировку</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ПлановоеОбновление5м" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановое обновление через 5 мминут. На 10 минут</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плановое обновление5м</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПлановоеОбновление5м</Action>
+		</Command>
+		<Command name="ВнеплановоеОбновление5м" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внеплановое через 5 мминут. На 10 минут</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Внеплановое обновление5м</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВнеплановоеОбновление5м</Action>
+		</Command>
+	</Commands>
+</Form>

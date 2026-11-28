@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+			<Wrap>false</Wrap>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Наименование" id="3">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+			<Wrap>false</Wrap>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="16"/>
+		</InputField>
+		<InputField name="ВидПриказа" id="5">
+			<DataPath>Объект.ВидПриказа</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+			<Wrap>false</Wrap>
+			<ContextMenu name="ВидПриказаКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ВидПриказаРасширеннаяПодсказка" id="17"/>
+			<Events>
+				<Event name="OnChange">ВидПриказаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="КодВидаПриказа" id="7">
+			<DataPath>Объект.КодВидаПриказа</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+			<Wrap>false</Wrap>
+			<ContextMenu name="КодВидаПриказаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КодВидаПриказаРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<Table name="Преамбулы" id="9">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.Преамбулы</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПреамбулыКонтекстноеМеню" id="19"/>
+			<AutoCommandBar name="ПреамбулыКоманднаяПанель" id="14"/>
+			<ExtendedTooltip name="ПреамбулыРасширеннаяПодсказка" id="20"/>
+			<SearchStringAddition name="ПреамбулыСтрокаПоиска" id="21">
+				<AdditionSource>
+					<Item>Преамбулы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПреамбулыСтрокаПоискаКонтекстноеМеню" id="22"/>
+				<ExtendedTooltip name="ПреамбулыСтрокаПоискаРасширеннаяПодсказка" id="23"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПреамбулыСостояниеПросмотра" id="24">
+				<AdditionSource>
+					<Item>Преамбулы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПреамбулыСостояниеПросмотраКонтекстноеМеню" id="25"/>
+				<ExtendedTooltip name="ПреамбулыСостояниеПросмотраРасширеннаяПодсказка" id="26"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПреамбулыУправлениеПоиском" id="27">
+				<AdditionSource>
+					<Item>Преамбулы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПреамбулыУправлениеПоискомКонтекстноеМеню" id="28"/>
+				<ExtendedTooltip name="ПреамбулыУправлениеПоискомРасширеннаяПодсказка" id="29"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ПреамбулыНомерСтроки" id="10">
+					<DataPath>Объект.Преамбулы.LineNumber</DataPath>
+					<EditMode>Directly</EditMode>
+					<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+					<ContextMenu name="ПреамбулыНомерСтрокиКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ПреамбулыНомерСтрокиРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<InputField name="ПреамбулыВидОперации" id="11">
+					<DataPath>Объект.Преамбулы.ВидОперации</DataPath>
+					<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+					<Wrap>false</Wrap>
+					<DropListButton>true</DropListButton>
+					<ChoiceButton>false</ChoiceButton>
+					<ClearButton>true</ClearButton>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChooseType>false</ChooseType>
+					<TypeDomainEnabled>false</TypeDomainEnabled>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="ПреамбулыВидОперацииКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ПреамбулыВидОперацииРасширеннаяПодсказка" id="33"/>
+				</InputField>
+				<InputField name="ПреамбулыКвалификация" id="12">
+					<DataPath>Объект.Преамбулы.Квалификация</DataPath>
+					<EditMode>Directly</EditMode>
+					<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+					<Wrap>false</Wrap>
+					<ContextMenu name="ПреамбулыКвалификацияКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="ПреамбулыКвалификацияРасширеннаяПодсказка" id="35"/>
+				</InputField>
+				<InputField name="ПреамбулыПреамбула" id="13">
+					<DataPath>Объект.Преамбулы.Преамбула</DataPath>
+					<EditMode>Directly</EditMode>
+					<HeaderHorizontalAlign>Auto</HeaderHorizontalAlign>
+					<MultiLine>true</MultiLine>
+					<ContextMenu name="ПреамбулыПреамбулаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ПреамбулыПреамбулаРасширеннаяПодсказка" id="37"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ПреамбулыДляПриказов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

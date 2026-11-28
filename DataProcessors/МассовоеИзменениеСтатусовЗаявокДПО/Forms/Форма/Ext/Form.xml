@@ -1,0 +1,705 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="147">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="148"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаШапкаЛевая" id="141">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка левая</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка левая</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаЛеваяРасширеннаяПодсказка" id="142"/>
+					<ChildItems>
+						<InputField name="Организация" id="101">
+							<DataPath>Объект.Организация</DataPath>
+							<CreateButton>false</CreateButton>
+							<QuickChoice>false</QuickChoice>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="102"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="103"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="МестоОбучения" id="104">
+							<DataPath>Объект.МестоОбучения</DataPath>
+							<CreateButton>false</CreateButton>
+							<ChoiceParameterLinks>
+								<xr:Link>
+									<xr:Name>Отбор.Подразделение</xr:Name>
+									<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+							</ChoiceParameterLinks>
+							<ContextMenu name="МестоОбученияКонтекстноеМеню" id="105"/>
+							<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="106"/>
+							<Events>
+								<Event name="OnChange">ОрганизацияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Платформа" id="254">
+							<DataPath>Объект.Платформа</DataPath>
+							<ContextMenu name="ПлатформаКонтекстноеМеню" id="255"/>
+							<ExtendedTooltip name="ПлатформаРасширеннаяПодсказка" id="256"/>
+							<Events>
+								<Event name="OnChange">ПлатформаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="КаталогДПО" id="172">
+							<DataPath>Объект.КаталогДПО</DataPath>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>true</ChoiceButton>
+							<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+							<CreateButton>false</CreateButton>
+							<TextEdit>false</TextEdit>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="КаталогДПОКонтекстноеМеню" id="173"/>
+							<ExtendedTooltip name="КаталогДПОРасширеннаяПодсказка" id="174"/>
+							<Events>
+								<Event name="OnChange">КаталогДПОПриИзменении</Event>
+								<Event name="StartChoice">КаталогДПОНачалоВыбора</Event>
+								<Event name="ChoiceProcessing">КаталогДПООбработкаВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="Проект" id="257">
+							<DataPath>Объект.Проект</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ПроектКонтекстноеМеню" id="258"/>
+							<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="259"/>
+							<Events>
+								<Event name="OnChange">ПроектПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="НовыйСтатус" id="260">
+							<DataPath>Объект.НовыйСтатус</DataPath>
+							<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<QuickChoice>true</QuickChoice>
+							<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="НовыйСтатусКонтекстноеМеню" id="261"/>
+							<ExtendedTooltip name="НовыйСтатусРасширеннаяПодсказка" id="262"/>
+							<Events>
+								<Event name="OnChange">НовыйСтатусПриИзменении</Event>
+								<Event name="StartChoice">НовыйСтатусНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаШапкаПравая" id="143">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка правая</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка правая</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаПраваяРасширеннаяПодсказка" id="144"/>
+					<ChildItems>
+						<InputField name="УчебныйГод" id="126">
+							<DataPath>Объект.УчебныйГод</DataPath>
+							<CreateButton>false</CreateButton>
+							<QuickChoice>true</QuickChoice>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="УчебныйГодКонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="128"/>
+							<Events>
+								<Event name="StartChoice">УчебныйГодНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="НаборНаОбучение" id="175">
+							<DataPath>Объект.НаборНаОбучение</DataPath>
+							<QuickChoice>true</QuickChoice>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="НаборНаОбучениеКонтекстноеМеню" id="176"/>
+							<ExtendedTooltip name="НаборНаОбучениеРасширеннаяПодсказка" id="177"/>
+							<Events>
+								<Event name="OnChange">НаборНаОбучениеПриИзменении</Event>
+								<Event name="StartChoice">НаборНаОбучениеНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="КатегорияСлушателя" id="269">
+							<DataPath>Объект.КатегорияСлушателя</DataPath>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ТипСлужащих.EnumValue.ГосударственныеСлужащие</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ТипСлужащих.EnumValue.МуниципальныеСлужащие</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xr:DesignTimeRef">Enum.ТипСлужащих.EnumValue.Иные</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="КатегорияСлушателяКонтекстноеМеню" id="270"/>
+							<ExtendedTooltip name="КатегорияСлушателяРасширеннаяПодсказка" id="271"/>
+						</InputField>
+						<UsualGroup name="ГруппаПериод" id="178">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа период</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа период</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="179"/>
+							<ChildItems>
+								<InputField name="НачалоПериода" id="263">
+									<DataPath>Объект.НачалоПериода</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Период с</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НачалоПериодаКонтекстноеМеню" id="264"/>
+									<ExtendedTooltip name="НачалоПериодаРасширеннаяПодсказка" id="265"/>
+								</InputField>
+								<InputField name="ОкончаниеПериода" id="266">
+									<DataPath>Объект.ОкончаниеПериода</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>по</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОкончаниеПериодаКонтекстноеМеню" id="267"/>
+									<ExtendedTooltip name="ОкончаниеПериодаРасширеннаяПодсказка" id="268"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ГруппаФизЛиц" id="332">
+							<DataPath>Объект.ГруппаФизЛиц</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа физ. лиц (при создании новых физ. лиц)</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>В группу будут помещены физ. лица, созданные из обработки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="ГруппаФизЛицКонтекстноеМеню" id="333"/>
+							<ExtendedTooltip name="ГруппаФизЛицРасширеннаяПодсказка" id="334"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПисьмо" id="272">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оповещение слушателю</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа письмо</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ГруппаПисьмоРасширеннаяПодсказка" id="273"/>
+			<ChildItems>
+				<InputField name="ТемаПисьма" id="274">
+					<DataPath>Объект.ТемаПисьма</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тема</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ТемаПисьмаКонтекстноеМеню" id="275"/>
+					<ExtendedTooltip name="ТемаПисьмаРасширеннаяПодсказка" id="276"/>
+				</InputField>
+				<InputField name="ТекстПисьма" id="277">
+					<DataPath>Объект.ТекстПисьма</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<MultiLine>true</MultiLine>
+					<ContextMenu name="ТекстПисьмаКонтекстноеМеню" id="278"/>
+					<ExtendedTooltip name="ТекстПисьмаРасширеннаяПодсказка" id="279"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="КоличествоОбрабатываемыхЗаявокДПОВИтерацииПриМассовомИзменении" id="346">
+			<DataPath>КоличествоОбрабатываемыхЗаявокДПОВИтерацииПриМассовомИзменении</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="КоличествоОбрабатываемыхЗаявокДПОВИтерацииПриМассовомИзмененииКонтекстноеМеню" id="347"/>
+			<ExtendedTooltip name="КоличествоОбрабатываемыхЗаявокДПОВИтерацииПриМассовомИзмененииРасширеннаяПодсказка" id="348"/>
+		</InputField>
+		<UsualGroup name="ГруппаКнопки" id="323">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа кнопки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа кнопки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКнопкиРасширеннаяПодсказка" id="324"/>
+			<ChildItems>
+				<Button name="Заполнить" id="317">
+					<Type>UsualButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.Command.Заполнить</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.Refresh</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обновить список</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ЗаполнитьРасширеннаяПодсказка" id="318"/>
+				</Button>
+				<Button name="ПодобратьФизЛиц" id="338">
+					<Type>UsualButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.Command.ПодобратьФизЛиц</CommandName>
+					<Picture>
+						<xr:Ref>CommonPicture.XYZ_АнализПокупателей</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ToolTipRepresentation>Balloon</ToolTipRepresentation>
+					<ExtendedTooltip name="ПодобратьФизЛицРасширеннаяПодсказка" id="339"/>
+				</Button>
+				<Button name="Загрузить" id="115">
+					<Type>UsualButton</Type>
+					<Representation>Text</Representation>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.Загрузить</CommandName>
+					<Picture>
+						<xr:Ref>CommonPicture.Заполнить</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Изменить статусы</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ЗагрузитьРасширеннаяПодсказка" id="116"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="ЗаявкиДПО" id="280">
+			<CommandBarLocation>Top</CommandBarLocation>
+			<ChangeRowSet>false</ChangeRowSet>
+			<HeaderHeight>2</HeaderHeight>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ЗаявкиДПО</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ЗаявкиДПОКонтекстноеМеню" id="281">
+				<ChildItems>
+					<Button name="УдалитьСтроку1" id="321">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УдалитьСтроку</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.Delete</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="УдалитьСтроку1РасширеннаяПодсказка" id="322"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<AutoCommandBar name="ЗаявкиДПОКоманднаяПанель" id="282">
+				<ChildItems>
+					<Button name="СнятьФлажки" id="327">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьФлажки</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.CheckAll</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="СнятьФлажкиРасширеннаяПодсказка" id="328"/>
+					</Button>
+					<Button name="ВыбратьВсе" id="325">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьФлажки</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="ВыбратьВсеРасширеннаяПодсказка" id="326"/>
+					</Button>
+					<Button name="УдалитьСтроку" id="319">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УдалитьСтроку</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.Delete</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<RepresentationInContextMenu>AdditionalInContextMenu</RepresentationInContextMenu>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="УдалитьСтрокуРасширеннаяПодсказка" id="320"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ЗаявкиДПОРасширеннаяПодсказка" id="283"/>
+			<SearchStringAddition name="ЗаявкиДПОСтрокаПоиска" id="284">
+				<AdditionSource>
+					<Item>ЗаявкиДПО</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЗаявкиДПОСтрокаПоискаКонтекстноеМеню" id="285"/>
+				<ExtendedTooltip name="ЗаявкиДПОСтрокаПоискаРасширеннаяПодсказка" id="286"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЗаявкиДПОСостояниеПросмотра" id="287">
+				<AdditionSource>
+					<Item>ЗаявкиДПО</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЗаявкиДПОСостояниеПросмотраКонтекстноеМеню" id="288"/>
+				<ExtendedTooltip name="ЗаявкиДПОСостояниеПросмотраРасширеннаяПодсказка" id="289"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЗаявкиДПОУправлениеПоиском" id="290">
+				<AdditionSource>
+					<Item>ЗаявкиДПО</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЗаявкиДПОУправлениеПоискомКонтекстноеМеню" id="291"/>
+				<ExtendedTooltip name="ЗаявкиДПОУправлениеПоискомРасширеннаяПодсказка" id="292"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">ЗаявкиДПОВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ЗаявкиДПОНомерСтроки" id="335">
+					<DataPath>Объект.ЗаявкиДПО.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаявкиДПОНомерСтрокиКонтекстноеМеню" id="336"/>
+					<ExtendedTooltip name="ЗаявкиДПОНомерСтрокиРасширеннаяПодсказка" id="337"/>
+				</LabelField>
+				<CheckBoxField name="ЗаявкиДПООбновлять" id="296">
+					<DataPath>Объект.ЗаявкиДПО.Обновлять</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Изменить статус</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаявкиДПООбновлятьКонтекстноеМеню" id="297"/>
+					<ExtendedTooltip name="ЗаявкиДПООбновлятьРасширеннаяПодсказка" id="298"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗаявкиДПОПроверкиПройдены" id="311">
+					<DataPath>Объект.ЗаявкиДПО.ПроверкиПройдены</DataPath>
+					<Visible>false</Visible>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаявкиДПОПроверкиПройденыКонтекстноеМеню" id="312"/>
+					<ExtendedTooltip name="ЗаявкиДПОПроверкиПройденыРасширеннаяПодсказка" id="313"/>
+				</CheckBoxField>
+				<InputField name="ЗаявкиДПОСсылка" id="299">
+					<DataPath>Объект.ЗаявкиДПО.Ссылка</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаявкиДПОСсылкаКонтекстноеМеню" id="300"/>
+					<ExtendedTooltip name="ЗаявкиДПОСсылкаРасширеннаяПодсказка" id="301"/>
+				</InputField>
+				<InputField name="ЗаявкиДПОФизЛицо" id="329">
+					<DataPath>Объект.ЗаявкиДПО.ФизЛицо</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoChoiceIncomplete>true</AutoChoiceIncomplete>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ЗаявкиДПОФизЛицоКонтекстноеМеню" id="330"/>
+					<ExtendedTooltip name="ЗаявкиДПОФизЛицоРасширеннаяПодсказка" id="331"/>
+				</InputField>
+				<InputField name="ЗаявкиДПОКатегорияСлужащих" id="305">
+					<DataPath>Объект.ЗаявкиДПО.КатегорияСлужащих</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаявкиДПОКатегорияСлужащихКонтекстноеМеню" id="306"/>
+					<ExtendedTooltip name="ЗаявкиДПОКатегорияСлужащихРасширеннаяПодсказка" id="307"/>
+				</InputField>
+				<InputField name="ЗаявкиДПОКатегорияПоПроекту" id="308">
+					<DataPath>Объект.ЗаявкиДПО.КатегорияПоПроекту</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаявкиДПОКатегорияПоПроектуКонтекстноеМеню" id="309"/>
+					<ExtendedTooltip name="ЗаявкиДПОКатегорияПоПроектуРасширеннаяПодсказка" id="310"/>
+				</InputField>
+				<InputField name="ЗаявкиДПОСтатусЗаявки" id="314">
+					<DataPath>Объект.ЗаявкиДПО.СтатусЗаявки</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаявкиДПОСтатусЗаявкиКонтекстноеМеню" id="315"/>
+					<ExtendedTooltip name="ЗаявкиДПОСтатусЗаявкиРасширеннаяПодсказка" id="316"/>
+				</InputField>
+				<CheckBoxField name="ЗаявкиДПОЕстьАктивныйОбучающийся" id="340">
+					<DataPath>Объект.ЗаявкиДПО.ЕстьАктивныйОбучающийся</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаявкиДПОЕстьАктивныйОбучающийсяКонтекстноеМеню" id="341"/>
+					<ExtendedTooltip name="ЗаявкиДПОЕстьАктивныйОбучающийсяРасширеннаяПодсказка" id="342"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗаявкиДПООбучалсяРанее" id="343">
+					<DataPath>Объект.ЗаявкиДПО.ОбучалсяРанее</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаявкиДПООбучалсяРанееКонтекстноеМеню" id="344"/>
+					<ExtendedTooltip name="ЗаявкиДПООбучалсяРанееРасширеннаяПодсказка" id="345"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.МассовоеИзменениеСтатусовЗаявокДПО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>Объект.КаталогДПО</Field>
+				<Field>Объект.КатегорияСлушателя</Field>
+				<Field>Объект.МестоОбучения</Field>
+				<Field>Объект.НаборНаОбучение</Field>
+				<Field>Объект.НачалоПериода</Field>
+				<Field>Объект.НовыйСтатус</Field>
+				<Field>Объект.ОкончаниеПериода</Field>
+				<Field>Объект.Организация</Field>
+				<Field>Объект.Платформа</Field>
+				<Field>Объект.Проект</Field>
+				<Field>Объект.ТекстПисьма</Field>
+				<Field>Объект.ТемаПисьма</Field>
+				<Field>Объект.УчебныйГод</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="КоличествоОбрабатываемыхЗаявокДПОВИтерацииПриМассовомИзменении" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество обрабатываемых заявок ДПО в итерации при массовом изменении</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ЗаявкиДПО</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ЗаявкиДПО.ПроверкиПройдены</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:PeachPuff</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ЗаявкиДПО</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ЗаявкиДПО.Обновлять</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:DarkGray</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+		</Command>
+		<Command name="Загрузить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить статусы и разослать уведомления</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Загрузить</Action>
+		</Command>
+		<Command name="УстановитьФлажки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьФлажки</Action>
+		</Command>
+		<Command name="СнятьФлажки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СнятьФлажки</Action>
+		</Command>
+		<Command name="УдалитьСтроку" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить строку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить строку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьСтроку</Action>
+		</Command>
+		<Command name="ПодобратьФизЛиц" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать физ. лиц</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти/создать физическое лицо для Заявки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодобратьФизЛиц</Action>
+		</Command>
+	</Commands>
+</Form>

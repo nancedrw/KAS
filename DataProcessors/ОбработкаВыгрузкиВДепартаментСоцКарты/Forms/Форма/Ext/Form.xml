@@ -1,0 +1,544 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="НомерПакета" id="16">
+			<DataPath>НомерПакета</DataPath>
+			<ContextMenu name="НомерПакетаКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="НомерПакетаРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="ПравоНаСоцКарты" id="1">
+			<DataPath>Объект.ПравоНаСоцКарты</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Право на социальные карты</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<Width>21</Width>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChooseType>false</ChooseType>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Все</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">0</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Есть право на соц. карту</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">1</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Нет права на соц. карту</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">2</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ПравоНаСоцКартыКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ПравоНаСоцКартыРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<RadioButtonField name="ТипВыгрузки" id="4">
+			<DataPath>Объект.ТипВыгрузки</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<RadioButtonType>RadioButtons</RadioButtonType>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Общая выгрузка</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">1</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Ежедневная выгрузка</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">2</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ТипВыгрузкиКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ТипВыгрузкиРасширеннаяПодсказка" id="6"/>
+		</RadioButtonField>
+		<InputField name="текПутьКФайлу" id="13">
+			<DataPath>ПутьККаталогу</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каталог выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<ChoiceButton>true</ChoiceButton>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<TextEdit>false</TextEdit>
+			<ContextMenu name="текПутьКФайлуКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="текПутьКФайлуРасширеннаяПодсказка" id="15"/>
+			<Events>
+				<Event name="StartChoice">текПутьКФайлуНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаОтбор" id="63">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа отбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<Representation>None</Representation>
+			<ExtendedTooltip name="ГруппаОтборРасширеннаяПодсказка" id="64"/>
+			<ChildItems>
+				<Pages name="ГруппаСтраниц" id="38">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отбор</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страниц</v8:content>
+						</v8:item>
+					</ToolTip>
+					<PagesRepresentation>TabsOnTop</PagesRepresentation>
+					<ExtendedTooltip name="ГруппаСтраницРасширеннаяПодсказка" id="39"/>
+					<ChildItems>
+						<Page name="СтраницаСтуденты" id="40">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Студенты</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница студенты</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="СтраницаСтудентыРасширеннаяПодсказка" id="41"/>
+							<ChildItems>
+								<Table name="Студенты" id="19">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.Студенты</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СтудентыКонтекстноеМеню" id="20"/>
+									<AutoCommandBar name="СтудентыКоманднаяПанель" id="21"/>
+									<ExtendedTooltip name="СтудентыРасширеннаяПодсказка" id="22"/>
+									<SearchStringAddition name="СтудентыСтрокаПоиска" id="23">
+										<AdditionSource>
+											<Item>Студенты</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СтудентыСтрокаПоискаКонтекстноеМеню" id="24"/>
+										<ExtendedTooltip name="СтудентыСтрокаПоискаРасширеннаяПодсказка" id="25"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СтудентыСостояниеПросмотра" id="26">
+										<AdditionSource>
+											<Item>Студенты</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СтудентыСостояниеПросмотраКонтекстноеМеню" id="27"/>
+										<ExtendedTooltip name="СтудентыСостояниеПросмотраРасширеннаяПодсказка" id="28"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СтудентыУправлениеПоиском" id="29">
+										<AdditionSource>
+											<Item>Студенты</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СтудентыУправлениеПоискомКонтекстноеМеню" id="30"/>
+										<ExtendedTooltip name="СтудентыУправлениеПоискомРасширеннаяПодсказка" id="31"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">СтудентыПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="СтудентыНомерСтроки" id="32">
+											<DataPath>Объект.Студенты.LineNumber</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СтудентыНомерСтрокиКонтекстноеМеню" id="33"/>
+											<ExtendedTooltip name="СтудентыНомерСтрокиРасширеннаяПодсказка" id="34"/>
+										</LabelField>
+										<InputField name="СтудентыСтудент" id="35">
+											<DataPath>Объект.Студенты.Студент</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СтудентыСтудентКонтекстноеМеню" id="36"/>
+											<ExtendedTooltip name="СтудентыСтудентРасширеннаяПодсказка" id="37"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="СтраницаПрограммыОбучения" id="42">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Программы обучения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница студенты</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="СтраницаПрограммыОбученияРасширеннаяПодсказка" id="43"/>
+							<ChildItems>
+								<Table name="ПрограммыОбучения" id="44">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ПрограммыОбучения</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ПрограммыОбученияКонтекстноеМеню" id="45"/>
+									<AutoCommandBar name="ПрограммыОбученияКоманднаяПанель" id="46"/>
+									<ExtendedTooltip name="ПрограммыОбученияРасширеннаяПодсказка" id="47"/>
+									<SearchStringAddition name="ПрограммыОбученияСтрокаПоиска" id="48">
+										<AdditionSource>
+											<Item>ПрограммыОбучения</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ПрограммыОбученияСтрокаПоискаКонтекстноеМеню" id="49"/>
+										<ExtendedTooltip name="ПрограммыОбученияСтрокаПоискаРасширеннаяПодсказка" id="50"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ПрограммыОбученияСостояниеПросмотра" id="51">
+										<AdditionSource>
+											<Item>ПрограммыОбучения</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ПрограммыОбученияСостояниеПросмотраКонтекстноеМеню" id="52"/>
+										<ExtendedTooltip name="ПрограммыОбученияСостояниеПросмотраРасширеннаяПодсказка" id="53"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ПрограммыОбученияУправлениеПоиском" id="54">
+										<AdditionSource>
+											<Item>ПрограммыОбучения</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ПрограммыОбученияУправлениеПоискомКонтекстноеМеню" id="55"/>
+										<ExtendedTooltip name="ПрограммыОбученияУправлениеПоискомРасширеннаяПодсказка" id="56"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">ПрограммыОбученияПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ПрограммыОбученияНомерСтроки" id="57">
+											<DataPath>Объект.ПрограммыОбучения.LineNumber</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПрограммыОбученияНомерСтрокиКонтекстноеМеню" id="58"/>
+											<ExtendedTooltip name="ПрограммыОбученияНомерСтрокиРасширеннаяПодсказка" id="59"/>
+										</LabelField>
+										<InputField name="ПрограммыОбученияПрограммаОбучения" id="60">
+											<DataPath>Объект.ПрограммыОбучения.ПрограммаОбучения</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПрограммыОбученияПрограммаОбученияКонтекстноеМеню" id="61"/>
+											<ExtendedTooltip name="ПрограммыОбученияПрограммаОбученияРасширеннаяПодсказка" id="62"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="СтраницаОрганизации" id="65">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница организации</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница организации</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="СтраницаОрганизацииРасширеннаяПодсказка" id="66"/>
+							<ChildItems>
+								<Table name="Организации" id="67">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.Организации</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ОрганизацииКонтекстноеМеню" id="68"/>
+									<AutoCommandBar name="ОрганизацииКоманднаяПанель" id="69"/>
+									<ExtendedTooltip name="ОрганизацииРасширеннаяПодсказка" id="70"/>
+									<SearchStringAddition name="ОрганизацииСтрокаПоиска" id="71">
+										<AdditionSource>
+											<Item>Организации</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОрганизацииСтрокаПоискаКонтекстноеМеню" id="72"/>
+										<ExtendedTooltip name="ОрганизацииСтрокаПоискаРасширеннаяПодсказка" id="73"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ОрганизацииСостояниеПросмотра" id="74">
+										<AdditionSource>
+											<Item>Организации</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОрганизацииСостояниеПросмотраКонтекстноеМеню" id="75"/>
+										<ExtendedTooltip name="ОрганизацииСостояниеПросмотраРасширеннаяПодсказка" id="76"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ОрганизацииУправлениеПоиском" id="77">
+										<AdditionSource>
+											<Item>Организации</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ОрганизацииУправлениеПоискомКонтекстноеМеню" id="78"/>
+										<ExtendedTooltip name="ОрганизацииУправлениеПоискомРасширеннаяПодсказка" id="79"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">ОрганизацииПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ОрганизацииНомерСтроки" id="80">
+											<DataPath>Объект.Организации.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОрганизацииНомерСтрокиКонтекстноеМеню" id="81"/>
+											<ExtendedTooltip name="ОрганизацииНомерСтрокиРасширеннаяПодсказка" id="82"/>
+										</LabelField>
+										<InputField name="ОрганизацииОрганизация" id="83">
+											<DataPath>Объект.Организации.Организация</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ОрганизацииОрганизацияКонтекстноеМеню" id="84"/>
+											<ExtendedTooltip name="ОрганизацииОрганизацияРасширеннаяПодсказка" id="85"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+						<Page name="СтраницаМестаОбучения" id="86">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница места обучения</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Страница места обучения</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="СтраницаМестаОбученияРасширеннаяПодсказка" id="87"/>
+							<ChildItems>
+								<Table name="МестаОбучения" id="88">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.МестаОбучения</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="МестаОбученияКонтекстноеМеню" id="89"/>
+									<AutoCommandBar name="МестаОбученияКоманднаяПанель" id="90"/>
+									<ExtendedTooltip name="МестаОбученияРасширеннаяПодсказка" id="91"/>
+									<SearchStringAddition name="МестаОбученияСтрокаПоиска" id="92">
+										<AdditionSource>
+											<Item>МестаОбучения</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="МестаОбученияСтрокаПоискаКонтекстноеМеню" id="93"/>
+										<ExtendedTooltip name="МестаОбученияСтрокаПоискаРасширеннаяПодсказка" id="94"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="МестаОбученияСостояниеПросмотра" id="95">
+										<AdditionSource>
+											<Item>МестаОбучения</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="МестаОбученияСостояниеПросмотраКонтекстноеМеню" id="96"/>
+										<ExtendedTooltip name="МестаОбученияСостояниеПросмотраРасширеннаяПодсказка" id="97"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="МестаОбученияУправлениеПоиском" id="98">
+										<AdditionSource>
+											<Item>МестаОбучения</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="МестаОбученияУправлениеПоискомКонтекстноеМеню" id="99"/>
+										<ExtendedTooltip name="МестаОбученияУправлениеПоискомРасширеннаяПодсказка" id="100"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnChange">МестаОбученияПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="МестаОбученияНомерСтроки" id="101">
+											<DataPath>Объект.МестаОбучения.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="МестаОбученияНомерСтрокиКонтекстноеМеню" id="102"/>
+											<ExtendedTooltip name="МестаОбученияНомерСтрокиРасширеннаяПодсказка" id="103"/>
+										</LabelField>
+										<InputField name="МестаОбученияМестоОбучения" id="104">
+											<DataPath>Объект.МестаОбучения.МестоОбучения</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="МестаОбученияМестоОбученияКонтекстноеМеню" id="105"/>
+											<ExtendedTooltip name="МестаОбученияМестоОбученияРасширеннаяПодсказка" id="106"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+		<CommandBar name="ГруппаКП" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа КП</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа КП</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="ГруппаКПРасширеннаяПодсказка" id="10"/>
+			<ChildItems>
+				<Button name="СформироватьФайл" id="7">
+					<Type>CommandBarButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.СформироватьФайл</CommandName>
+					<ExtendedTooltip name="СформироватьФайлРасширеннаяПодсказка" id="8"/>
+				</Button>
+				<Button name="Закрыть" id="11">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<ExtendedTooltip name="ЗакрытьРасширеннаяПодсказка" id="12"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ОбработкаВыгрузкиВДепартаментСоцКарты</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ПутьККаталогу" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каталог выгрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НомерПакета" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер пакета</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>3</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОбщееЧислоЗаписейВФайле" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общее число записей в файле</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьФайл" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьФайл</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

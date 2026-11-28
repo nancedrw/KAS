@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОснованиеПриема</dataPath>
+			<field>ОснованиеПриема</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заявление</dataPath>
+			<field>Заявление</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбразованиеПодтверждено</dataPath>
+			<field>ОбразованиеПодтверждено</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МаксимальныйНомерСогласия</dataPath>
+			<field>МаксимальныйНомерСогласия</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВсегоСогласий</dataPath>
+			<field>ВсегоСогласий</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОсноваОбучения</dataPath>
+			<field>ОсноваОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕстьСогласие</dataPath>
+			<field>ЕстьСогласие</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть согласие</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПриемнойКампании</dataPath>
+			<field>ВидПриемнойКампании</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕстьСогласиеИзСС</dataPath>
+			<field>ЕстьСогласиеИзСС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть согласие из СС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Оригинал</dataPath>
+			<field>Оригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оригинал</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОригиналЕПГУ</dataPath>
+			<field>ОригиналЕПГУ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оригинал ЕПГУ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЕстьПринятоеСогласие</dataPath>
+			<field>ЕстьПринятоеСогласие</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть принятое согласие</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистрационныйНомер</dataPath>
+			<field>РегистрационныйНомер</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка КАК Заявление,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ВсеСогласия.Ссылка) КАК ВсегоСогласий,
+	МАКСИМУМ(ВсеСогласия.НомерСогласия) КАК МаксимальныйНомерСогласия,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ОснованиеПриема КАК ОснованиеПриема,
+	ЕСТЬNULL(ФизическиеЛицаОбразование.Подтверждено, ЛОЖЬ) КАК ОбразованиеПодтверждено,
+	ВсеСогласия.ОсноваОбучения КАК ОсноваОбучения,
+	НЕ ВсеСогласия.Ссылка ЕСТЬ NULL КАК ЕстьСогласие,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ВидПриемнойКампании КАК ВидПриемнойКампании,
+	НЕ СогласияСС.Ссылка ЕСТЬ NULL КАК ЕстьСогласиеИзСС,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо КАК ФизЛицо,
+	ЕСТЬNULL(МАКСИМУМ(ВсеСогласия.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыСогласийНаЗачисление.Принято)), ЛОЖЬ) КАК ЕстьПринятоеСогласие,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ОригиналДокументаОбОбразовании КАК Оригинал,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ОригиналСданВЭлектроннойФормеЕПГУ КАК ОригиналЕПГУ,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.РегистрационныйНомер КАК РегистрационныйНомер
+ИЗ
+	Документ.ЗаявлениеНаПоступлениеНаПервыйКурс КАК ЗаявлениеНаПоступлениеНаПервыйКурс
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ЗаявкаНаПодписьСогласия КАК ВсеСогласия
+		ПО (ВсеСогласия.Заявление = ЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка)
+			И (НЕ ВсеСогласия.ПометкаУдаления)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ОбразованиеВЗаявлении КАК ОбразованиеВЗаявлении
+		ПО (ОбразованиеВЗаявлении.Заявление = ЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ФизическиеЛица.Образование КАК ФизическиеЛицаОбразование
+		ПО ЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо = ФизическиеЛицаОбразование.Ссылка
+			И (ОбразованиеВЗаявлении.СтрокаУИД = ФизическиеЛицаОбразование.СтрокаУИД)
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ЗаявкаНаПодписьСогласия КАК СогласияСС
+		ПО (ВсеСогласия.Ссылка = СогласияСС.Ссылка)
+			И (ЗНАЧЕНИЕ(Перечисление.ТипПодачиЗаявления.СуперсервисООВО) В (СогласияСС.СпособПодачиСогласия, СогласияСС.СпособОтзываСогласия))
+			И (НЕ ВсеСогласия.ПометкаУдаления)
+ГДЕ
+	ЗаявлениеНаПоступлениеНаПервыйКурс.УчебныйГод = &amp;УчебныйГод
+
+СГРУППИРОВАТЬ ПО
+	ЗаявлениеНаПоступлениеНаПервыйКурс.Ссылка,
+	ЕСТЬNULL(ФизическиеЛицаОбразование.Подтверждено, ЛОЖЬ),
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ОснованиеПриема,
+	ВсеСогласия.ОсноваОбучения,
+	НЕ ВсеСогласия.Ссылка ЕСТЬ NULL,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ФизЛицо,
+	НЕ СогласияСС.Ссылка ЕСТЬ NULL,
+	СогласияСС.ОсноваОбучения,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ОригиналДокументаОбОбразовании,
+	ЗаявлениеНаПоступлениеНаПервыйКурс.ОригиналСданВЭлектроннойФормеЕПГУ</query>
+	</dataSet>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СистемныеПоля.НомерПоПорядкуВГруппировке</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Заявление</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистрационныйНомер</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФизЛицо</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОснованиеПриема</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОсноваОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВсегоСогласий</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МаксимальныйНомерСогласия</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбразованиеПодтверждено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЕстьСогласие</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЕстьСогласиеИзСС</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЕстьПринятоеСогласие</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Оригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОригиналЕПГУ</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидПриемнойКампании</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>c916ddd7-075a-4788-9195-67aaea38f9cb</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОснованиеПриема</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>81b70702-ee1f-47a0-a31c-15bdb1bab117</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">МаксимальныйНомерСогласия</dcsset:left>
+					<dcsset:comparisonType>LessOrEqual</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					<dcsset:userSettingID>49a6f671-c842-44b4-8628-9ae24aed52c9</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ЕстьСогласие</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:userSettingID>579a9826-76f3-4f15-b251-7e70eabcbaf4</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ЕстьСогласиеИзСС</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:userSettingID>e538495e-0720-4e2d-bd9b-3cd4d899f72b</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ОсноваОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>82b32f1a-0f29-4350-86e5-93f189712fc6</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ЕстьПринятоеСогласие</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:userSettingID>75dc4385-1d90-492e-9d36-5960bba50039</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>0343181c-01bc-4b23-8892-119ad23fee79</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Море</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ТипЗаголовкаПолей</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionFieldsTitleType">Short</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ВидПриемнойКампании</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

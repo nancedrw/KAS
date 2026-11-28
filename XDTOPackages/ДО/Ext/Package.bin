@@ -1,0 +1,76 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.uou-do.exchange.infosuite.ru">
+	<objectType name="СписокОрганизаций">
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="Организации" type="d3p1:ЭлементОрганизации" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+	<objectType name="ЭлементОрганизации" sequenced="false">
+		<property name="УИД" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокМестОбучения">
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="МестаОбучения" type="d3p1:ЭлементМестаОбучения" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+	<objectType name="ЭлементМестаОбучения" sequenced="false">
+		<property name="УИД" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокИзменений">
+		<property name="НомерСообщения" type="xs:integer"/>
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="Изменения" type="d3p1:ЭлементИзменения" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+	<objectType name="ЭлементИзменения" sequenced="false">
+		<property name="ВидДокумента" type="xs:string"/>
+		<property name="УИД" type="xs:string"/>
+		<property name="Номер" type="xs:string"/>
+		<property name="Дата" type="xs:dateTime"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="СтатусУстановлен" type="xs:boolean"/>
+		<property name="ЗапускБП" type="xs:boolean"/>
+		<property name="ВидОперации" type="xs:string"/>
+		<property name="Организация" type="xs:string"/>
+		<property name="МестоОбучения" type="xs:string"/>
+		<property name="Экстернат" type="xs:boolean"/>
+		<property name="Аспирантура" type="xs:boolean"/>
+		<property name="ПрограммаОбучения" type="xs:string"/>
+		<property name="ОсноваОбучения" type="xs:string"/>
+		<property name="ДокументОтмены" type="xs:string"/>
+		<property name="ПечатнаяФорма" type="xs:string" nillable="false"/>
+		<property name="ТолькоЗапись" type="xs:boolean"/>
+		<property name="ВидПроизвольногоПриказа" type="xs:string"/>
+		<property name="ЕстьИностранец" type="xs:boolean"/>
+		<property name="ЭтоФилиал" type="xs:boolean"/>
+		<property name="Ответственный" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокУстановкиСтатуса">
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="УстановкиСтатуса" type="d3p1:ЭлементУстановкиСтатуса" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+	<objectType name="ЭлементУстановкиСтатуса" sequenced="false">
+		<property name="ВидДокумента" type="xs:string"/>
+		<property name="УИД" type="xs:string"/>
+		<property name="РегНомер" type="xs:string"/>
+		<property name="РегДата" type="xs:dateTime"/>
+		<property name="Статус" type="xs:string"/>
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="Согласующие" type="d3p1:ЭлементСогласующего" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ЭлементСогласующего" sequenced="false">
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="Согласующий" type="d3p1:ЭлементПользователя"/>
+		<property name="Должность" type="xs:string"/>
+		<property name="СрокСогласования" type="xs:dateTime"/>
+		<property name="Комментарий" type="xs:string"/>
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="ПодписантПоФакту" type="d3p1:ЭлементПользователя"/>
+		<property name="ДатаПодписи" type="xs:dateTime"/>
+	</objectType>
+	<objectType name="ЭлементПользователя" sequenced="false">
+		<property name="ПользовательОС" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ФИО" type="xs:string"/>
+		<property name="ДатаРождения" type="xs:dateTime"/>
+		<property name="Пол" type="xs:string"/>
+	</objectType>
+	<objectType name="ЭлементВидПроизвольныхПриказов" sequenced="false">
+		<property name="УИД" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокВидовПроизвольныхПриказов">
+		<property xmlns:d3p1="http://www.uou-do.exchange.infosuite.ru" name="ВидыПроизвольныхПриказов" type="d3p1:ЭлементВидПроизвольныхПриказов" lowerBound="0" upperBound="-1" nillable="true" form="Element"/>
+	</objectType>
+</package>

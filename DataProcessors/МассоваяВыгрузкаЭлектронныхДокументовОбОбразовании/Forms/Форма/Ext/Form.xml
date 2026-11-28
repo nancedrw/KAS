@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаПодобратьДокументы" id="18">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПодобратьДокументы</CommandName>
+				<ExtendedTooltip name="ФормаПодобратьДокументыРасширеннаяПодсказка" id="19"/>
+			</Button>
+			<Button name="ФормаСкачатьДокументы" id="16">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СкачатьДокументы</CommandName>
+				<ExtendedTooltip name="ФормаСкачатьДокументыРасширеннаяПодсказка" id="17"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<InputField name="Организация" id="10">
+			<DataPath>Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Проект" id="13">
+			<DataPath>Проект</DataPath>
+			<ContextMenu name="ПроектКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="МестоОбучения" id="7">
+			<DataPath>МестоОбучения</DataPath>
+			<ChoiceParameterLinks>
+				<xr:Link>
+					<xr:Name>Отбор.Подразделение</xr:Name>
+					<xr:DataPath xsi:type="xs:string">Организация</xr:DataPath>
+					<xr:ValueChange>Clear</xr:ValueChange>
+				</xr:Link>
+			</ChoiceParameterLinks>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="АкадемическаяГруппа" id="1">
+			<DataPath>АкадемическаяГруппа</DataPath>
+			<ChoiceParameterLinks>
+				<xr:Link>
+					<xr:Name>Отбор.МестоОбучения</xr:Name>
+					<xr:DataPath xsi:type="xs:string">МестоОбучения</xr:DataPath>
+					<xr:ValueChange>Clear</xr:ValueChange>
+				</xr:Link>
+				<xr:Link>
+					<xr:Name>Отбор.Проект</xr:Name>
+					<xr:DataPath xsi:type="xs:string">Проект</xr:DataPath>
+					<xr:ValueChange>Clear</xr:ValueChange>
+				</xr:Link>
+			</ChoiceParameterLinks>
+			<ContextMenu name="АкадемическаяГруппаКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="АкадемическаяГруппаРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="StartChoice">АкадемическаяГруппаНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ВидДокумента" id="4">
+			<DataPath>ВидДокумента</DataPath>
+			<QuickChoice>false</QuickChoice>
+			<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+			<ContextMenu name="ВидДокументаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ВидДокументаРасширеннаяПодсказка" id="6"/>
+			<Events>
+				<Event name="StartChoice">ВидДокументаНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="ПапкаДляФайлов" id="58">
+			<DataPath>ПапкаДляФайлов</DataPath>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="ПапкаДляФайловКонтекстноеМеню" id="59"/>
+			<ExtendedTooltip name="ПапкаДляФайловРасширеннаяПодсказка" id="60"/>
+			<Events>
+				<Event name="StartChoice">ПапкаДляФайловНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<Table name="ЭлектронныеДокументы" id="20">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>ЭлектронныеДокументы</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ЭлектронныеДокументыКонтекстноеМеню" id="21"/>
+			<AutoCommandBar name="ЭлектронныеДокументыКоманднаяПанель" id="22">
+				<ChildItems>
+					<Button name="ЭлектронныеДокументыВыбратьВсе" id="54">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВыбратьВсе</CommandName>
+						<ExtendedTooltip name="ЭлектронныеДокументыВыбратьВсеРасширеннаяПодсказка" id="55"/>
+					</Button>
+					<Button name="ЭлектронныеДокументыСнятьВсе" id="56">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьВсе</CommandName>
+						<ExtendedTooltip name="ЭлектронныеДокументыСнятьВсеРасширеннаяПодсказка" id="57"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ЭлектронныеДокументыРасширеннаяПодсказка" id="23"/>
+			<SearchStringAddition name="ЭлектронныеДокументыСтрокаПоиска" id="24">
+				<AdditionSource>
+					<Item>ЭлектронныеДокументы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭлектронныеДокументыСтрокаПоискаКонтекстноеМеню" id="25"/>
+				<ExtendedTooltip name="ЭлектронныеДокументыСтрокаПоискаРасширеннаяПодсказка" id="26"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЭлектронныеДокументыСостояниеПросмотра" id="27">
+				<AdditionSource>
+					<Item>ЭлектронныеДокументы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭлектронныеДокументыСостояниеПросмотраКонтекстноеМеню" id="28"/>
+				<ExtendedTooltip name="ЭлектронныеДокументыСостояниеПросмотраРасширеннаяПодсказка" id="29"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЭлектронныеДокументыУправлениеПоиском" id="30">
+				<AdditionSource>
+					<Item>ЭлектронныеДокументы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭлектронныеДокументыУправлениеПоискомКонтекстноеМеню" id="31"/>
+				<ExtendedTooltip name="ЭлектронныеДокументыУправлениеПоискомРасширеннаяПодсказка" id="32"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="ЭлектронныеДокументыНомерСтр" id="39">
+					<DataPath>ЭлектронныеДокументы.НомерСтр</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭлектронныеДокументыНомерСтрКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыНомерСтрРасширеннаяПодсказка" id="41"/>
+				</InputField>
+				<CheckBoxField name="ЭлектронныеДокументыФлаг" id="33">
+					<DataPath>ЭлектронныеДокументы.Флаг</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЭлектронныеДокументыФлагКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыФлагРасширеннаяПодсказка" id="35"/>
+				</CheckBoxField>
+				<InputField name="ЭлектронныеДокументыЭлектронныйДокумент" id="36">
+					<DataPath>ЭлектронныеДокументы.ЭлектронныйДокумент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭлектронныеДокументыЭлектронныйДокументКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыЭлектронныйДокументРасширеннаяПодсказка" id="38"/>
+				</InputField>
+				<InputField name="ЭлектронныеДокументыСтудент" id="61">
+					<DataPath>ЭлектронныеДокументы.Студент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭлектронныеДокументыСтудентКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыСтудентРасширеннаяПодсказка" id="63"/>
+				</InputField>
+				<InputField name="ЭлектронныеДокументыЭлектронныйДокументДатаВыдачи" id="51">
+					<DataPath>ЭлектронныеДокументы.ЭлектронныйДокумент.ДатаВыдачи</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭлектронныеДокументыЭлектронныйДокументДатаВыдачиКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыЭлектронныйДокументДатаВыдачиРасширеннаяПодсказка" id="53"/>
+				</InputField>
+				<InputField name="ЭлектронныеДокументыЭлектронныйДокументОбразовательнаяПрограмма" id="48">
+					<DataPath>ЭлектронныеДокументы.ЭлектронныйДокумент.ОбразовательнаяПрограмма</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭлектронныеДокументыЭлектронныйДокументОбразовательнаяПрограммаКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыЭлектронныйДокументОбразовательнаяПрограммаРасширеннаяПодсказка" id="50"/>
+				</InputField>
+				<InputField name="ЭлектронныеДокументыЭлектронныйДокументАкадемическаяГруппа" id="45">
+					<DataPath>ЭлектронныеДокументы.ЭлектронныйДокумент.АкадемическаяГруппа</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭлектронныеДокументыЭлектронныйДокументАкадемическаяГруппаКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ЭлектронныеДокументыЭлектронныйДокументАкадемическаяГруппаРасширеннаяПодсказка" id="47"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.МассоваяВыгрузкаЭлектронныхДокументовОбОбразовании</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Организация" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="МестоОбучения" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Место обучения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.МестоОбучения</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Проект" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проект</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.rh_Проекты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АкадемическаяГруппа" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Академическая группа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.АкадемическаяГруппа</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидДокумента" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ВидыДокПоОбразованию</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЭлектронныеДокументы" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Электронные документы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Флаг" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Флаг</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЭлектронныйДокумент" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Электронный документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЭлектронныйДокументОбОбразовании</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерСтр" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>№ п.п.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Студент" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Студент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.is_Студенты</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПапкаДляФайлов" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Папка для файлов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыбратьВсе" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьВсе</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СнятьВсе" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьВсе</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ПодобратьДокументы" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать документы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать документы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодобратьДокументы</Action>
+		</Command>
+		<Command name="СкачатьДокументы" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скачать документы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скачать документы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СкачатьДокументы</Action>
+		</Command>
+	</Commands>
+</Form>

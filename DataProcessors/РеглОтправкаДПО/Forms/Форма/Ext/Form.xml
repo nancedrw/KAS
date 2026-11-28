@@ -1,0 +1,350 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновитьСписок" id="64">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьСписок</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьСписокРасширеннаяПодсказка" id="65"/>
+			</Button>
+			<Button name="ОтправитПисьмо" id="31">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтправитПисьмо</CommandName>
+				<ExtendedTooltip name="ОтправитПисьмоРасширеннаяПодсказка" id="32"/>
+			</Button>
+			<Button name="ФормаОтправитьВыбранным" id="81">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтправитьВыбранным</CommandName>
+				<ExtendedTooltip name="ФормаОтправитьВыбраннымРасширеннаяПодсказка" id="82"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Заявки" id="39">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ЗаявкиРасширеннаяПодсказка" id="40"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаЗаявкаДПО" id="35">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявка ДПО</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа заявка ДПО</v8:content>
+						</v8:item>
+					</ToolTip>
+					<GroupVerticalAlign>Center</GroupVerticalAlign>
+					<Group>Vertical</Group>
+					<VerticalAlign>Center</VerticalAlign>
+					<Behavior>Usual</Behavior>
+					<ExtendedTooltip name="ГруппаЗаявкаДПОРасширеннаяПодсказка" id="36"/>
+					<ChildItems>
+						<InputField name="ДокСсылка" id="25">
+							<DataPath>Объект.ДокСсылка</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заявка ДПО</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>None</TitleLocation>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ДокСсылкаКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ДокСсылкаРасширеннаяПодсказка" id="27"/>
+							<Events>
+								<Event name="OnChange">ДокСсылкаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТемаПисьма" id="28">
+							<DataPath>Объект.ТемаПисьма</DataPath>
+							<MultiLine>true</MultiLine>
+							<ContextMenu name="ТемаПисьмаКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ТемаПисьмаРасширеннаяПодсказка" id="30"/>
+						</InputField>
+						<InputField name="ТелоПисьма" id="22">
+							<DataPath>Объект.ТелоПисьма</DataPath>
+							<MultiLine>true</MultiLine>
+							<ContextMenu name="ТелоПисьмаКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ТелоПисьмаРасширеннаяПодсказка" id="24"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="СписокЗаявокСОтбором" id="37">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Список заявок</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Список заявок с отбором</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<ExtendedTooltip name="СписокЗаявокСОтборомРасширеннаяПодсказка" id="38"/>
+					<ChildItems>
+						<UsualGroup name="ДокументИПисьмо" id="60">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Документ и письмо</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Документ и письмо</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ДокументИПисьмоРасширеннаяПодсказка" id="61"/>
+							<ChildItems>
+								<Button name="ПеренестиДокумент" id="62">
+									<Type>UsualButton</Type>
+									<Representation>Picture</Representation>
+									<CommandName>Form.Command.ПеренестиДокумент</CommandName>
+									<Picture>
+										<xr:Ref>StdPicture.MoveLeft</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ПеренестиДокументРасширеннаяПодсказка" id="63"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СписокЗаявок" id="41">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.СписокЗаявок</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Список заявок</v8:content>
+								</v8:item>
+							</Title>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СписокЗаявокКонтекстноеМеню" id="42"/>
+							<AutoCommandBar name="СписокЗаявокКоманднаяПанель" id="43">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СписокЗаявокРасширеннаяПодсказка" id="44"/>
+							<SearchStringAddition name="СписокЗаявокСтрокаПоиска" id="45">
+								<AdditionSource>
+									<Item>СписокЗаявок</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокЗаявокСтрокаПоискаКонтекстноеМеню" id="46"/>
+								<ExtendedTooltip name="СписокЗаявокСтрокаПоискаРасширеннаяПодсказка" id="47"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокЗаявокСостояниеПросмотра" id="48">
+								<AdditionSource>
+									<Item>СписокЗаявок</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокЗаявокСостояниеПросмотраКонтекстноеМеню" id="49"/>
+								<ExtendedTooltip name="СписокЗаявокСостояниеПросмотраРасширеннаяПодсказка" id="50"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокЗаявокУправлениеПоиском" id="51">
+								<AdditionSource>
+									<Item>СписокЗаявок</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокЗаявокУправлениеПоискомКонтекстноеМеню" id="52"/>
+								<ExtendedTooltip name="СписокЗаявокУправлениеПоискомРасширеннаяПодсказка" id="53"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="DragStart">СписокЗаявокНачалоПеретаскивания</Event>
+								<Event name="Drag">СписокЗаявокПеретаскивание</Event>
+								<Event name="DragEnd">СписокЗаявокОкончаниеПеретаскивания</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СписокЗаявокНомерСтроки" id="54">
+									<DataPath>Объект.СписокЗаявок.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявокНомерСтрокиКонтекстноеМеню" id="55"/>
+									<ExtendedTooltip name="СписокЗаявокНомерСтрокиРасширеннаяПодсказка" id="56"/>
+								</LabelField>
+								<InputField name="СписокЗаявокЗаявкаДПО" id="57">
+									<DataPath>Объект.СписокЗаявок.ЗаявкаДПО</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявокЗаявкаДПОКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="СписокЗаявокЗаявкаДПОРасширеннаяПодсказка" id="59"/>
+								</InputField>
+								<InputField name="СписокЗаявокЗаявкаДПОСтатусЗаявки" id="75">
+									<DataPath>Объект.СписокЗаявок.ЗаявкаДПО.СтатусЗаявки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявокЗаявкаДПОСтатусЗаявкиКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="СписокЗаявокЗаявкаДПОСтатусЗаявкиРасширеннаяПодсказка" id="77"/>
+								</InputField>
+								<InputField name="СписокЗаявокЗаявкаДПОДатаОбучения" id="69">
+									<DataPath>Объект.СписокЗаявок.ЗаявкаДПО.ДатаОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявокЗаявкаДПОДатаОбученияКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="СписокЗаявокЗаявкаДПОДатаОбученияРасширеннаяПодсказка" id="71"/>
+								</InputField>
+								<InputField name="СписокЗаявокЗаявкаДПОДатаОтправкиНаПроверкуКатегории" id="66">
+									<DataPath>Объект.СписокЗаявок.ЗаявкаДПО.ДатаОтправкиНаПроверкуКатегории</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявокЗаявкаДПОДатаОтправкиНаПроверкуКатегорииКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="СписокЗаявокЗаявкаДПОДатаОтправкиНаПроверкуКатегорииРасширеннаяПодсказка" id="68"/>
+								</InputField>
+								<InputField name="СписокЗаявокЗаявкаДПОСтатусПроверкиКатегории" id="78">
+									<DataPath>Объект.СписокЗаявок.ЗаявкаДПО.СтатусПроверкиКатегории</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявокЗаявкаДПОСтатусПроверкиКатегорииКонтекстноеМеню" id="79"/>
+									<ExtendedTooltip name="СписокЗаявокЗаявкаДПОСтатусПроверкиКатегорииРасширеннаяПодсказка" id="80"/>
+								</InputField>
+								<CheckBoxField name="СписокЗаявокЗаявкаДПОЗачислен" id="72">
+									<DataPath>Объект.СписокЗаявок.ЗаявкаДПО.Зачислен</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокЗаявокЗаявкаДПОЗачисленКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="СписокЗаявокЗаявкаДПОЗачисленРасширеннаяПодсказка" id="74"/>
+								</CheckBoxField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.РеглОтправкаДПО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ДатаНачала" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаОкончания" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОтправитПисьмо" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить письмо</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправит письмо</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ПолучениеПочты</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОтправитПисьмо</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ПеренестиДокумент" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести документ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести документ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПеренестиДокумент</Action>
+		</Command>
+		<Command name="ОбновитьСписок" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьСписок</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОтправитьВыбранным" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить выбранным</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить выбранным</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.УстановитьРассмотрено</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОтправитьВыбранным</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+	</Commands>
+</Form>

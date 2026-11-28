@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСформироватьФайлы" id="14">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СформироватьФайлы</CommandName>
+				<ExtendedTooltip name="ФормаСформироватьФайлыРасширеннаяПодсказка" id="31"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="КаталогФайлов" id="1">
+			<DataPath>Объект.КаталогФайлов</DataPath>
+			<OpenButton>true</OpenButton>
+			<ContextMenu name="КаталогФайловКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КаталогФайловРасширеннаяПодсказка" id="32"/>
+			<Events>
+				<Event name="Opening">КаталогФайловОткрытие</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаОрганизация" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа организация</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа организация</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОрганизацияРасширеннаяПодсказка" id="33"/>
+			<ChildItems>
+				<InputField name="Организация" id="3">
+					<DataPath>Объект.Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="34"/>
+				</InputField>
+				<CheckBoxField name="Экстернат" id="20">
+					<DataPath>Объект.Экстернат</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЭкстернатКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ЭкстернатРасширеннаяПодсказка" id="35"/>
+					<Events>
+						<Event name="OnChange">ЭкстернатПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="МестоОбучения" id="23">
+			<DataPath>Объект.МестоОбучения</DataPath>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="24"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="36"/>
+		</InputField>
+		<InputField name="АкадемическаяГруппа" id="15">
+			<DataPath>Объект.АкадемическаяГруппа</DataPath>
+			<ContextMenu name="АкадемическаяГруппаКонтекстноеМеню" id="16"/>
+			<ExtendedTooltip name="АкадемическаяГруппаРасширеннаяПодсказка" id="37"/>
+			<Events>
+				<Event name="StartChoice">АкадемическаяГруппаНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<CheckBoxField name="СтарыйФормат" id="25">
+			<DataPath>Объект.СтарыйФормат</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СтарыйФорматКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="СтарыйФорматРасширеннаяПодсказка" id="38"/>
+		</CheckBoxField>
+		<Table name="СписокСтудентов" id="5">
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.СписокСтудентов</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СписокСтудентовКонтекстноеМеню" id="6"/>
+			<AutoCommandBar name="СписокСтудентовКоманднаяПанель" id="7">
+				<Autofill>false</Autofill>
+				<ChildItems>
+					<Button name="СписокСтудентовДобавить" id="18">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокСтудентов.StandardCommand.Add</CommandName>
+						<ExtendedTooltip name="СписокСтудентовДобавитьРасширеннаяПодсказка" id="39"/>
+					</Button>
+					<Button name="СписокСтудентовУдалить" id="19">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокСтудентов.StandardCommand.Delete</CommandName>
+						<ExtendedTooltip name="СписокСтудентовУдалитьРасширеннаяПодсказка" id="40"/>
+					</Button>
+					<Button name="СписокСтудентовУстановитьФлажки" id="27">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УстановитьФлажки</CommandName>
+						<ExtendedTooltip name="СписокСтудентовУстановитьФлажкиРасширеннаяПодсказка" id="41"/>
+					</Button>
+					<Button name="СписокСтудентовСнятьФлажки" id="28">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьФлажки</CommandName>
+						<ExtendedTooltip name="СписокСтудентовСнятьФлажкиРасширеннаяПодсказка" id="42"/>
+					</Button>
+					<Button name="СписокСтудентовНайти" id="29">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокСтудентов.StandardCommand.Find</CommandName>
+						<ExtendedTooltip name="СписокСтудентовНайтиРасширеннаяПодсказка" id="43"/>
+					</Button>
+					<Button name="СписокСтудентовОтменитьПоиск" id="30">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.СписокСтудентов.StandardCommand.CancelSearch</CommandName>
+						<ExtendedTooltip name="СписокСтудентовОтменитьПоискРасширеннаяПодсказка" id="44"/>
+					</Button>
+					<Button name="ФормаЗаполнить" id="17">
+						<Type>CommandBarButton</Type>
+						<Representation>Text</Representation>
+						<CommandName>Form.Command.Заполнить</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="ФормаЗаполнитьРасширеннаяПодсказка" id="45"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокСтудентовРасширеннаяПодсказка" id="46"/>
+			<SearchStringAddition name="СписокСтудентовСтрокаПоиска" id="47">
+				<AdditionSource>
+					<Item>СписокСтудентов</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтудентовСтрокаПоискаКонтекстноеМеню" id="48"/>
+				<ExtendedTooltip name="СписокСтудентовСтрокаПоискаРасширеннаяПодсказка" id="49"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСтудентовСостояниеПросмотра" id="50">
+				<AdditionSource>
+					<Item>СписокСтудентов</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтудентовСостояниеПросмотраКонтекстноеМеню" id="51"/>
+				<ExtendedTooltip name="СписокСтудентовСостояниеПросмотраРасширеннаяПодсказка" id="52"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокСтудентовУправлениеПоиском" id="53">
+				<AdditionSource>
+					<Item>СписокСтудентов</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтудентовУправлениеПоискомКонтекстноеМеню" id="54"/>
+				<ExtendedTooltip name="СписокСтудентовУправлениеПоискомРасширеннаяПодсказка" id="55"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnStartEdit">СписокСтудентовПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СписокСтудентовНомерСтроки" id="8">
+					<DataPath>Объект.СписокСтудентов.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСтудентовНомерСтрокиКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="СписокСтудентовНомерСтрокиРасширеннаяПодсказка" id="56"/>
+				</LabelField>
+				<CheckBoxField name="СписокСтудентовПометка" id="10">
+					<DataPath>Объект.СписокСтудентов.Пометка</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СписокСтудентовПометкаКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="СписокСтудентовПометкаРасширеннаяПодсказка" id="57"/>
+				</CheckBoxField>
+				<InputField name="СписокСтудентовСтудент" id="12">
+					<DataPath>Объект.СписокСтудентов.Студент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Организация</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="СписокСтудентовСтудентКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СписокСтудентовСтудентРасширеннаяПодсказка" id="58"/>
+					<Events>
+						<Event name="StartChoice">СписокСтудентовСтудентНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ФормированиеПриложенийКДипломам</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>Объект.АкадемическаяГруппа</Field>
+				<Field>Объект.КаталогФайлов</Field>
+				<Field>Объект.МестоОбучения</Field>
+				<Field>Объект.Организация</Field>
+				<Field>Объект.СтарыйФормат</Field>
+				<Field>Объект.Экстернат</Field>
+			</Save>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьФайлы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать файлы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать файлы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьФайлы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Заполнить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="УстановитьФлажки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УстановитьФлажки</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьФлажки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьФлажки</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

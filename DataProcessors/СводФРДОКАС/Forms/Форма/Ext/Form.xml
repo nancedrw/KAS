@@ -1,0 +1,506 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Организация" id="1">
+			<DataPath>Объект.Организация</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="OnChange">ОрганизацияПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="МестоОбучения" id="4">
+			<DataPath>Объект.МестоОбучения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ChoiceParameterLinks>
+				<xr:Link>
+					<xr:Name>Отбор.Подразделение</xr:Name>
+					<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+					<xr:ValueChange>Clear</xr:ValueChange>
+				</xr:Link>
+			</ChoiceParameterLinks>
+			<ContextMenu name="МестоОбученияКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="МестоОбученияРасширеннаяПодсказка" id="6"/>
+			<Events>
+				<Event name="OnChange">МестоОбученияПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="АкадемическаяГруппа" id="7">
+			<Visible>false</Visible>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="АкадемическаяГруппаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="АкадемическаяГруппаРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="OnChange">АкадемическаяГруппаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ВидДокумента" id="177">
+			<Visible>false</Visible>
+			<ContextMenu name="ВидДокументаКонтекстноеМеню" id="178"/>
+			<ExtendedTooltip name="ВидДокументаРасширеннаяПодсказка" id="179"/>
+		</InputField>
+		<InputField name="Руководитель" id="195">
+			<Visible>false</Visible>
+			<ContextMenu name="РуководительКонтекстноеМеню" id="196"/>
+			<ExtendedTooltip name="РуководительРасширеннаяПодсказка" id="197"/>
+		</InputField>
+		<InputField name="Проект" id="266">
+			<DataPath>Объект.Проект</DataPath>
+			<ContextMenu name="ПроектКонтекстноеМеню" id="267"/>
+			<ExtendedTooltip name="ПроектРасширеннаяПодсказка" id="268"/>
+		</InputField>
+		<InputField name="ВнешнийФайл" id="220">
+			<DataPath>Объект.ВнешнийФайл</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Файл ФРДО для загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="ВнешнийФайлКонтекстноеМеню" id="221"/>
+			<ExtendedTooltip name="ВнешнийФайлРасширеннаяПодсказка" id="222"/>
+			<Events>
+				<Event name="StartChoice">ВнешнийФайлНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<Button name="ЗагрузитьКанцелярскиеРеквизитыИДатуВыдачи" id="223">
+			<Type>UsualButton</Type>
+			<Visible>false</Visible>
+			<CommandName>Form.Command.ЗагрузитьКанцелярскиеРеквизитыИДатуВыдачи</CommandName>
+			<ExtendedTooltip name="ЗагрузитьКанцелярскиеРеквизитыИДатуВыдачиРасширеннаяПодсказка" id="224"/>
+		</Button>
+		<Table name="Состав" id="12">
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Состав</DataPath>
+			<CommandSet>
+				<ExcludedCommand>CancelSearch</ExcludedCommand>
+				<ExcludedCommand>Copy</ExcludedCommand>
+				<ExcludedCommand>CopyToClipboard</ExcludedCommand>
+				<ExcludedCommand>EndEdit</ExcludedCommand>
+				<ExcludedCommand>Find</ExcludedCommand>
+				<ExcludedCommand>MoveDown</ExcludedCommand>
+				<ExcludedCommand>MoveUp</ExcludedCommand>
+				<ExcludedCommand>OutputList</ExcludedCommand>
+				<ExcludedCommand>SelectAll</ExcludedCommand>
+				<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
+				<ExcludedCommand>ShowRowRearrangement</ExcludedCommand>
+				<ExcludedCommand>SortListAsc</ExcludedCommand>
+				<ExcludedCommand>SortListDesc</ExcludedCommand>
+			</CommandSet>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СоставКонтекстноеМеню" id="13"/>
+			<AutoCommandBar name="СоставКоманднаяПанель" id="14">
+				<ChildItems>
+					<Button name="СоставВыделитьВсе" id="95">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.ВыделитьВсе</CommandName>
+						<ExtendedTooltip name="СоставВыделитьВсеРасширеннаяПодсказка" id="96"/>
+					</Button>
+					<Button name="СоставСнятьВыделение" id="97">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.СнятьВыделение</CommandName>
+						<ExtendedTooltip name="СоставСнятьВыделениеРасширеннаяПодсказка" id="98"/>
+					</Button>
+					<Button name="Заполнить" id="10">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.Заполнить</CommandName>
+						<ExtendedTooltip name="ЗаполнитьРасширеннаяПодсказка" id="11"/>
+					</Button>
+					<Button name="СоставСохранитьИзменения" id="61">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.СохранитьИзменения</CommandName>
+						<ExtendedTooltip name="СоставСохранитьИзмененияРасширеннаяПодсказка" id="62"/>
+					</Button>
+					<Popup name="СоставПечать" id="73">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTip>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Состав печать</v8:content>
+							</v8:item>
+						</ToolTip>
+						<ExtendedTooltip name="СоставПечатьРасширеннаяПодсказка" id="74"/>
+					</Popup>
+					<Button name="СоставПодписать" id="212">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<CommandName>Form.Command.Подписать</CommandName>
+						<ExtendedTooltip name="СоставПодписатьРасширеннаяПодсказка" id="213"/>
+					</Button>
+					<Button name="ПрочитатьФайл" id="264">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПрочитатьФайл</CommandName>
+						<ExtendedTooltip name="ПрочитатьФайлРасширеннаяПодсказка" id="265"/>
+					</Button>
+					<Button name="ЗагрузитьФайл" id="269">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗагрузитьФайл</CommandName>
+						<ExtendedTooltip name="ЗагрузитьФайлРасширеннаяПодсказка" id="270"/>
+					</Button>
+					<Button name="СоставНайтиДанныеВКАС" id="271">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.НайтиДанныеВКАС</CommandName>
+						<ExtendedTooltip name="СоставНайтиДанныеВКАСРасширеннаяПодсказка" id="272"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СоставРасширеннаяПодсказка" id="15"/>
+			<SearchStringAddition name="СоставСтрокаПоиска" id="16">
+				<AdditionSource>
+					<Item>Состав</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СоставСтрокаПоискаКонтекстноеМеню" id="17"/>
+				<ExtendedTooltip name="СоставСтрокаПоискаРасширеннаяПодсказка" id="18"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СоставСостояниеПросмотра" id="19">
+				<AdditionSource>
+					<Item>Состав</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СоставСостояниеПросмотраКонтекстноеМеню" id="20"/>
+				<ExtendedTooltip name="СоставСостояниеПросмотраРасширеннаяПодсказка" id="21"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СоставУправлениеПоиском" id="22">
+				<AdditionSource>
+					<Item>Состав</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СоставУправлениеПоискомКонтекстноеМеню" id="23"/>
+				<ExtendedTooltip name="СоставУправлениеПоискомРасширеннаяПодсказка" id="24"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СоставНомерСтроки" id="25">
+					<DataPath>Объект.Состав.LineNumber</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>3</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ContextMenu name="СоставНомерСтрокиКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="СоставНомерСтрокиРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<InputField name="СоставФИО" id="225">
+					<DataPath>Объект.Состав.ФИО</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставФИОКонтекстноеМеню" id="226"/>
+					<ExtendedTooltip name="СоставФИОРасширеннаяПодсказка" id="227"/>
+				</InputField>
+				<InputField name="СоставСНИЛС" id="228">
+					<DataPath>Объект.Состав.СНИЛС</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставСНИЛСКонтекстноеМеню" id="229"/>
+					<ExtendedTooltip name="СоставСНИЛСРасширеннаяПодсказка" id="230"/>
+				</InputField>
+				<InputField name="СоставДатаРождения" id="279">
+					<DataPath>Объект.Состав.ДатаРождения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставДатаРожденияКонтекстноеМеню" id="280"/>
+					<ExtendedTooltip name="СоставДатаРожденияРасширеннаяПодсказка" id="281"/>
+				</InputField>
+				<InputField name="СоставОрганизация" id="231">
+					<DataPath>Объект.Состав.Организация</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставОрганизацияКонтекстноеМеню" id="232"/>
+					<ExtendedTooltip name="СоставОрганизацияРасширеннаяПодсказка" id="233"/>
+				</InputField>
+				<InputField name="СоставМестоОбучения" id="234">
+					<DataPath>Объект.Состав.МестоОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставМестоОбученияКонтекстноеМеню" id="235"/>
+					<ExtendedTooltip name="СоставМестоОбученияРасширеннаяПодсказка" id="236"/>
+				</InputField>
+				<InputField name="СоставПроект" id="237">
+					<DataPath>Объект.Состав.Проект</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставПроектКонтекстноеМеню" id="238"/>
+					<ExtendedTooltip name="СоставПроектРасширеннаяПодсказка" id="239"/>
+				</InputField>
+				<InputField name="СоставФормаОбучения" id="273">
+					<DataPath>Объект.Состав.ФормаОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставФормаОбученияКонтекстноеМеню" id="274"/>
+					<ExtendedTooltip name="СоставФормаОбученияРасширеннаяПодсказка" id="275"/>
+				</InputField>
+				<InputField name="СоставОсноваОбучения" id="276">
+					<DataPath>Объект.Состав.ОсноваОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставОсноваОбученияКонтекстноеМеню" id="277"/>
+					<ExtendedTooltip name="СоставОсноваОбученияРасширеннаяПодсказка" id="278"/>
+				</InputField>
+				<InputField name="СоставОбразовательнаяПрограмма" id="240">
+					<DataPath>Объект.Состав.ОбразовательнаяПрограмма</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставОбразовательнаяПрограммаКонтекстноеМеню" id="241"/>
+					<ExtendedTooltip name="СоставОбразовательнаяПрограммаРасширеннаяПодсказка" id="242"/>
+				</InputField>
+				<InputField name="СоставСрокОсвоения" id="243">
+					<DataPath>Объект.Состав.СрокОсвоения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставСрокОсвоенияКонтекстноеМеню" id="244"/>
+					<ExtendedTooltip name="СоставСрокОсвоенияРасширеннаяПодсказка" id="245"/>
+				</InputField>
+				<InputField name="СоставРегистрационныйНомерЭДО" id="246">
+					<DataPath>Объект.Состав.РегистрационныйНомерЭДО</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставРегистрационныйНомерЭДОКонтекстноеМеню" id="247"/>
+					<ExtendedTooltip name="СоставРегистрационныйНомерЭДОРасширеннаяПодсказка" id="248"/>
+				</InputField>
+				<InputField name="СоставФизическоеЛицо" id="249">
+					<DataPath>Объект.Состав.ФизическоеЛицо</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставФизическоеЛицоКонтекстноеМеню" id="250"/>
+					<ExtendedTooltip name="СоставФизическоеЛицоРасширеннаяПодсказка" id="251"/>
+				</InputField>
+				<InputField name="СоставОбучающийся" id="252">
+					<DataPath>Объект.Состав.Обучающийся</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставОбучающийсяКонтекстноеМеню" id="253"/>
+					<ExtendedTooltip name="СоставОбучающийсяРасширеннаяПодсказка" id="254"/>
+				</InputField>
+				<InputField name="СоставПриказОЗачислении" id="255">
+					<DataPath>Объект.Состав.ПриказОЗачислении</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставПриказОЗачисленииКонтекстноеМеню" id="256"/>
+					<ExtendedTooltip name="СоставПриказОЗачисленииРасширеннаяПодсказка" id="257"/>
+				</InputField>
+				<InputField name="СоставПриказОбОтчислении" id="258">
+					<DataPath>Объект.Состав.ПриказОбОтчислении</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставПриказОбОтчисленииКонтекстноеМеню" id="259"/>
+					<ExtendedTooltip name="СоставПриказОбОтчисленииРасширеннаяПодсказка" id="260"/>
+				</InputField>
+				<InputField name="СоставЭлектронныйДокументОбОбразовании" id="261">
+					<DataPath>Объект.Состав.ЭлектронныйДокументОбОбразовании</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоставЭлектронныйДокументОбОбразованииКонтекстноеМеню" id="262"/>
+					<ExtendedTooltip name="СоставЭлектронныйДокументОбОбразованииРасширеннаяПодсказка" id="263"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.СводФРДОКАС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>1/0:973be023-694d-4fd4-8866-c15d39fd2cf2</Field>
+				<Field>1/0:989d4a82-2342-4cc0-b6e6-876e222621f7</Field>
+			</Save>
+			<Columns>
+				<AdditionalColumns table="Объект.Состав"/>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Состав</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Состав.СтрокаИзменена</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СохранитьИзменения" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать / Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить изменения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СохранитьИзменения</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыделитьВсе" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыделитьВсе</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьВыделение" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять выделение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять выделение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьВыделение</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Подписать" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Подписать</Action>
+		</Command>
+		<Command name="ЗагрузитьКанцелярскиеРеквизитыИДатуВыдачи" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить канцелярские реквизиты и дату выдачи</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить канцелярские реквизиты и дату выдачи</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьКанцелярскиеРеквизитыИДатуВыдачи</Action>
+		</Command>
+		<Command name="ПрочитатьФайл" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПрочитатьФайл</Action>
+		</Command>
+		<Command name="ЗагрузитьФайл" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьФайл</Action>
+		</Command>
+		<Command name="НайтиДанныеВКАС" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти данные в КАС</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти данные ВКАС</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>НайтиДанныеВКАС</Action>
+		</Command>
+		<Command name="ПроверкаПодобраФизика" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверка подобра физика</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверка подобра физика</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверкаПодобраФизика</Action>
+		</Command>
+	</Commands>
+</Form>

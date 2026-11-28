@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<CommandSet>
+		<ExcludedCommand>ChangeVariant</ExcludedCommand>
+		<ExcludedCommand>Generate</ExcludedCommand>
+		<ExcludedCommand>LoadReportSettings</ExcludedCommand>
+		<ExcludedCommand>LoadVariant</ExcludedCommand>
+		<ExcludedCommand>NewWindow</ExcludedCommand>
+		<ExcludedCommand>ReportSettings</ExcludedCommand>
+		<ExcludedCommand>SaveReportSettings</ExcludedCommand>
+		<ExcludedCommand>SaveVariant</ExcludedCommand>
+		<ExcludedCommand>StandardSettings</ExcludedCommand>
+	</CommandSet>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<ViewModeApplicationOnSetReportResult>Auto</ViewModeApplicationOnSetReportResult>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаСформироватьОтчет" id="16">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СформироватьОтчет</CommandName>
+				<ExtendedTooltip name="ФормаСформироватьОтчетРасширеннаяПодсказка" id="17"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ВариантОтчета" id="30">
+			<DataPath>Отчет.ВариантОтчета</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По подразделению</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">ПоПодразделению</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По кафедре</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">ПоКафедре</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По преподавателю</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">ПоПреподавателю</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ВариантОтчетаКонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="ВариантОтчетаРасширеннаяПодсказка" id="32"/>
+			<Events>
+				<Event name="OnChange">ВариантОтчетаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Организация" id="10">
+			<DataPath>Отчет.Организация</DataPath>
+			<ContextMenu name="ОрганизацияКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="УчебныйГод" id="24">
+			<DataPath>Отчет.УчебныйГод</DataPath>
+			<ContextMenu name="УчебныйГодКонтекстноеМеню" id="25"/>
+			<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="26"/>
+		</InputField>
+		<InputField name="ПериодПланирования" id="27">
+			<DataPath>Отчет.ПериодПланирования</DataPath>
+			<ContextMenu name="ПериодПланированияКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="ПериодПланированияРасширеннаяПодсказка" id="29"/>
+		</InputField>
+		<InputField name="Кафедра" id="33">
+			<DataPath>Отчет.Кафедра</DataPath>
+			<ContextMenu name="КафедраКонтекстноеМеню" id="34"/>
+			<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="35"/>
+			<Events>
+				<Event name="StartChoice">КафедраНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="Преподаватель" id="36">
+			<DataPath>Отчет.Преподаватель</DataPath>
+			<ContextMenu name="ПреподавательКонтекстноеМеню" id="37"/>
+			<ExtendedTooltip name="ПреподавательРасширеннаяПодсказка" id="38"/>
+		</InputField>
+		<CommandBar name="ТабличныйДокументДействия" id="22">
+			<CommandSource>Item.ТабличныйДокумент</CommandSource>
+			<ExtendedTooltip name="ТабличныйДокументДействияРасширеннаяПодсказка" id="23"/>
+		</CommandBar>
+		<SpreadSheetDocumentField name="ТабличныйДокумент" id="13">
+			<DataPath>ТабличныйДокумент</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<ContextMenu name="ТабличныйДокументКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ТабличныйДокументРасширеннаяПодсказка" id="15"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ReportObject.ПлановаяНагрузкаППС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>1/0:058bfc45-d892-4dce-97fb-b2bd08cd0f0e</Field>
+				<Field>1/0:66c04a0e-6cfa-4a1a-a551-d2b8b04aed47</Field>
+				<Field>1/0:84213ec1-e25b-4555-88ee-af63d9f11834</Field>
+				<Field>1/0:df538976-38ac-4fc0-9669-6b83c2f4b61c</Field>
+				<Field>Отчет.ВариантОтчета</Field>
+				<Field>Отчет.Кафедра</Field>
+				<Field>Отчет.Организация</Field>
+				<Field>Отчет.ПериодПланирования</Field>
+				<Field>Отчет.Преподаватель</Field>
+				<Field>Отчет.УчебныйГод</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Период" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+			<Save>
+				<Field>Период</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ТабличныйДокумент" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Табличный документ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьОтчет" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать отчет</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СформироватьОтчет</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+	</Commands>
+</Form>

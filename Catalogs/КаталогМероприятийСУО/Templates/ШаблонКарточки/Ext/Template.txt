@@ -1,0 +1,264 @@
+﻿<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:b="http://v8.1c.ru/lms/1/Book" xmlns:a="http://v8.1c.ru/lms/1/Activity">
+
+<xsl:output method="html"/>
+
+<xsl:template match="/">
+
+	<html>
+
+	<head>
+	
+		<style>
+		
+			#a_options {
+				background-color:#fff;
+				border: 0px;
+				border-collapse: collapse;
+				margin-bottom: 10px;
+			}
+
+			#a_options td, th {
+				border: 0px;
+				padding-top: 5px;
+				padding-right: 5px;
+				vertical-align: top;
+			}
+			
+			.NameRazdel {
+				text-align: left;
+				border-bottom: 1px solid black;
+				font-style: italic; 
+			}
+		
+		</style>
+	
+	</head>
+
+	<body>
+		<xsl:call-template name="template_activity"/>
+	</body>
+	
+	</html>
+	
+</xsl:template>
+
+<xsl:template name="template_activity">
+	<xsl:apply-templates select="a:Мероприятие"/>
+</xsl:template>
+
+<xsl:template match="a:Мероприятие">
+	
+	<h2>
+		<xsl:value-of select="a:Вид" disable-output-escaping="yes"/> "<xsl:value-of select="a:Наименование" disable-output-escaping="yes"/>"
+	</h2>
+	
+	<table id="a_options">
+	
+		<xsl:if test="a:Продолжительность != ''">
+			<tr><td>Продолжительность:</td><td><xsl:value-of select="a:Продолжительность" disable-output-escaping="yes"/></td></tr>
+		</xsl:if>
+
+		<xsl:apply-templates select="a:Описание"/>
+	
+	</table>
+	
+	<xsl:apply-templates select="a:Содержание"/>
+	
+	<xsl:if test="a:ПросмотрУчащимся = 'false' and a:ПросмотрИзОбщегоКаталога = 'false'">
+	
+		<xsl:apply-templates select="a:СхемыПроведения"/>
+		<xsl:apply-templates select="a:Темы"/>
+		<xsl:apply-templates select="a:Задания"/>
+		<xsl:apply-templates select="a:ТемыДляОбсуждений"/>
+		<xsl:apply-templates select="a:Литература"/>
+	
+	</xsl:if>
+		
+	<xsl:if test="a:ПросмотрУчащимся = 'true'">
+
+		<xsl:apply-templates select="a:Темы"/>
+		<xsl:apply-templates select="a:Задания"/>
+		<xsl:apply-templates select="a:ТемыДляОбсуждений"/>
+		<xsl:apply-templates select="a:Литература"/>
+	
+	</xsl:if>
+	
+</xsl:template>
+
+<xsl:template match="a:Описание">
+    
+	<xsl:for-each select="a:Характеристика">
+		<xsl:if test="a:Значение != ''">
+			<xsl:if test="(a:СкрыватьОтУченика = 'false' or ../../a:ПросмотрУчащимся = 'false') and (a:СкрыватьОтПросмотраЧерезОбщийКаталог = 'false' or ../../a:ПросмотрИзОбщегоКаталога = 'false')">
+				<tr>
+					<td><xsl:value-of select="a:Имя" disable-output-escaping="yes"/>: </td><td><xsl:value-of select="a:Значение" disable-output-escaping="yes"/></td>
+				</tr>
+			</xsl:if>
+		</xsl:if>
+	</xsl:for-each>
+
+</xsl:template>
+
+<xsl:template match="a:Содержание">
+
+	<xsl:if test="count(a:ЭлементСодержания) > 0">
+
+		<div class="NameRazdel">Содержание</div>
+
+		<ul>
+	    	<xsl:apply-templates select="a:ЭлементСодержания"/>	
+		</ul>
+
+	</xsl:if>
+
+</xsl:template>
+
+<xsl:template match="a:ЭлементСодержания">
+	
+	<li>
+	
+		<xsl:attribute name="level"><xsl:number level="multiple" /></xsl:attribute>
+		
+		<xsl:value-of select="a:Наименование" disable-output-escaping="yes"/>
+
+		<xsl:if test="count(a:ЭлементСодержания) > 0">
+			<ul>
+				<xsl:apply-templates select="a:ЭлементСодержания"/>	
+			</ul>
+		</xsl:if>
+
+	</li>
+	
+</xsl:template>
+
+<xsl:template match="a:Литература">
+
+	<xsl:if test="count(a:Книга) > 0">
+
+		<div class="NameRazdel">Литература</div>
+
+		<ol>
+			<xsl:for-each select="a:Книга">
+				<li>
+					<a>
+						<xsl:attribute name="href">?object=book&amp;id=<xsl:value-of select="b:id" /></xsl:attribute>
+						<xsl:apply-templates select="b:Авторы"/>  <xsl:value-of select="b:Наименование" disable-output-escaping="yes"/>;
+					</a>
+				</li>
+			</xsl:for-each>
+	    </ol>
+
+	</xsl:if>
+    
+</xsl:template>
+
+<xsl:template match="b:Авторы">
+
+	<xsl:variable name="КоличествоАвторов"><xsl:value-of select="count(b:Автор)" /></xsl:variable>
+
+	<xsl:for-each select="b:Автор">
+		<xsl:value-of select="b:ФИО" disable-output-escaping="yes"/> 
+		<xsl:if test="position() != $КоличествоАвторов">, </xsl:if>
+		<xsl:if test="position() = $КоличествоАвторов"><xsl:text disable-output-escaping="yes">&amp;nbsp;</xsl:text></xsl:if>
+	</xsl:for-each>
+
+</xsl:template>
+
+<xsl:template match="a:Задания">
+
+	<xsl:if test="count(a:Задание) > 0">
+
+		<div class="NameRazdel">Задания</div>
+
+		<ol>
+			<xsl:for-each select="a:Задание">
+				<li><xsl:value-of select="a:Наименование" disable-output-escaping="yes"/></li>
+			</xsl:for-each>
+		</ol>
+
+	</xsl:if>
+
+</xsl:template>
+
+<xsl:template match="a:ТемыДляОбсуждений">
+
+	<xsl:if test="count(a:ТемаДляОбсуждения) > 0">
+	
+		<div class="NameRazdel">Темы для обсуждений</div>
+
+		<ol>
+			<xsl:for-each select="a:ТемаДляОбсуждения">
+				<li><xsl:value-of select="a:Наименование" disable-output-escaping="yes"/></li>
+			</xsl:for-each>
+		</ol>
+
+	</xsl:if>
+
+</xsl:template>
+
+<xsl:template match="a:Темы">
+
+	<xsl:if test="count(a:Тема) > 0">
+	
+		<div class="NameRazdel">Темы</div>
+
+		<ol>
+			<xsl:for-each select="a:Тема">
+				<li><xsl:value-of select="a:Наименование" disable-output-escaping="yes"/></li>
+			</xsl:for-each>
+		</ol>
+
+	</xsl:if>
+
+</xsl:template>
+
+
+<xsl:template match="a:СхемыПроведения">
+
+	<xsl:if test="count(a:СхемаПроведения) > 0">
+	
+		<div class="NameRazdel">Схемы проведения</div>
+
+		<ul>
+			<xsl:for-each select="a:СхемаПроведения">
+				
+				<li>
+					
+					<xsl:value-of select="a:Наименование" disable-output-escaping="yes"/>
+					
+					<xsl:if test="a:Продолжительность != ''">
+						<xsl:text disable-output-escaping="yes">&amp;nbsp;</xsl:text>
+						(<xsl:value-of select="a:Продолжительность" disable-output-escaping="yes"/>)
+					</xsl:if>
+					
+					:
+					
+					<xsl:if test="count(a:Мероприятие) > 0">
+					
+						<ol>
+						<xsl:for-each select="a:Мероприятие">				
+							<li>
+								<a>
+									<xsl:attribute name="href">?object=activity&amp;id=<xsl:value-of select="a:id" /></xsl:attribute>
+									<xsl:value-of select="a:Наименование" disable-output-escaping="yes"/>
+								</a>
+							</li>						
+						</xsl:for-each>
+						</ol>
+					
+					</xsl:if>
+					
+				</li>
+				
+				
+			</xsl:for-each>
+		</ul>
+
+	</xsl:if>
+
+</xsl:template>
+
+
+
+
+</xsl:stylesheet>

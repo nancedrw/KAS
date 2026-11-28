@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбрПрограмма</dataPath>
+			<field>ОбрПрограмма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Образовательная программа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>МестоОбучения</dataPath>
+			<field>МестоОбучения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Место обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид программы</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокОсвоения</dataPath>
+			<field>СрокОсвоения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Срок освоения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Всего</dataPath>
+			<field>Всего</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество обученных</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Госслужащих</dataPath>
+			<field>Госслужащих</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В том числе федеральные государственные служащие</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ПриказОЗачисленииТовары.Ссылка.ОбрПрограмма КАК ОбрПрограмма,
+	ПриказОЗачисленииТовары.Ссылка.Организация КАК Организация,
+	ПриказОЗачисленииТовары.МестоОбучения КАК МестоОбучения,
+	ПриказОЗачисленииТовары.ПрограммаОбучения КАК ПрограммаОбучения,
+	ПриказОЗачисленииТовары.Ссылка.СрокОсвоения КАК СрокОсвоения,
+	ПриказОЗачисленииТовары.Ссылка.ФормаОбучения КАК ФормаОбучения,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ПриказОЗачисленииТовары.Студент) КАК Студент
+ПОМЕСТИТЬ ГосСтуд
+ИЗ
+	Документ.ПриказОЗачислении.Товары КАК ПриказОЗачисленииТовары
+ГДЕ
+	ПриказОЗачисленииТовары.Ссылка.Дата МЕЖДУ &amp;От И &amp;До
+	И ПриказОЗачисленииТовары.Ссылка.ЗачислениеОснование = &amp;ЗачислениеОснование
+	И ПриказОЗачисленииТовары.Ссылка.ГосударственныеСлужащие = ИСТИНА
+	И ПриказОЗачисленииТовары.Ссылка.ВидОперации = ЗНАЧЕНИЕ(перечисление.ВидОперацииПриказаОЗачислении.ЗачислениеДПО)
+
+СГРУППИРОВАТЬ ПО
+	ПриказОЗачисленииТовары.Ссылка.ОбрПрограмма,
+	ПриказОЗачисленииТовары.Ссылка.Организация,
+	ПриказОЗачисленииТовары.МестоОбучения,
+	ПриказОЗачисленииТовары.ПрограммаОбучения,
+	ПриказОЗачисленииТовары.Ссылка.СрокОсвоения,
+	ПриказОЗачисленииТовары.Ссылка.ФормаОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ПриказОЗачисленииТовары.Ссылка.ОбрПрограмма КАК ОбрПрограмма,
+	ПриказОЗачисленииТовары.Ссылка.Организация КАК Организация,
+	ПриказОЗачисленииТовары.МестоОбучения КАК МестоОбучения,
+	ПриказОЗачисленииТовары.ПрограммаОбучения КАК ПрограммаОбучения,
+	ПриказОЗачисленииТовары.Ссылка.СрокОсвоения КАК СрокОсвоения,
+	ПриказОЗачисленииТовары.Ссылка.ФормаОбучения КАК ФормаОбучения,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ПриказОЗачисленииТовары.Студент) КАК Студент
+ПОМЕСТИТЬ ОбщСтуд
+ИЗ
+	Документ.ПриказОЗачислении.Товары КАК ПриказОЗачисленииТовары
+ГДЕ
+	ПриказОЗачисленииТовары.Ссылка.Дата МЕЖДУ &amp;От И &amp;До
+	И ПриказОЗачисленииТовары.Ссылка.ЗачислениеОснование = &amp;ЗачислениеОснование
+	И ПриказОЗачисленииТовары.Ссылка.ВидОперации = ЗНАЧЕНИЕ(перечисление.ВидОперацииПриказаОЗачислении.ЗачислениеДПО)
+
+СГРУППИРОВАТЬ ПО
+	ПриказОЗачисленииТовары.Ссылка.ОбрПрограмма,
+	ПриказОЗачисленииТовары.Ссылка.Организация,
+	ПриказОЗачисленииТовары.МестоОбучения,
+	ПриказОЗачисленииТовары.ПрограммаОбучения,
+	ПриказОЗачисленииТовары.Ссылка.СрокОсвоения,
+	ПриказОЗачисленииТовары.Ссылка.ФормаОбучения
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ГосСтуд.ОбрПрограмма КАК ОбрПрограмма,
+	ГосСтуд.Организация КАК Организация,
+	ГосСтуд.МестоОбучения КАК МестоОбучения,
+	ГосСтуд.ПрограммаОбучения КАК ПрограммаОбучения,
+	ГосСтуд.СрокОсвоения КАК СрокОсвоения,
+	ГосСтуд.ФормаОбучения КАК ФормаОбучения,
+	ГосСтуд.Студент КАК Госслужащих,
+	ОбщСтуд.Студент КАК Всего
+ИЗ
+	ГосСтуд КАК ГосСтуд
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ОбщСтуд КАК ОбщСтуд
+		ПО ГосСтуд.ОбрПрограмма = ОбщСтуд.ОбрПрограмма
+			И ГосСтуд.Организация = ОбщСтуд.Организация
+			И ГосСтуд.МестоОбучения = ОбщСтуд.МестоОбучения
+			И ГосСтуд.ПрограммаОбучения = ОбщСтуд.ПрограммаОбучения
+			И ГосСтуд.СрокОсвоения = ОбщСтуд.СрокОсвоения
+			И ГосСтуд.ФормаОбучения = ОбщСтуд.ФормаОбучения
+
+СГРУППИРОВАТЬ ПО
+	ГосСтуд.ОбрПрограмма,
+	ГосСтуд.Организация,
+	ГосСтуд.МестоОбучения,
+	ГосСтуд.ПрограммаОбучения,
+	ГосСтуд.СрокОсвоения,
+	ГосСтуд.ФормаОбучения,
+	ГосСтуд.Студент,
+	ОбщСтуд.Студент</query>
+	</dataSet>
+	<parameter>
+		<name>ОТ</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>ОТ</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДО</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>ДО</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ЗачислениеОснование</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Зачисление на основании</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ЗачислениеОснованиеДПО</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбрПрограмма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Организация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>МестоОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СрокОсвоения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Всего</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Госслужащих</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ОТ</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>b56dc142-6f1c-4ffc-81d2-683d379dcecf</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДО</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>d2f23758-ed54-4fbb-8eb7-60f94bd9d9e8</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ЗачислениеОснование</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>c893e21e-fbfc-4a5f-be6e-f47eceecf1cb</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Зеленый</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

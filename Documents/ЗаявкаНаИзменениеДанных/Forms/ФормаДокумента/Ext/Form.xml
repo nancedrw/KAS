@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаВыполнить" id="81">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Выполнить</CommandName>
+				<TextColor>style:FieldBackColor</TextColor>
+				<BackColor>style:SpecialTextColor</BackColor>
+				<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
+				<ExtendedTooltip name="ФормаВыполнитьРасширеннаяПодсказка" id="82"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="93">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Записать</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="94"/>
+			</Button>
+			<Button name="ФормаЗакрыть" id="83">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Закрыть</CommandName>
+				<ExtendedTooltip name="ФормаЗакрытьРасширеннаяПодсказка" id="84"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа1</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="8"/>
+			<ChildItems>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Статус" id="15">
+					<DataPath>Объект.Статус</DataPath>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.СтатусыДопускаОПНаСайт.EnumValue.Выполнено</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.СтатусыДопускаОПНаСайт.EnumValue.КВыполнению</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="17"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа2</v8:content>
+				</v8:item>
+			</Title>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="19"/>
+			<ChildItems>
+				<InputField name="ПользовательОУ" id="9">
+					<DataPath>Объект.ПользовательОУ</DataPath>
+					<ContextMenu name="ПользовательОУКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ПользовательОУРасширеннаяПодсказка" id="11"/>
+					<Events>
+						<Event name="OnChange">ПользовательОУПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ФизическоеЛицо" id="12">
+					<DataPath>Объект.ФизическоеЛицо</DataPath>
+					<ContextMenu name="ФизическоеЛицоКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ФизическоеЛицоРасширеннаяПодсказка" id="14"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа3" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа3</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="21"/>
+			<ChildItems>
+				<InputField name="НаборДанных" id="25">
+					<DataPath>Объект.НаборДанных</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Справочник</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НаборДанныхКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="НаборДанныхРасширеннаяПодсказка" id="27"/>
+					<Events>
+						<Event name="OnChange">НаборДанныхПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТипДанных" id="28">
+					<DataPath>Объект.ТипДанных</DataPath>
+					<ContextMenu name="ТипДанныхКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ТипДанныхРасширеннаяПодсказка" id="30"/>
+				</InputField>
+				<InputField name="ЗапросНаИзменение" id="34">
+					<DataPath>Объект.ЗапросНаИзменение</DataPath>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.ПользовательОУ</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.ПользовательОУ</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="ЗапросНаИзменениеКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ЗапросНаИзменениеРасширеннаяПодсказка" id="36"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа4" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа4</v8:content>
+				</v8:item>
+			</Title>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="38"/>
+			<ChildItems>
+				<InputField name="ДанныеДляИзменения" id="39">
+					<DataPath>Объект.ДанныеДляИзменения</DataPath>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Владелец</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.ПользовательОУ</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="ДанныеДляИзмененияКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="ДанныеДляИзмененияРасширеннаяПодсказка" id="41"/>
+					<Events>
+						<Event name="OnChange">ДанныеДляИзмененияПриИзменении</Event>
+					</Events>
+				</InputField>
+				<Button name="ПодобратьПоследнии" id="85">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ПодобратьПоследнии</CommandName>
+					<ExtendedTooltip name="ПодобратьПоследнииРасширеннаяПодсказка" id="86"/>
+				</Button>
+				<InputField name="НовыеДанные" id="42">
+					<DataPath>Объект.НовыеДанные</DataPath>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Владелец</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.ПользовательОУ</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="НовыеДанныеКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="НовыеДанныеРасширеннаяПодсказка" id="44"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа5" id="45">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа5</v8:content>
+				</v8:item>
+			</Title>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="46"/>
+			<ChildItems>
+				<InputField name="ЗакрылЗаявку" id="47">
+					<DataPath>Объект.ЗакрылЗаявку</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ЗакрылЗаявкуКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="ЗакрылЗаявкуРасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<InputField name="ДатаВыполнения" id="50">
+					<DataPath>Объект.ДатаВыполнения</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ДатаВыполненияКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ДатаВыполненияРасширеннаяПодсказка" id="52"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="ТЧИзменяемыеДанные" id="53">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ТЧИзменяемыеДанные</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ТЧИзменяемыеДанныеКонтекстноеМеню" id="55"/>
+			<AutoCommandBar name="ТЧИзменяемыеДанныеКоманднаяПанель" id="54">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ТЧИзменяемыеДанныеРасширеннаяПодсказка" id="56"/>
+			<SearchStringAddition name="ТЧИзменяемыеДанныеСтрокаПоиска" id="57">
+				<AdditionSource>
+					<Item>ТЧИзменяемыеДанные</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТЧИзменяемыеДанныеСтрокаПоискаКонтекстноеМеню" id="58"/>
+				<ExtendedTooltip name="ТЧИзменяемыеДанныеСтрокаПоискаРасширеннаяПодсказка" id="59"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ТЧИзменяемыеДанныеСостояниеПросмотра" id="63">
+				<AdditionSource>
+					<Item>ТЧИзменяемыеДанные</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТЧИзменяемыеДанныеСостояниеПросмотраКонтекстноеМеню" id="64"/>
+				<ExtendedTooltip name="ТЧИзменяемыеДанныеСостояниеПросмотраРасширеннаяПодсказка" id="65"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ТЧИзменяемыеДанныеУправлениеПоиском" id="60">
+				<AdditionSource>
+					<Item>ТЧИзменяемыеДанные</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ТЧИзменяемыеДанныеУправлениеПоискомКонтекстноеМеню" id="61"/>
+				<ExtendedTooltip name="ТЧИзменяемыеДанныеУправлениеПоискомРасширеннаяПодсказка" id="62"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeRowChange">ТЧИзменяемыеДанныеПередНачаломИзменения</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="ТЧИзменяемыеДанныеНомерСтроки" id="66">
+					<DataPath>Объект.ТЧИзменяемыеДанные.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЧИзменяемыеДанныеНомерСтрокиКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="ТЧИзменяемыеДанныеНомерСтрокиРасширеннаяПодсказка" id="68"/>
+				</InputField>
+				<InputField name="ТЧИзменяемыеДанныеРеквизит" id="69">
+					<DataPath>Объект.ТЧИзменяемыеДанные.Реквизит</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЧИзменяемыеДанныеРеквизитКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="ТЧИзменяемыеДанныеРеквизитРасширеннаяПодсказка" id="71"/>
+				</InputField>
+				<InputField name="ТЧИзменяемыеДанныеПоле" id="72">
+					<DataPath>Объект.ТЧИзменяемыеДанные.Поле</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ТЧИзменяемыеДанныеПолеКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="ТЧИзменяемыеДанныеПолеРасширеннаяПодсказка" id="74"/>
+				</InputField>
+				<InputField name="ТЧИзменяемыеДанныеТекущееЗначение" id="87">
+					<DataPath>Объект.ТЧИзменяемыеДанные.ТекущееЗначение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceButton>true</ChoiceButton>
+					<ChooseType>false</ChooseType>
+					<ContextMenu name="ТЧИзменяемыеДанныеТекущееЗначениеКонтекстноеМеню" id="88"/>
+					<ExtendedTooltip name="ТЧИзменяемыеДанныеТекущееЗначениеРасширеннаяПодсказка" id="89"/>
+				</InputField>
+				<InputField name="ТЧИзменяемыеДанныеНовоеЗначение" id="90">
+					<DataPath>Объект.ТЧИзменяемыеДанные.НовоеЗначение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceButton>true</ChoiceButton>
+					<ChooseType>false</ChooseType>
+					<ContextMenu name="ТЧИзменяемыеДанныеНовоеЗначениеКонтекстноеМеню" id="91"/>
+					<ExtendedTooltip name="ТЧИзменяемыеДанныеНовоеЗначениеРасширеннаяПодсказка" id="92"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ЗаявкаНаИзменениеДанных</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Выполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ФормаВыполнить</Action>
+		</Command>
+		<Command name="Закрыть" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ФормаЗакрыть</Action>
+		</Command>
+		<Command name="ПодобратьПоследнии" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать последние</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодобратьПоследнии</Action>
+		</Command>
+		<Command name="Записать" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</Title>
+			<Action>КомандаЗаписать</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,630 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Направление подготовки/специальность</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоЗачисленныхИностранцы</dataPath>
+			<field>КоличествоЗачисленныхИностранцы</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество зачисленных (иностранцы)</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УчебныйГод</dataPath>
+			<field>УчебныйГод</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоМестИностанцы</dataPath>
+			<field>КоличествоМестИностанцы</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество мест для приема (иностранцы)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПриемнойКампании</dataPath>
+			<field>ВидПриемнойКампании</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Филиал</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОсноваОбучения</dataPath>
+			<field>ОсноваОбучения</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоЗачисленныхРФ</dataPath>
+			<field>КоличествоЗачисленныхРФ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество зачисленных</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоМестРФ</dataPath>
+			<field>КоличествоМестРФ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество мест для приема</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод КАК УчебныйГод,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании КАК ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность КАК Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения КАК ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения КАК ФормаОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо КАК ФизЛицо,
+	МАКСИМУМ(ПланНабора.ВидАбитуриента = &amp;Иностранец
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ВидАбитуриента = &amp;Иностранец) КАК Иностранец
+ПОМЕСТИТЬ ВТ_Список
+ИЗ
+	РегистрСведений.ЗаявленияНаПоступлениеНаПервыйКурс КАК ЗаявленияНаПоступлениеНаПервыйКурс
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПланНабора КАК ПланНабора
+		ПО ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = ПланНабора.ГодПервогоКурса
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании = ПланНабора.ВидПриемнойКампании
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Организация = ПланНабора.Организация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.МестоОбучения = ПланНабора.МестоОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ПрограммаОбучения = ПланНабора.ПрограммаОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения = ПланНабора.ФормаОбучения
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Специальность = ПланНабора.Специальность
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Профиль = ПланНабора.Профиль
+			И ЗаявленияНаПоступлениеНаПервыйКурс.Квалификация = ПланНабора.Квалификация
+			И ЗаявленияНаПоступлениеНаПервыйКурс.ЦелевойНабор = ПланНабора.ЦелевойНабор
+ГДЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.Принят = ИСТИНА
+	И ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения = &amp;ОсноваОбучения
+	И ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.ТипПрограммы = &amp;ТипПрограммы
+	И ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = &amp;УчебныйГод
+
+СГРУППИРОВАТЬ ПО
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо) КАК КоличествоЗачисленныхРФ
+ПОМЕСТИТЬ ЗачисленныеРФ
+ИЗ
+	ВТ_Список КАК ЗаявленияНаПоступлениеНаПервыйКурс
+ГДЕ
+	НЕ ЗаявленияНаПоступлениеНаПервыйКурс.Иностранец
+
+СГРУППИРОВАТЬ ПО
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо) КАК КоличествоЗачисленныхИностранцы
+ПОМЕСТИТЬ ЗачисленныеИностранцы
+ИЗ
+	ВТ_Список КАК ЗаявленияНаПоступлениеНаПервыйКурс
+ГДЕ
+	ЗаявленияНаПоступлениеНаПервыйКурс.Иностранец
+
+СГРУППИРОВАТЬ ПО
+	ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ОсноваОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.Специальность,
+	ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения,
+	ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ПланНабора.ВидПриемнойКампании,
+	ПланНабора.Специальность,
+	ПланНабора.ФормаОбучения,
+	СУММА(ПланНабора.КоличествоМест) КАК КоличествоМестРФ,
+	ПланНабора.ОсноваОбучения,
+	ПланНабора.Регистратор.ГодПервогоКурса КАК УчебныйГод
+ПОМЕСТИТЬ МестаРФ
+ИЗ
+	РегистрСведений.ПланНабора КАК ПланНабора
+ГДЕ
+	ПланНабора.ГодПервогоКурса = &amp;УчебныйГод
+	И ПланНабора.ВидАбитуриента &lt;&gt; &amp;Иностранец
+	И ПланНабора.Регистратор.ТипПрограммы = &amp;ТипПрограммы
+	И ПланНабора.ОсноваОбучения = &amp;ОсноваОбучения
+
+СГРУППИРОВАТЬ ПО
+	ПланНабора.ОсноваОбучения,
+	ПланНабора.Регистратор.ГодПервогоКурса,
+	ПланНабора.Специальность,
+	ПланНабора.ФормаОбучения,
+	ПланНабора.ВидПриемнойКампании
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ПланНабора.ВидПриемнойКампании,
+	ПланНабора.Специальность,
+	ПланНабора.ФормаОбучения,
+	СУММА(ПланНабора.КоличествоМест) КАК КоличествоМестИностанцы,
+	ПланНабора.ОсноваОбучения,
+	ПланНабора.Регистратор.ГодПервогоКурса КАК УчебныйГод
+ПОМЕСТИТЬ МестаИностанцы
+ИЗ
+	РегистрСведений.ПланНабора КАК ПланНабора
+ГДЕ
+	ПланНабора.ГодПервогоКурса = &amp;УчебныйГод
+	И ПланНабора.ВидАбитуриента = &amp;Иностранец
+	И ПланНабора.Регистратор.ТипПрограммы = &amp;ТипПрограммы
+	И ПланНабора.ОсноваОбучения = &amp;ОсноваОбучения
+
+СГРУППИРОВАТЬ ПО
+	ПланНабора.Специальность,
+	ПланНабора.ВидПриемнойКампании,
+	ПланНабора.ФормаОбучения,
+	ПланНабора.ОсноваОбучения,
+	ПланНабора.Регистратор.ГодПервогоКурса
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЗачисленныеИностранцы.ВидПриемнойКампании КАК ВидПриемнойКампании,
+	ЗачисленныеИностранцы.Специальность КАК Специальность,
+	ЗачисленныеИностранцы.ФормаОбучения КАК ФормаОбучения,
+	NULL КАК КоличествоМестИностанцы,
+	NULL КАК КоличествоМестРФ,
+	ЗачисленныеИностранцы.УчебныйГод КАК УчебныйГод,
+	ЗачисленныеИностранцы.ОсноваОбучения КАК ОсноваОбучения,
+	NULL КАК КоличествоЗачисленныхРФ,
+	ЗачисленныеИностранцы.КоличествоЗачисленныхИностранцы
+ПОМЕСТИТЬ ВТ
+ИЗ
+	ЗачисленныеИностранцы КАК ЗачисленныеИностранцы
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЗачисленныеРФ.ВидПриемнойКампании,
+	ЗачисленныеРФ.Специальность,
+	ЗачисленныеРФ.ФормаОбучения,
+	NULL,
+	NULL,
+	ЗачисленныеРФ.УчебныйГод,
+	ЗачисленныеРФ.ОсноваОбучения,
+	ЗачисленныеРФ.КоличествоЗачисленныхРФ,
+	NULL
+ИЗ
+	ЗачисленныеРФ КАК ЗачисленныеРФ
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	МестаРФ.ВидПриемнойКампании,
+	МестаРФ.Специальность,
+	МестаРФ.ФормаОбучения,
+	NULL,
+	МестаРФ.КоличествоМестРФ,
+	МестаРФ.УчебныйГод,
+	МестаРФ.ОсноваОбучения,
+	NULL,
+	NULL
+ИЗ
+	МестаРФ КАК МестаРФ
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	МестаИностанцы.ВидПриемнойКампании,
+	МестаИностанцы.Специальность,
+	МестаИностанцы.ФормаОбучения,
+	МестаИностанцы.КоличествоМестИностанцы,
+	NULL,
+	МестаИностанцы.УчебныйГод,
+	МестаИностанцы.ОсноваОбучения,
+	NULL,
+	NULL
+ИЗ
+	МестаИностанцы КАК МестаИностанцы
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ.ВидПриемнойКампании,
+	ВТ.Специальность,
+	ВТ.ФормаОбучения,
+	МАКСИМУМ(ВТ.КоличествоМестИностанцы) КАК КоличествоМестИностанцы,
+	МАКСИМУМ(ВТ.КоличествоМестРФ) КАК КоличествоМестРФ,
+	ВТ.УчебныйГод,
+	ВТ.ОсноваОбучения,
+	МАКСИМУМ(ВТ.КоличествоЗачисленныхРФ) КАК КоличествоЗачисленныхРФ,
+	МАКСИМУМ(ВТ.КоличествоЗачисленныхИностранцы) КАК КоличествоЗачисленныхИностранцы
+ИЗ
+	ВТ КАК ВТ
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ДоступПоОрганизациямИФакультетам КАК ДоступПоОрганизациямИФакультетам
+		ПО (ВЫБОР
+				КОГДА &amp;ПолныеПрава
+					ТОГДА ИСТИНА
+				ИНАЧЕ ДоступПоОрганизациямИФакультетам.Пользователь = &amp;Пользователь
+						И ВЫБОР
+							КОГДА ДоступПоОрганизациямИФакультетам.ВидПриемнойКампании = ЗНАЧЕНИЕ(Справочник.ВидПриемнойКампании.ПустаяСсылка)
+								ТОГДА ИСТИНА
+							ИНАЧЕ ДоступПоОрганизациямИФакультетам.ВидПриемнойКампании = ВТ.ВидПриемнойКампании
+						КОНЕЦ
+			КОНЕЦ)
+
+СГРУППИРОВАТЬ ПО
+	ВТ.ВидПриемнойКампании,
+	ВТ.Специальность,
+	ВТ.ФормаОбучения,
+	ВТ.УчебныйГод,
+	ВТ.ОсноваОбучения</query>
+	</dataSet>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ТипПрограммы</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Тип программы</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ТипПрограммы</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ТипПрограммы.Бакалавриат_специалитет</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Иностранец</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Иностранец</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидАбитуриента</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидАбитуриента.Иностранец</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ОсноваОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Основа обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.is_ОсновыОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПолныеПрава</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Полные права</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+		<expression>РольДоступна("ПолныеПрава")</expression>
+	</parameter>
+	<parameter>
+		<name>Пользователь</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пользователь</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Пользователи</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Бюджет</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Бюджет</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:userFields>
+				<dcsset:item xsi:type="dcsset:UserFieldExpression">
+					<dcsset:dataPath>ПользовательскиеПоля.Поле1</dcsset:dataPath>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>      </v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:detailExpression>""</dcsset:detailExpression>
+					<dcsset:detailExpressionPresentation>""</dcsset:detailExpressionPresentation>
+					<dcsset:totalExpression/>
+					<dcsset:totalExpressionPresentation/>
+				</dcsset:item>
+			</dcsset:userFields>
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидПриемнойКампании</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Специальность</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоМестРФ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоЗачисленныхРФ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоЗачисленныхИностранцы</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>27d21acb-79f4-4d08-887e-c23f2427ff65</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ОсноваОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>6d6e847b-79b8-437f-93f0-6520b8df7905</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ВидПриемнойКампании</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Специальность</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ОсноваОбучения</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверка КЦП и зачисленных</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+	<settingsVariant>
+		<dcsset:name>Договор</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Договор</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:userFields>
+				<dcsset:item xsi:type="dcsset:UserFieldExpression">
+					<dcsset:dataPath>ПользовательскиеПоля.Поле1</dcsset:dataPath>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>      </v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:detailExpression>""</dcsset:detailExpression>
+					<dcsset:detailExpressionPresentation>""</dcsset:detailExpressionPresentation>
+					<dcsset:totalExpression/>
+					<dcsset:totalExpressionPresentation/>
+				</dcsset:item>
+			</dcsset:userFields>
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидПриемнойКампании</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Специальность</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоМестРФ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоЗачисленныхРФ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоМестИностанцы</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоЗачисленныхИностранцы</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>27d21acb-79f4-4d08-887e-c23f2427ff65</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ОсноваОбучения</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>6d6e847b-79b8-437f-93f0-6520b8df7905</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ВидПриемнойКампании</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Специальность</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ОсноваОбучения</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверка КЦП и зачисленных</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

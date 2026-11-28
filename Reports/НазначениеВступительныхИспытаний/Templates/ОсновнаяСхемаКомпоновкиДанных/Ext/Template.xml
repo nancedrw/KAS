@@ -1,0 +1,350 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаИспытания</dataPath>
+			<field>ДатаИспытания</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АбитуриентВключонВГруппу</dataPath>
+			<field>АбитуриентВключонВГруппу</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абитуриент включён в группу</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НазваниеГруппыДлявключения</dataPath>
+			<field>НазваниеГруппыДлявключения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Название группы для включения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Логин</dataPath>
+			<field>Логин</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина</dataPath>
+			<field>Дисциплина</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Иностранец</dataPath>
+			<field>Иностранец</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Пароль</dataPath>
+			<field>Пароль</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Баллы</dataPath>
+			<field>Баллы</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВложенныйЗапрос.ФизЛицо,
+	ВложенныйЗапрос.ПрограммаОбучения,
+	ВложенныйЗапрос.ФормаОбучения,
+	ВложенныйЗапрос.АбитуриентВключонВГруппу КАК АбитуриентВключонВГруппу,
+	ВложенныйЗапрос.ДатаИспытания,
+	ВступительныеИспытанияКАМПУС.НаименованиеГруппыАД КАК НазваниеГруппыДлявключения,
+	ВложенныйЗапрос.Логин КАК Логин,
+	ВложенныйЗапрос.Дисциплина,
+	ВложенныйЗапрос.Организация,
+	ВступительныеИспытанияКАМПУС.Иностранец,
+	ВложенныйЗапрос.Password КАК Пароль,
+	ВложенныйЗапрос.Баллы
+ИЗ
+	(ВЫБРАТЬ
+		РезультатыВступительныхИспытаний.ФизЛицо КАК ФизЛицо,
+		РезультатыВступительныхИспытаний.ПрограммаОбучения КАК ПрограммаОбучения,
+		РезультатыВступительныхИспытаний.ФормаОбучения КАК ФормаОбучения,
+		РезультатыВступительныхИспытаний.ГруппаБезопасности КАК АбитуриентВключонВГруппу,
+		РезультатыВступительныхИспытаний.ДатаИспытания КАК ДатаИспытания,
+		УчетныеЗаписиВADСрезПоследних.Login КАК Логин,
+		РезультатыВступительныхИспытаний.Дисциплина КАК Дисциплина,
+		РезультатыВступительныхИспытаний.Организация КАК Организация,
+		РезультатыВступительныхИспытаний.УчебныйГод КАК УчебныйГод,
+		ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.Иностранец КАК ЗаявлениеНаПоступлениеНаПервыйКурсИностранец,
+		УчетныеЗаписиВADСрезПоследних.Password КАК Password,
+		РезультатыВступительныхИспытаний.Баллы КАК Баллы,
+		РезультатыВступительныхИспытаний.ВидПриемнойКампании КАК ВидПриемнойКампании
+	ИЗ
+		РегистрСведений.ЗаявленияНаПоступлениеНаПервыйКурс КАК ЗаявленияНаПоступлениеНаПервыйКурс
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.РезультатыВступительныхИспытаний КАК РезультатыВступительныхИспытаний
+			ПО ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = РезультатыВступительныхИспытаний.УчебныйГод
+				И ЗаявленияНаПоступлениеНаПервыйКурс.Организация = РезультатыВступительныхИспытаний.Организация
+				И ЗаявленияНаПоступлениеНаПервыйКурс.ПрограммаОбучения = РезультатыВступительныхИспытаний.ПрограммаОбучения
+				И ЗаявленияНаПоступлениеНаПервыйКурс.ФормаОбучения = РезультатыВступительныхИспытаний.ФормаОбучения
+				И (ЗаявленияНаПоступлениеНаПервыйКурс.ЗабралДокументы = ЛОЖЬ)
+				И (РезультатыВступительныхИспытаний.ТипВступительного = ЗНАЧЕНИЕ(Перечисление.ТипВступительногоИспытания.Тест))
+				И ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо = РезультатыВступительныхИспытаний.ФизЛицо
+				И ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании = РезультатыВступительныхИспытаний.ВидПриемнойКампании
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УчетныеЗаписиВAD.СрезПоследних КАК УчетныеЗаписиВADСрезПоследних
+			ПО ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс = УчетныеЗаписиВADСрезПоследних.Документ
+				И ЗаявленияНаПоступлениеНаПервыйКурс.ФизЛицо = УчетныеЗаписиВADСрезПоследних.ФизЛицо
+	ГДЕ
+		ЗаявленияНаПоступлениеНаПервыйКурс.УчебныйГод = &amp;УчебныйГод
+		И ЗаявленияНаПоступлениеНаПервыйКурс.ВидПриемнойКампании = &amp;ВидПриемнойКампании
+	
+	СГРУППИРОВАТЬ ПО
+		РезультатыВступительныхИспытаний.ФизЛицо,
+		РезультатыВступительныхИспытаний.ПрограммаОбучения,
+		РезультатыВступительныхИспытаний.ФормаОбучения,
+		РезультатыВступительныхИспытаний.ГруппаБезопасности,
+		РезультатыВступительныхИспытаний.ДатаИспытания,
+		УчетныеЗаписиВADСрезПоследних.Login,
+		РезультатыВступительныхИспытаний.Дисциплина,
+		РезультатыВступительныхИспытаний.Организация,
+		РезультатыВступительныхИспытаний.УчебныйГод,
+		ЗаявленияНаПоступлениеНаПервыйКурс.ЗаявлениеНаПоступлениеНаПервыйКурс.Иностранец,
+		УчетныеЗаписиВADСрезПоследних.Password,
+		РезультатыВступительныхИспытаний.Баллы,
+		РезультатыВступительныхИспытаний.ВидПриемнойКампании) КАК ВложенныйЗапрос
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ВступительныеИспытанияКАМПУС КАК ВступительныеИспытанияКАМПУС
+		ПО ВложенныйЗапрос.Организация = ВступительныеИспытанияКАМПУС.Организация
+			И ВложенныйЗапрос.Дисциплина = ВступительныеИспытанияКАМПУС.Дисциплина
+			И ВложенныйЗапрос.ПрограммаОбучения = ВступительныеИспытанияКАМПУС.ПрограммаОбучения
+			И ВложенныйЗапрос.ФормаОбучения = ВступительныеИспытанияКАМПУС.ФормаОбучения
+			И ВложенныйЗапрос.ЗаявлениеНаПоступлениеНаПервыйКурсИностранец = ВступительныеИспытанияКАМПУС.Иностранец
+			И ВложенныйЗапрос.УчебныйГод = ВступительныеИспытанияКАМПУС.ГодНабора
+			И ВложенныйЗапрос.ВидПриемнойКампании = ВступительныеИспытанияКАМПУС.ВидПриемнойКомпании
+
+СГРУППИРОВАТЬ ПО
+	ВступительныеИспытанияКАМПУС.НаименованиеГруппыАД,
+	ВложенныйЗапрос.ФизЛицо,
+	ВложенныйЗапрос.ПрограммаОбучения,
+	ВложенныйЗапрос.ФормаОбучения,
+	ВложенныйЗапрос.АбитуриентВключонВГруппу,
+	ВложенныйЗапрос.ДатаИспытания,
+	ВложенныйЗапрос.Логин,
+	ВложенныйЗапрос.Дисциплина,
+	ВложенныйЗапрос.Организация,
+	ВступительныеИспытанияКАМПУС.Иностранец,
+	ВложенныйЗапрос.Password,
+	ВложенныйЗапрос.Баллы</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ВидПриемнойКампании</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вид приемной кампании</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ВидПриемнойКампании</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.is_ГодОбучения</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФизЛицо</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Логин</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Дисциплина</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НазваниеГруппыДлявключения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаИспытания</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АбитуриентВключонВГруппу</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Иностранец</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Баллы</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВидПриемнойКампании</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>a0325055-fd94-47b7-b63b-bb505f1a0111</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>2197ed47-5749-4d2d-84a4-5365a147a094</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Организация.Наименование</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ПрограммаОбучения</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФизЛицо.Наименование</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДатаИспытания</dcsset:left>
+						<dcsset:comparisonType>GreaterOrEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="v8:StandardBeginningDate">
+							<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfThisDay</v8:variant>
+						</dcsset:right>
+						<dcsset:userSettingID>03549cbd-8ccd-4524-99fc-95a31731355a</dcsset:userSettingID>
+						<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>НачалоПериода</v8:content>
+							</v8:item>
+						</dcsset:userSettingPresentation>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДатаИспытания</dcsset:left>
+						<dcsset:comparisonType>LessOrEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="v8:StandardBeginningDate">
+							<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfNextDay</v8:variant>
+						</dcsset:right>
+						<dcsset:userSettingID>3e6665f5-48c9-4c8d-a2c1-5a3371e6ee7f</dcsset:userSettingID>
+						<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>КонецПериода</v8:content>
+							</v8:item>
+						</dcsset:userSettingPresentation>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:use>false</dcsset:use>
+						<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:userSettingID>746405e1-fd89-4911-8c9c-84c3798bea2a</dcsset:userSettingID>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					<dcsset:item xsi:type="dcsset:OrderItemField">
+						<dcsset:field>ФизЛицо.Наименование</dcsset:field>
+						<dcsset:orderType>Asc</dcsset:orderType>
+					</dcsset:item>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Организация</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ФизЛицо</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Логин</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Пароль</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Дисциплина</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ПрограммаОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ФормаОбучения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ДатаИспытания</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>НазваниеГруппыДлявключения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>АбитуриентВключонВГруппу</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Иностранец</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Баллы</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

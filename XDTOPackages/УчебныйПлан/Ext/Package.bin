@@ -1,0 +1,83 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.uchebnyy-plan.org">
+	<objectType name="Root">
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="Spravochnik" type="d3p1:Spravochnik" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="UchebnyyPlanStudent" type="d3p1:UchebnyyPlanStudentRow" lowerBound="0" upperBound="-1" form="Element"/>
+	</objectType>
+	<objectType name="UchebnyyPlanStudentRow" sequenced="false">
+		<property name="Organizaciya" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="MestoObucheniya" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="UchebnyyGod" type="xs:string" lowerBound="0"/>
+		<property name="UrovenObrazovaniya" type="xs:string" lowerBound="0"/>
+		<property name="Kvalifikaciya" type="xs:string" lowerBound="0"/>
+		<property name="FormaObucheniya" type="xs:string" lowerBound="0"/>
+		<property name="Napravlenie" type="xs:string" lowerBound="0"/>
+		<property name="Profil" type="xs:string" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="Semestry" type="d3p1:SemestryRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="Students" type="d3p1:StudentRow" lowerBound="0" upperBound="-1" form="Element"/>
+	</objectType>
+	<objectType name="SemestryRow" sequenced="false">
+		<property name="Nomer" type="xs:integer"/>
+		<property name="KolVoNedel" type="xs:integer"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="Discipliny" type="d3p1:DisciplinyRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="DisciplinyVybor" type="d3p1:DisciplinyVyborRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="Praktika" type="d3p1:PraktikaRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="ItogovayaAttestaciya" type="d3p1:ItogovayaAttestaciyaRow" lowerBound="0" upperBound="-1" form="Element"/>
+	</objectType>
+	<objectType name="DisciplinyRow" sequenced="false">
+		<property name="Naimenovanie"/>
+		<property name="Tip"/>
+		<property name="Lekcii"/>
+		<property name="Seminary"/>
+		<property name="Konsultaciya"/>
+		<property name="Obem"/>
+		<property name="ItogovyyKontrol"/>
+		<property name="TipKursovoyRaboty"/>
+		<property name="Kafedra"/>
+	</objectType>
+	<objectType name="StudentRow" sequenced="false">
+		<property name="Student"/>
+	</objectType>
+	<objectType name="UrovenObrazovaniyaRow" sequenced="false">
+		<property name="UrovenObrazovaniya"/>
+		<property name="UrovenObrazovaniyaName"/>
+	</objectType>
+	<objectType name="NapravlenieRow" sequenced="false">
+		<property name="Napravlenie"/>
+		<property name="NapravlenieName"/>
+	</objectType>
+	<objectType name="KvalifikaciyaRow" sequenced="false">
+		<property name="Kvalifikaciya"/>
+		<property name="KvalifikaciyaName"/>
+	</objectType>
+	<objectType name="DisciplinRow" sequenced="false">
+		<property name="Discipliny"/>
+		<property name="DisciplinyName"/>
+	</objectType>
+	<objectType name="MestoObucheniyaRow" sequenced="false">
+		<property name="MestoObucheniya"/>
+		<property name="MestoObucheniyaName"/>
+	</objectType>
+	<objectType name="Spravochnik">
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="ref_UrovenObrazovaniya" type="d3p1:UrovenObrazovaniyaRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="ref_Napravlenie" type="d3p1:NapravlenieRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="ref_Kvalifikaciya" type="d3p1:KvalifikaciyaRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="ref_Disciplin" type="d3p1:DisciplinRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="ref_MestoObucheniya" type="d3p1:MestoObucheniyaRow" lowerBound="0" upperBound="-1" form="Element"/>
+	</objectType>
+	<objectType name="DisciplinyVyborRow" sequenced="false">
+		<property xmlns:d3p1="http://www.uchebnyy-plan.org" name="Discipliny" type="d3p1:DisciplinyRow" lowerBound="0" upperBound="-1" form="Element"/>
+		<property name="Obyazatelnye" type="xs:integer" nillable="true"/>
+	</objectType>
+	<objectType name="PraktikaRow" sequenced="false">
+		<property name="Naimenovanie"/>
+		<property name="Nedeli" type="xs:string"/>
+		<property name="Obem"/>
+		<property name="ItogovyyKontrol"/>
+		<property name="TipKursovoyRaboty"/>
+	</objectType>
+	<objectType name="ItogovayaAttestaciyaRow">
+		<property name="Naimenovanie"/>
+		<property name="Nedeli" type="xs:string"/>
+		<property name="Obem"/>
+	</objectType>
+</package>
